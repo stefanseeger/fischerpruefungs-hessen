@@ -74,6 +74,30 @@ function saveProgress() {
   syncAllProgressViews();
 }
 
+function syncQuestionStatusFromExamHistory() {
+  if (state.questions.length === 0 || !Array.isArray(state.progress.examHistory)) {
+    return false;
+  }
+  const qByUid = new Map(state.questions.map((q) => [questionUid(q), q]));
+  let changed = false;
+
+  [...state.progress.examHistory].reverse().forEach((entry) => {
+    if (!entry || !Array.isArray(entry.items)) return;
+    entry.items.forEach((saved) => {
+      if (!saved || !saved.u) return;
+      const uid = `${saved.k}::${saved.n}`;
+      if (state.progress.questionStatus[uid]) return;
+      const fullQ = qByUid.get(uid);
+      if (!fullQ) return;
+      state.progress.questionStatus[uid] =
+        saved.u === fullQ.richtige_antwort ? "correct" : "wrong";
+      changed = true;
+    });
+  });
+
+  return changed;
+}
+
 function getTopicQuestionStats(cat, topic) {
   const uids = new Set();
   topic.facts.forEach((f) => {
@@ -146,6 +170,14 @@ function syncLearnProgressUi() {
     }
 
     cat.topics.forEach((topic) => {
+      const topicCard = document.getElementById(`topic-${topic.id}`);
+      if (topicCard) {
+        const isDone = state.learn.doneTopics.has(topic.id);
+        topicCard.classList.toggle("done", isDone);
+        const cb = topicCard.querySelector(".learn-done-toggle input");
+        if (cb) cb.checked = isDone;
+      }
+
       const topicStatEl = document.querySelector(`.learn-topic-qstat[data-topic-id="${topic.id}"]`);
       if (topicStatEl) {
         const stats = getTopicQuestionStats(cat, topic);
@@ -635,6 +667,7 @@ function initExamControls() {
     document.getElementById("examResultsScreen").classList.add("hidden");
     document.getElementById("examStartScreen").classList.remove("hidden");
     document.getElementById("catalogSearchSection").classList.remove("hidden");
+    updateRandomPromptCounts();
     renderCatalogResults();
   });
   document.getElementById("submitExamBtn").addEventListener("click", () => finishExam(false));
@@ -1162,6 +1195,97 @@ function fromBase64Url(str) {
   return bytes;
 }
 
+function packExamItems(items) {
+  const indexByUid = new Map(state.questions.map((q, idx) => [questionUid(q), idx]));
+  const ansToCode = { a: 1, b: 2, c: 3 };
+  const vals = [];
+
+  items.forEach((item) => {
+    const qIdx = indexByUid.get(`${item.k}::${item.n}`);
+    if (qIdx === undefined) return;
+    const ansCode = ansToCode[item.u] || 0;
+    vals.push((qIdx << 2) | ansCode);
+  });
+
+  const bytes = [];
+  for (let i = 0; i < vals.length; i += 2) {
+    const v0 = vals[i];
+    if (i + 1 < vals.length) {
+      const v1 = vals[i + 1];
+      bytes.push(v0 >> 4);
+      bytes.push(((v0 & 15) << 4) | (v1 >> 8));
+      bytes.push(v1 & 255);
+    } else {
+      bytes.push(v0 >> 4);
+      bytes.push((v0 & 15) << 4);
+    }
+  }
+  return toBase64Url(new Uint8Array(bytes));
+}
+
+function unpackExamItems(encoded) {
+  if (!encoded || typeof encoded !== "string") return [];
+  const codeToAns = [null, "a", "b", "c"];
+  const bytes = fromBase64Url(encoded);
+  const vals = [];
+
+  for (let i = 0; i + 1 < bytes.length; ) {
+    if (i + 2 < bytes.length) {
+      vals.push((bytes[i] << 4) | (bytes[i + 1] >> 4));
+      vals.push(((bytes[i + 1] & 15) << 8) | bytes[i + 2]);
+      i += 3;
+    } else {
+      vals.push((bytes[i] << 4) | (bytes[i + 1] >> 4));
+      i += 2;
+    }
+  }
+
+  const items = [];
+  vals.forEach((val) => {
+    const qIdx = val >> 2;
+    const ansCode = val & 3;
+    const q = state.questions[qIdx];
+    if (q) {
+      items.push({ k: q.kategorie, n: q.nummer, u: codeToAns[ansCode] });
+    }
+  });
+  return items;
+}
+
+function getAllLearnTopicIds() {
+  const ids = [];
+  state.learn.categories.forEach((cat) => {
+    cat.topics.forEach((topic) => ids.push(topic.id));
+  });
+  return ids;
+}
+
+function packDoneTopics() {
+  const topicIds = getAllLearnTopicIds();
+  if (topicIds.length === 0) return [...state.learn.doneTopics];
+  const packed = new Uint8Array(Math.ceil(topicIds.length / 8));
+  topicIds.forEach((id, idx) => {
+    if (state.learn.doneTopics.has(id)) {
+      packed[idx >> 3] |= 1 << (idx & 7);
+    }
+  });
+  return toBase64Url(packed);
+}
+
+function unpackDoneTopics(raw) {
+  if (Array.isArray(raw)) return raw;
+  if (typeof raw !== "string" || raw.length === 0) return [];
+  const topicIds = getAllLearnTopicIds();
+  const packed = fromBase64Url(raw);
+  const restored = [];
+  topicIds.forEach((id, idx) => {
+    if ((packed[idx >> 3] >> (idx & 7)) & 1) {
+      restored.push(id);
+    }
+  });
+  return restored;
+}
+
 function encodeSyncUrl() {
   const byteLen = Math.ceil((state.questions.length * 2) / 8);
   const packed = new Uint8Array(byteLen);
@@ -1178,6 +1302,8 @@ function encodeSyncUrl() {
     h.passed ? 1 : 0,
     h.elapsedSeconds,
     state.categories.map((cat) => h.perCategory?.[cat]?.correct ?? 0),
+    Array.isArray(h.items) && h.items.length > 0 ? packExamItems(h.items) : "",
+    h.autoSubmitted ? 1 : 0,
   ]);
 
   const jsonBytes = new TextEncoder().encode(
@@ -1185,7 +1311,7 @@ function encodeSyncUrl() {
       v: 1,
       q: toBase64Url(packed),
       e: compactExams,
-      d: [...state.learn.doneTopics],
+      d: packDoneTopics(),
     })
   );
   const token = toBase64Url(jsonBytes);
@@ -1215,17 +1341,22 @@ function decodeSyncToken(token) {
         perCategory[cat] = { correct, total: EXAM_QUESTIONS_PER_CAT };
         if (correct < EXAM_MIN_PER_CAT) failedCategories.push(cat);
       });
-      return {
+      const entry = {
         date: row[0],
         totalCorrect: row[1],
         passed: Boolean(row[2]),
         elapsedSeconds: row[3],
         perCategory,
         failedCategories,
+        autoSubmitted: Boolean(row[6]),
       };
+      if (typeof row[5] === "string" && row[5].length > 0) {
+        entry.items = unpackExamItems(row[5]);
+      }
+      return entry;
     });
 
-    const doneTopics = Array.isArray(payload.d) ? payload.d : [];
+    const doneTopics = unpackDoneTopics(payload.d);
 
     return { questionStatus, examHistory, doneTopics };
   } catch {
@@ -1244,10 +1375,22 @@ function initShareAndSync() {
     urlInput.value = syncUrl;
     copyFeedback.textContent = "";
 
-    const qr = qrcode(0, "M");
-    qr.addData(syncUrl);
-    qr.make();
-    qrContainer.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 4 });
+    let rendered = false;
+    for (const ecc of ["M", "L"]) {
+      try {
+        const qr = qrcode(0, ecc);
+        qr.addData(syncUrl);
+        qr.make();
+        qrContainer.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 4 });
+        rendered = true;
+        break;
+      } catch {
+        // Retry with lower error correction if payload exceeds ECC-M capacity
+      }
+    }
+    if (!rendered) {
+      qrContainer.innerHTML = `<p class="muted small">QR-Code zu groß – bitte stattdessen den Link unten kopieren.</p>`;
+    }
     modal.classList.remove("hidden");
   });
 
@@ -1288,6 +1431,7 @@ function checkIncomingSync() {
   const finishSync = () => {
     banner.classList.add("hidden");
     history.replaceState(null, "", window.location.pathname + window.location.search);
+    syncQuestionStatusFromExamHistory();
     saveLearnDone();
     saveProgress();
     renderExamHistory();
@@ -1297,31 +1441,46 @@ function checkIncomingSync() {
     syncLearnProgressUi();
   };
 
-  document.getElementById("syncMergeBtn").addEventListener("click", () => {
+  document.getElementById("syncMergeBtn").onclick = () => {
     state.progress.questionStatus = {
       ...state.progress.questionStatus,
       ...incoming.questionStatus,
     };
-    const seen = new Set(state.progress.examHistory.map((h) => `${h.date}|${h.totalCorrect}|${h.elapsedSeconds}`));
+    const existingByKey = new Map(
+      state.progress.examHistory.map((h) => [
+        `${h.date}|${h.totalCorrect}|${h.elapsedSeconds}`,
+        h,
+      ])
+    );
     incoming.examHistory.forEach((h) => {
       const key = `${h.date}|${h.totalCorrect}|${h.elapsedSeconds}`;
-      if (!seen.has(key)) state.progress.examHistory.push(h);
+      const existing = existingByKey.get(key);
+      if (!existing) {
+        state.progress.examHistory.push(h);
+        existingByKey.set(key, h);
+      } else if (
+        (!Array.isArray(existing.items) || existing.items.length === 0) &&
+        Array.isArray(h.items) &&
+        h.items.length > 0
+      ) {
+        existing.items = h.items;
+      }
     });
     incoming.doneTopics.forEach((id) => state.learn.doneTopics.add(id));
     finishSync();
-  });
+  };
 
-  document.getElementById("syncReplaceBtn").addEventListener("click", () => {
+  document.getElementById("syncReplaceBtn").onclick = () => {
     state.progress.questionStatus = incoming.questionStatus;
     state.progress.examHistory = incoming.examHistory;
     state.learn.doneTopics = new Set(incoming.doneTopics);
     finishSync();
-  });
+  };
 
-  document.getElementById("syncCancelBtn").addEventListener("click", () => {
+  document.getElementById("syncCancelBtn").onclick = () => {
     banner.classList.add("hidden");
     history.replaceState(null, "", window.location.pathname + window.location.search);
-  });
+  };
 }
 
 function initKeyboardShortcuts() {
@@ -1895,6 +2054,9 @@ async function init() {
   state.questions = questions;
   state.categories = [...new Set(state.questions.map((q) => q.kategorie))];
   state.learn.categories = Array.isArray(learnData) ? learnData : [];
+  if (syncQuestionStatusFromExamHistory()) {
+    saveProgress();
+  }
   updateCatalogStat();
   populateReviewCategories();
   renderRandomCategoryCheckboxes();
@@ -1908,6 +2070,7 @@ async function init() {
   window.addEventListener("storage", (e) => {
     if (e.key === STORAGE_KEY || e.key === LEGACY_STORAGE_KEY) {
       state.progress = loadProgress();
+      syncQuestionStatusFromExamHistory();
       renderExamHistory();
       syncAllProgressViews();
     } else if (e.key === LEARN_DONE_STORAGE_KEY) {
