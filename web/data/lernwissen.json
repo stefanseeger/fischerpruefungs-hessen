@@ -1,0 +1,1131 @@
+[
+  {
+    "id": "afk",
+    "kategorie": "1. Allgemeine Fischkunde (AFk)",
+    "shortTitle": "Allgemeine Fischkunde",
+    "intro": "Körperbau, Organe, Sinnesleistungen, Lebensweise, Fortpflanzung, Fischkrankheiten sowie Krebse und Muscheln.",
+    "topics": [
+      {
+        "id": "afk-koerper",
+        "title": "Körperform, Tarnung & Wachstum",
+        "facts": [
+          {
+            "label": "Wechselwarme Tiere",
+            "text": "Körpertemperatur gleicht sich der Wassertemperatur an; Fische empfinden Temperaturen, plötzliche starke Schwankungen können tödlich sein.",
+            "q": [6, 133, 134]
+          },
+          {
+            "label": "Körperform als Hinweis",
+            "text": "Lässt den bevorzugten Lebensraum und den Ernährungszustand des Fisches erkennen.",
+            "q": [9]
+          },
+          {
+            "label": "Spindel- / Torpedoform",
+            "text": "Typisch für Fischarten in starker Strömung oder Langstreckenschwimmer.",
+            "q": [49]
+          },
+          {
+            "label": "Hochrückige Körperform",
+            "text": "Typisch für Friedfische in langsam fließenden oder stehenden Gewässern.",
+            "q": [48]
+          },
+          {
+            "label": "Flache Körperform",
+            "text": "Typisch für Plattfische.",
+            "q": [47]
+          },
+          {
+            "label": "Gegenschattierung",
+            "text": "Helle Unterseite und dunkel gefärbte Oberseite dienen der Tarnung.",
+            "q": [4]
+          },
+          {
+            "label": "Standortbezogene Tarnung",
+            "text": "Farbänderung und Anpassung an Untergrund und Umgebung erfolgen über Augen, Gehirn und Nerven.",
+            "q": [23, 91]
+          },
+          {
+            "label": "Wachstum",
+            "text": "Fische wachsen lebenslang (im Alter verlangsamt); die prozentuale Gewichtszunahme ist im Jungfischstadium am größten.",
+            "q": [3, 34]
+          },
+          {
+            "label": "Heimische Artenvielfalt",
+            "text": "In Hessen kommen etwa 50 heimische Fischarten vor.",
+            "q": [130]
+          }
+        ]
+      },
+      {
+        "id": "afk-flossen-schuppen",
+        "title": "Flossen, Schuppen & Schleimhaut",
+        "facts": [
+          {
+            "label": "Flossenarten & Strahlen",
+            "text": "Unterschieden werden paarige und unpaarige Flossen sowie Hartstrahlen (Stachelstrahlen) und Weichstrahlen (Gliederstrahlen).",
+            "q": [24, 62]
+          },
+          {
+            "label": "Aufgaben der Flossen",
+            "text": "Schwanzflosse = Fortbewegung; Brustflossen = Steuerung; Rücken- und Afterflosse = Stabilisierung und Aufrechterhaltung der Körperhaltung.",
+            "q": [25, 26, 27, 128]
+          },
+          {
+            "label": "Stachelstrahlige Rückenflosse",
+            "text": "Besitzen alle in Deutschland heimischen Barschartigen (Perciden).",
+            "q": [40]
+          },
+          {
+            "label": "Fettflosse",
+            "text": "Besitzt keine Flossenstrahlen; vorhanden bei allen heimischen Forellenartigen (Salmoniden); unveränderliches Unterscheidungsmerkmal zu Cypriniden und Hilfe zur Artbestimmung.",
+            "q": [39, 131, 137, 144]
+          },
+          {
+            "label": "Flösseln",
+            "text": "Kleine Flossen bei Makrelen und Thunfischen zwischen Rücken- und Afterflosse.",
+            "q": [156]
+          },
+          {
+            "label": "Schuppenformen (Überblick)",
+            "text": "Rund- und Kammschuppen treten am häufigsten auf; Schuppenverlust wird durch nachwachsende Ersatzschuppen ausgeglichen.",
+            "q": [7, 147, 151]
+          },
+          {
+            "label": "Rundschuppen",
+            "text": "Besitzen z. B. Rotauge, Brasse (Brachsen, Blei) und Hecht.",
+            "q": [51]
+          },
+          {
+            "label": "Kammschuppen",
+            "text": "Besitzen z. B. Flussbarsch, Kaulbarsch und Zander.",
+            "q": [50]
+          },
+          {
+            "label": "Schmelzschuppen & Schuppenlosigkeit",
+            "text": "Störartige haben Schmelzschuppen; der Wels (Waller) ist schuppenlos.",
+            "q": [38, 52]
+          },
+          {
+            "label": "Alters- & Artbestimmung an Schuppen",
+            "text": "Ringe auf Schuppen zeigen das Alter (dunkle Ringe = Winterringe mit wenig Nahrung); die regelmäßige Schuppenzahl auf der Seitenlinie hilft bei der Artbestimmung.",
+            "q": [87, 123, 125]
+          },
+          {
+            "label": "Schleimhaut",
+            "text": "Schützt vor Krankheitserregern und Parasiten und vermindert den Reibungswiderstand; Verletzungen der Schleimhaut führen zu Verpilzungen.",
+            "q": [70, 107]
+          }
+        ]
+      },
+      {
+        "id": "afk-sinne",
+        "title": "Sinnesorgane & Nervensystem",
+        "facts": [
+          {
+            "label": "Seitenlinienorgan (Ferntastsinn)",
+            "text": "Liegt an beiden Körperflanken sowie im Kopfbereich (Kopfporen) und nimmt Strömungs- und Wasserdruckreize auf.",
+            "q": [67, 100]
+          },
+          {
+            "label": "Barteln",
+            "text": "Dienen als Geschmacks- und Tastorgane.",
+            "q": [64]
+          },
+          {
+            "label": "Augen",
+            "text": "Einheimische Fische besitzen keine Augenlider; sie können Objekte außerhalb des Wassers (z. B. am Ufer) wahrnehmen.",
+            "q": [92, 121]
+          },
+          {
+            "label": "Hauptnervenstrang",
+            "text": "Verläuft oberhalb und entlang der Wirbelsäule.",
+            "q": [106]
+          }
+        ]
+      },
+      {
+        "id": "afk-atmung-blase",
+        "title": "Atmung, Kreislauf & Schwimmblase",
+        "facts": [
+          {
+            "label": "Kiemen & Blut",
+            "text": "Über die Kiemen nimmt das Blut Sauerstoff auf und gibt Kohlendioxid ab; das Blut transportiert beide Gase.",
+            "q": [65, 66, 154]
+          },
+          {
+            "label": "Giftiges Fischblut",
+            "text": "Blut von Aal und Wels wirkt auf menschliche Schleimhäute reizend und giftig (nicht mit Handverletzungen ausnehmen).",
+            "q": [145]
+          },
+          {
+            "label": "Herz",
+            "text": "Liegt kehlständig unterhalb der Kiemenhöhlen.",
+            "q": [98]
+          },
+          {
+            "label": "Temperatur & Sauerstoffbedarf",
+            "text": "Bei steigender Wassertemperatur steigt der Sauerstoffbedarf der Fische an.",
+            "q": [90]
+          },
+          {
+            "label": "Hautatmung",
+            "text": "Kommt vorwiegend bei Fischbrut vor; auch der Europäische Aal ist zeitweise dazu fähig.",
+            "q": [57]
+          },
+          {
+            "label": "Darmatmung",
+            "text": "Bei Steinbeißer und Schlammpeitzger; ermöglicht das zeitweilige Überstehen von Sauerstoffmangel und Trockenfallen.",
+            "q": [56, 69]
+          },
+          {
+            "label": "Schwimmblase",
+            "text": "Dient als Auftriebskörper; dehnt sich bei raschem Aufstieg aus, wenn kein Druckausgleich möglich ist.",
+            "q": [28, 138]
+          },
+          {
+            "label": "Besonderheiten Schwimmblase",
+            "text": "Der Barsch besitzt eine geschlossene Schwimmblase mit Oval; keine Schwimmblase haben Neunaugen, Haie, Mühlkoppe und Makrele.",
+            "q": [122, 155]
+          }
+        ]
+      },
+      {
+        "id": "afk-organe-zaehne",
+        "title": "Innere Organe & Bezahnung",
+        "facts": [
+          {
+            "label": "Nieren",
+            "text": "Lang gestreckt, dunkelrot/tiefbraun unter der Wirbelsäule vom Kopfansatz bis auf Höhe des Afters; reinigen das Blut.",
+            "q": [21, 97, 127]
+          },
+          {
+            "label": "Leber & Gallenblase",
+            "text": "Gesunde Leber ist rötlich-bräunlich (Ausnahmen: Hecht, Quappe, Dorsch); die Gallenblase sitzt an der Leber.",
+            "q": [21, 43, 99]
+          },
+          {
+            "label": "Magenlos",
+            "text": "Karpfenartige (Cypriniden) besitzen keinen Magen.",
+            "q": [41]
+          },
+          {
+            "label": "Pflugscharbein",
+            "text": "Knochenplatte im oberen Fischmaul; bei Salmoniden mit Zahnreihen besetzt (im Gegensatz zu Cypriniden) – wichtiges Artbestimmungsmerkmal.",
+            "q": [132, 150]
+          },
+          {
+            "label": "Schlundzähne",
+            "text": "Karpfenartige haben unbezahnte Kiefer und ausschließlich Schlundzähne; sie können zur Artbestimmung herangezogen werden.",
+            "q": [31, 129]
+          },
+          {
+            "label": "Hunds- / Fangzähne",
+            "text": "Kräftige Zähne zum Festhalten der Beute bei Zander und Hecht; Verletzungsgefahr für den Angler im Hechtmaul.",
+            "q": [30, 71, 146]
+          },
+          {
+            "label": "Hechelzähne",
+            "text": "Typische Bezahnung des Welses (Waller).",
+            "q": [29]
+          }
+        ]
+      },
+      {
+        "id": "afk-nahrung",
+        "title": "Maulstellungen, Nahrung & Verhalten",
+        "facts": [
+          {
+            "label": "Maulstellungen",
+            "text": "Oberständiges Maul (Wasseroberfläche), endständiges Maul (Freiwasser) und unterständiges Maul (Gewässergrund).",
+            "q": [76, 77, 78, 95]
+          },
+          {
+            "label": "Gründeln",
+            "text": "Nahrungssuche und -aufnahme vom Gewässergrund (Muscheln, Krebse und andere bodenbewohnende Wirbellose).",
+            "q": [12, 80]
+          },
+          {
+            "label": "Planktonfresser",
+            "text": "Fischbrut, Kleine Maräne und Hering fressen hauptsächlich Zooplankton; Ukelei (Laube) frisst Zooplankton und Wirbellose.",
+            "q": [110, 113, 116, 118]
+          },
+          {
+            "label": "Wirbellose & Bewuchs",
+            "text": "Äsche: Wirbellose; Bachforelle: Wirbellose und kleinere Fische; Karpfen: Insektenlarven, Würmer, Schnecken; Nase: Bewuchs (z. B. Algen) auf Steinen.",
+            "q": [111, 112, 114, 117]
+          },
+          {
+            "label": "Raubfisch-Nahrung",
+            "text": "Zander: überwiegend Fische; Dorsch: Fische, Krebstiere, Muscheln, Würmer; bei Cypriniden leben Rapfen (Schied) und Döbel (Aitel) im Alter i. d. R. räuberisch.",
+            "q": [72, 115, 119]
+          },
+          {
+            "label": "Typisches Verhalten & Lebensraum",
+            "text": "Hecht ist Lauerjäger; Wels, Quappe und Aal sind ausgesprochene Nachttiere; Maränenartige werden im Stillgewässer eher im Freiwasser gefangen.",
+            "q": [53, 84, 153]
+          }
+        ]
+      },
+      {
+        "id": "afk-fortpflanzung",
+        "title": "Fortpflanzung, Laichtypen & Wanderfische",
+        "facts": [
+          {
+            "label": "Grundbegriffe",
+            "text": "Milchner = geschlechtsreifes Männchen; Rogner = weiblicher Fisch; Rogen = weibliche Geschlechtsprodukte; Milchner meist früher laichreif; Eientwicklung temperaturabhängig.",
+            "q": [18, 19, 22, 142, 149]
+          },
+          {
+            "label": "Dottersack",
+            "text": "Ernährt die Fischlarve nach dem Schlüpfen bis zur Fressfähigkeit.",
+            "q": [68]
+          },
+          {
+            "label": "Laichmerkmale",
+            "text": "Laichausschlag = harter, weißlicher, körniger Oberhautausschlag; Laichhaken = hakenartiger Unterkiefer bei Salmoniden-Milchnern; Äsche: Geschlecht an Größe/Form der Rückenflosse (Fahne); Barbe: giftiger Rogen während der Laichzeit.",
+            "q": [1, 14, 16, 37]
+          },
+          {
+            "label": "Laichanlagen & Brutpflege",
+            "text": "Laichgrube = Vertiefung im Gewässergrund; Laichnester = selbst oder vom Menschen (Laichhilfen) angelegte Nester; Brutpflege = Beschützen von Laich/Brut (z. B. Zander, Wels, Dreistachliger Stichling).",
+            "q": [15, 17, 42, 139]
+          },
+          {
+            "label": "Laichzeiten",
+            "text": "Überwiegend Sommerlaicher: Karpfenartige (z. B. Karpfen, Schleie, Barbe, Wels); überwiegend Winterlaicher: Lachsartige (Salmoniden).",
+            "q": [60, 61, 124]
+          },
+          {
+            "label": "Krautlaicher",
+            "text": "Hecht, Karpfen, Rotfeder – Hecht laicht an flachen, verkrauteten Uferstellen oder in Überflutungsbereichen; Karpfen an flachen, verkrauteten Uferstellen stehender Gewässer.",
+            "q": [55, 101, 102]
+          },
+          {
+            "label": "Kies- & Freiwasserlaicher",
+            "text": "Kieslaicher: Barbe (stark überströmte Kiesstellen), Bachforelle & Meerforelle (kiesige Oberläufe von Fließgewässern); Freiwasserlaicher: Felchen, Hering, Dorsch.",
+            "q": [54, 103, 104, 105, 143]
+          },
+          {
+            "label": "Wanderfische & Laichwanderung",
+            "text": "Fischarten, die weite Wege zu ihren Laichplätzen zurücklegen.",
+            "q": [20, 140]
+          },
+          {
+            "label": "Anadrom (Meer -> Süßwasser)",
+            "text": "Atlantischer Lachs, Maifisch, Flussneunauge; junge abwandernde Atlantische Lachse und Meerforellen heißen Smolts.",
+            "q": [58, 96]
+          },
+          {
+            "label": "Katadrom (Süßwasser -> Meer)",
+            "text": "Aal – Stadien: Weidenblattlarve (Golfstrom-Drift) -> Glasaale (durchsichtige Jungaale an der Küste) -> Gelbaale (ausgewachsene Aale im Fressstadium).",
+            "q": [10, 11, 13, 141]
+          },
+          {
+            "label": "Potamodrom (innerhalb Fließgewässer)",
+            "text": "Barbe, Nase und Quappe.",
+            "q": [59]
+          }
+        ]
+      },
+      {
+        "id": "afk-familien",
+        "title": "Fischfamilien & Unterscheidungsmerkmale",
+        "facts": [
+          {
+            "label": "Familien-Zuordnung",
+            "text": "Karpfenartige (Cypriniden): u. a. Strömer, Moderlieschen, Bitterling; Dorschartige/Schellfischartige: Quappe (Rutte, Trüsche), Köhler, Wittling; Schmerlenartige: Schlammpeitzger, Steinbeißer.",
+            "q": [44, 45, 46, 136]
+          },
+          {
+            "label": "Wichtige Unterscheidungen",
+            "text": "Karausche hat keine Barteln, Karpfen hat vier Barteln; Schwarzmeergrundeln unterscheiden sich von Koppen (Mühlkoppe/Groppe) durch zusammengewachsene Bauchflossen.",
+            "q": [85, 86]
+          }
+        ]
+      },
+      {
+        "id": "afk-krankheiten",
+        "title": "Krankheiten, Fischsterben, Krebse & Muscheln",
+        "facts": [
+          {
+            "label": "Krankheitsanzeichen",
+            "text": "Erkrankte Fische stehen apathisch (oft im Flachwasser) und zeigen kein Fluchtverhalten; starke organische Gewässerbelastung begünstigt bakterielle Infektionen.",
+            "q": [36, 88, 126]
+          },
+          {
+            "label": "Krankheiten & Parasiten",
+            "text": "Schwarzfleckenkrankheit = schwarze Flecken in Haut/Flossen; Furunkulose = Geschwüre unter der Haut; KHV bei Karpfen = rötlich-gelbliche Kiemenflecken & eingesunkene Augen; Fischegel sitzen auf dem Körper.",
+            "q": [73, 74, 75, 148]
+          },
+          {
+            "label": "Übertragung durch Angler",
+            "text": "Durch Verbringen von Wasser, erkrankten (auch symptomlos infizierten) Köderfischen/-teilen sowie nicht desinfizierter Angelausrüstung und Kleidung.",
+            "q": [93]
+          },
+          {
+            "label": "Fischsterben unterscheiden",
+            "text": "Krankheit betrifft fast nur eine Fischart; Einleitungen oder natürliche Vorgänge betreffen verschiedene Fischarten und Altersklassen.",
+            "q": [108, 109]
+          },
+          {
+            "label": "Akuter Sauerstoffmangel",
+            "text": "Lebende Fische schnappen an der Oberfläche nach Luft; verendete haben abgespreizte Kiemendeckel und weit aufstehendes Maul; Risiko v. a. im Hoch-/Spätsommer in eutrophen, flachen, verkrauteten Stillgewässern bei Windstille und warmen Nächten.",
+            "q": [2, 81, 83, 89]
+          },
+          {
+            "label": "Chemische & mechanische Belastung",
+            "text": "Baustellenabwässer (Zement/Beton/Baukalk) wirken ätzend und schädigen Kiemen & Schleimhaut; starke Lehm-/Tontrübung beeinträchtigt die Kiemenfunktion.",
+            "q": [5, 63]
+          },
+          {
+            "label": "Krebse & Krebspest",
+            "text": "Flusskrebse sind Allesfresser (v. a. Detritus & Aas) und häuten sich zum Wachsen; Krebspest (Pilz) führt zum Sterben heimischer Krebse; Überträger: Kamber- & Signalkrebs; Schutz durch Verhinderung invasiver Arten & Desinfektion; Wollhandkrabbe unternimmt Massenwanderungen.",
+            "q": [8, 32, 35, 94, 120, 135, 152]
+          },
+          {
+            "label": "Muscheln",
+            "text": "Reinigen als Filtrierer das Gewässer; Bach-, Fluss- und Teichmuscheln brauchen Wirtsfische zur Fortpflanzung; nicht heimisch: Körbchen-, Zebra-/Dreikant- und Quaggamuschel.",
+            "q": [33, 79, 82]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "geo",
+    "kategorie": "2. Gewässerökologie (GeÖ)",
+    "shortTitle": "Gewässerökologie",
+    "intro": "Gewässerzonen, Sauerstoff- und Nährstoffhaushalt, Fließgewässerregionen, Lebensräume, Hege und Artenschutz.",
+    "topics": [
+      {
+        "id": "geo-see",
+        "title": "Stehende Gewässer: Zonen, Pflanzen & Schichtung",
+        "facts": [
+          {
+            "label": "Vegetationszonen (Ufer -> Seemitte)",
+            "text": "Gelegezone – Schwimmblattzone – Laichkrautzone – Unterwasserwiesen.",
+            "q": [2]
+          },
+          {
+            "label": "Leitpflanzen je Zone",
+            "text": "Schilf = Gelegezone; See- und Teichrosen = Schwimmblattzone; Wasserpest = Laichkrautzone & Unterwasserwiesen; Armleuchteralgen = Unterwasserwiesen.",
+            "q": [3, 4, 5, 6]
+          },
+          {
+            "label": "Schutz von Röhrichten",
+            "text": "Schilf- und Rohrbestände sind gesetzlich geschützt und dürfen zum Angeln nicht betreten oder befahren werden.",
+            "q": [11]
+          },
+          {
+            "label": "Pflanzenwachstum",
+            "text": "Grüne Pflanzen leben dauerhaft nur so tief, wie genügend Licht eindringt, und benötigen anorganische Nährstoffe.",
+            "q": [130, 137]
+          },
+          {
+            "label": "Dichteanomalie & Vollzirkulation",
+            "text": "Wasser hat bei +4 °C die größte Dichte; bei gleicher Temperatur wälzt der Wind den Wasserkörper um -> Vollzirkulation (Durchmischung von Tiefen- und Oberflächenwasser) typisch in Frühjahr und Herbst.",
+            "q": [8, 39, 138, 147]
+          },
+          {
+            "label": "Stagnationsphasen & Sprungschicht",
+            "text": "Sommerstagnation = warmes Oberflächenwasser stabil über kühler Tiefenschicht, getrennt durch die Sprungschicht; Winterstagnation = Schichtung durch stark abkühlendes Oberflächenwasser.",
+            "q": [37, 38, 40]
+          },
+          {
+            "label": "Freiwasser, Verlandung & künstliche Gewässer",
+            "text": "Renke lebt bevorzugt im Freiwasser eines Sees; Verlandung = Verflachung durch Pflanzenwachstum & Sedimenteintrag; künstliche Gewässer = Teiche, Baggerseen, Kanäle (neue Baggerseen: geringes Nahrungsangebot).",
+            "q": [33, 56, 91, 140]
+          }
+        ]
+      },
+      {
+        "id": "geo-chemie",
+        "title": "Sauerstoff, Photosynthese, pH-Wert & Wasseranalyse",
+        "facts": [
+          {
+            "label": "Photosynthese & Tag/Nacht-Wechsel",
+            "text": "Pflanzen bilden mit Licht Zucker und Sauerstoff (tagsüber O₂-Überschuss); nachts verbrauchen sie nur O₂ (Pflanzenatmung/Dissimilation) -> O₂ kann kritisch absinken.",
+            "q": [9, 10, 19, 141]
+          },
+          {
+            "label": "O₂-Eintrag & O₂-Zehrung",
+            "text": "O₂ gelangt durch Wasserbewegung sowie tagsüber durch Pflanzen/Phytoplankton ins Wasser; O₂-Zehrung entsteht ständig durch Tieratmung und bakterielle Zersetzung.",
+            "q": [133, 146, 158]
+          },
+          {
+            "label": "Temperatur & O₂-Löslichkeit",
+            "text": "Kaltes Wasser nimmt mehr O₂ auf als warmes (bei steigender Temperatur sinkt der O₂-Gehalt); Schlamm und hohe Wassertemperaturen wirken besonders ungünstig.",
+            "q": [7, 134, 143]
+          },
+          {
+            "label": "O₂-Verteilung in Gewässern",
+            "text": "Sauerstoffreichste Zonen = Wasseroberfläche & Uferzonen; sauerstoffärmste = Bodenzone; meist O₂-arm sind Quellwasser sowie schattige, verschlammte Tümpel ohne Wasserpflanzen.",
+            "q": [84, 85, 152, 161]
+          },
+          {
+            "label": "pH-Wert",
+            "text": "Maß für sauren/basischen Charakter; pH 7,0 = neutral; gut geeignet für heimische Fische: 6,5 bis 8,5; Werte über 9,0 treten bei „Wasserblüte“ in stehenden Gewässern auf.",
+            "q": [42, 136, 145, 153]
+          },
+          {
+            "label": "Versauerung & Wasserprüfung",
+            "text": "Natürliche Säuregefahr bei Zuflüssen aus kalkarmen Gebieten, Fichtenbeständen oder Mooren; Vereine sollten mind. pH-Wert, O₂ und Temperatur prüfen können (für Laien per Teststreifen/Indikatorpapier möglich).",
+            "q": [148, 150, 156]
+          }
+        ]
+      },
+      {
+        "id": "geo-naehrstoffe",
+        "title": "Nährstoffe, Eutrophierung & Gewässerschutz",
+        "facts": [
+          {
+            "label": "Oligotroph vs. Eutroph",
+            "text": "Oligotroph = geringer Nährstoffgehalt, große Sichttiefe, wenig Algen/Pflanzen; eutroph = hoher Nährstoffgehalt, starkes Algen-/Pflanzenwachstum (v. a. Frühjahr/Sommer).",
+            "q": [54, 55, 110, 111]
+          },
+          {
+            "label": "Eutrophierung & Nährstoffe",
+            "text": "Eutrophierung = Nährstoffanreicherung; Nährstoffe gelangen auch natürlich (Bodennährsalze, Pflanzenzersetzung) ins Wasser und bilden als Voraussetzung des Pflanzenwachstums die Basis der Tierernährung.",
+            "q": [151, 159, 162]
+          },
+          {
+            "label": "Algenblüte, Umkippen & Selbstreinigung",
+            "text": "Algenblüte = Massenentwicklung von Phytoplankton & Cyanobakterien; Selbstreinigung = O₂-verbrauchender Abbau organischer Stoffe; Umkippen = bakterieller Abbau verbraucht mehr O₂ als Pflanzen bilden; organische Abwässer können zu Fischsterben führen.",
+            "q": [24, 35, 76, 135]
+          },
+          {
+            "label": "Erste Hilfe bei Fischsterben",
+            "text": "Wasserproben entnehmen sowie Polizei und zuständige Wasserbehörde benachrichtigen.",
+            "q": [149]
+          },
+          {
+            "label": "Landwirtschaft & Anfüttern",
+            "text": "Bei Starkregen gelangen Bodensubstrat und Dünger ins Gewässer – Uferrandstreifen verringern Agrarchemikalien-, Dünger- und Feinsedimenteintrag; nur in kleinen, dosierten Mengen anfüttern (große Mengen fördern Eutrophierung).",
+            "q": [82, 109, 121, 157]
+          }
+        ]
+      },
+      {
+        "id": "geo-nahrungskette",
+        "title": "Nahrungskette, Plankton & Bioindikatoren",
+        "facts": [
+          {
+            "label": "Grundbegriffe",
+            "text": "Plankton = im Freiwasser treibende Organismen; Phytoplankton = kleinste schwebende Algen; Zooplankton = tierische Kleinstlebewesen; Makrozoobenthos = wirbellose Lebewesen am Gewässergrund.",
+            "q": [20, 21, 22, 23]
+          },
+          {
+            "label": "Nahrungskette & Trophiestufen",
+            "text": "Beginnt mit ein-/mehrzelligen Algen und Unterwasserpflanzen: Phytoplankton -> Zooplankton -> Fried-/Jungfische -> Raubfische & Räuber; Konsumenten = Kleinkrebse, Fische, Vögel, Säugetiere; Destruenten = Bakterien & Pilze.",
+            "q": [94, 95, 120, 155]
+          },
+          {
+            "label": "Bruträuber unter Wirbellosen",
+            "text": "Libellenlarven, Gelbrandkäfer und Rückenschwimmer fressen auch Fischbrut und Kleinfische.",
+            "q": [53]
+          },
+          {
+            "label": "Bioindikatoren (Zeigerorganismen)",
+            "text": "Sehr sauber/hohe Güte: Steinfliegenlarven; hoher Nährstoffgehalt: Wasserasseln; übermäßiger Nährstoffgehalt/Verunreinigung: rote Zuckmückenlarven sowie Massenauftreten von Tubifex (Schlammröhrenwurm).",
+            "q": [25, 102, 103, 104, 144, 160]
+          },
+          {
+            "label": "Rückgang von Fischnährtieren",
+            "text": "Hauptursachen sind Insektizide, Gewässerausbau und -verschmutzung.",
+            "q": [100]
+          }
+        ]
+      },
+      {
+        "id": "geo-regionen",
+        "title": "Fließgewässer-Fischregionen (Quelle -> Mündung)",
+        "facts": [
+          {
+            "label": "Reihenfolge & Regeln",
+            "text": "Forellen- -> Äschen- -> Barben- -> Brassen-(Blei-/Brachsen-) -> Kaulbarsch-/Flunderregion; Artenvielfalt nimmt zur Mündung zu; Bestimmung nach Huet anhand Gefälle und Gewässerbreite.",
+            "q": [119, 127, 129, 131]
+          },
+          {
+            "label": "Forellenregion",
+            "text": "Kiesig-steinig, rasch bis turbulent, sommerkalt, O₂-reich; Begleitfische: Koppe, Bachneunauge; Pflanze: Quellmoos; Kleintiere: Bachflohkrebs, Steinfliegen- und Eintagsfliegenlarven.",
+            "q": [60, 64, 96, 128]
+          },
+          {
+            "label": "Äschenregion",
+            "text": "Kiesig, rasch fließend, sommerkühl, O₂-reich; Begleitfische: Schmerle, Hasel, Elritze; Nährtiere: Bachflohkrebse, Köcherfliegen- und Eintagsfliegenlarven.",
+            "q": [57, 65, 70]
+          },
+          {
+            "label": "Barbenregion",
+            "text": "Kiesig-sandig, fließend, O₂-reich; Begleitfische: Nase, Aland, Döbel (Aitel); Nährtiere: Flohkrebse, Wasserasseln, Köcherfliegenlarven.",
+            "q": [58, 66, 71]
+          },
+          {
+            "label": "Brassen-/Bleiregion",
+            "text": "Feinsediment, mäßig fließend, O₂-Mangel am Grund möglich; Begleitfische: Güster, Rapfen (Schied), Wels; Nährtiere: Schlammröhrenwürmer, rote Zuckmückenlarven.",
+            "q": [59, 67, 72]
+          },
+          {
+            "label": "Kaulbarsch-/Flunderregion & Brackwasser",
+            "text": "Feinsediment, langsam fließend, oft Gezeiteneinfluss; Brackwasser = durchmischtes Salz-/Süßwasser mit stark schwankendem Salzgehalt im Mündungsbereich; Begleitfische: Finte, Stint, Zander; Nährtiere: Borstenwürmer, Garnelen, Zooplankton.",
+            "q": [26, 61, 68, 73, 115]
+          }
+        ]
+      },
+      {
+        "id": "geo-strukturen",
+        "title": "Lebensräume, Durchgängigkeit & Klimawandel",
+        "facts": [
+          {
+            "label": "Ufer & Strukturen",
+            "text": "Uferzone = strukturreichster Bereich (Nahrung, Schutz); Weiden-/Erlen-Gehölzsaum = Beschattung, Uferbefestigung, Unterstand; Totholz (Bäume/Äste) = Unterstand & Nährtierbesiedlung; Gumpen/Kolk = Vertiefung im Fließgewässer.",
+            "q": [36, 47, 50, 51]
+          },
+          {
+            "label": "Laich- & Rückzugslebensräume",
+            "text": "Flachwasserzonen = Jungfisch-Lebensraum & Laichplätze; Kiesbänke = Laichplätze (im Frühjahr beim Watangeln meiden!); Altarme = Kinderstube, Laichplätze, Hochwasser-Rückzugsgebiet; Hochwasser schafft neue Strukturen.",
+            "q": [14, 48, 49, 93, 98]
+          },
+          {
+            "label": "Durchgängigkeit & Querbauwerke",
+            "text": "Durchgängigkeit sichert Erreichen der Laichplätze; Wehre verhindern Laichwanderungen, isolieren Bestände und verlangsamen Strömung (Verschlammung, Erwärmung); Wasserkraftanlagen: fehlende Durchgängigkeit, wenig Restwasser, Turbinenschäden.",
+            "q": [13, 99, 106, 107]
+          },
+          {
+            "label": "Fischwanderhilfen",
+            "text": "Fischaufstiegshilfe = stromaufwärts Überwinden von Hindernissen (z. B. Stauwehre); Fischabstiegshilfe = gefahrlose Abwanderung (Turbinenumgehung).",
+            "q": [16, 17]
+          },
+          {
+            "label": "Klimawandel",
+            "text": "Fließgewässer erwärmen sich, weniger Abfluss bis Trockenfallen, mehr Starkregen/Hochwasser; Seen: stärkere Erwärmung & längere Stagnation mit O₂-Mangel; Fischregionen verschieben sich; zurückgesetzte Fische überleben bei Hitze schlechter.",
+            "q": [18, 43, 44, 45, 46]
+          }
+        ]
+      },
+      {
+        "id": "geo-hege",
+        "title": "Hege, Bewirtschaftung & Fischbesatz",
+        "facts": [
+          {
+            "label": "Hege & Nachhaltigkeit",
+            "text": "Hege erhält/pflegt einen gewässerangepassten Bestand und Ertrags-/Reproduktionsfähigkeit (alle standorttypischen heimischen Arten fördern); nachhaltige Bewirtschaftung = Entnahme + Hege bei Erhalt des Bestandes; Ertragspotenzial = nachhaltig abschöpfbarer Ertrag.",
+            "q": [27, 34, 41, 69, 105]
+          },
+          {
+            "label": "Hege-Instrumente",
+            "text": "Mindestmaß sichert mindestens einmalige Fortpflanzung; Schonzeit schützt ungestörte Fortpflanzung; Fangstatistik ermöglicht Einschätzung von Bestand und Entnahmen.",
+            "q": [112, 113, 114]
+          },
+          {
+            "label": "Biotop- & Bestandshege",
+            "text": "Biotopverbesserung durch Laichplätze & Totholz; Jungfische im Stillgewässer durch flache Uferbereiche fördern; Laichhilfen (z. B. Zanderlaichnester) bei Laichplatzmangel; hohen Weißfischbestand durch weniger Angeldruck auf Raubfische + intensive Weißfisch-Befischung senken.",
+            "q": [29, 87, 88, 89, 90, 132]
+          },
+          {
+            "label": "Verbuttung",
+            "text": "Kleinwüchsigkeit laichreifer Fische durch Massenaufkommen -> Bestände dezimieren zur Wiederherstellung natürlicher Alterspyramide und normalen Wachstums.",
+            "q": [12, 32]
+          },
+          {
+            "label": "Fischbesatz – Wer, Wann, Wie",
+            "text": "Nur Fischereiberechtigter/-rechtsinhaber/-pächter darf besetzen; gerechtfertigt bei zu geringer Naturreproduktion, Wiederansiedlung (nur durch Fachleute!) und nach Fischsterben; Menge nach Ertragsfähigkeit, Bestand, Gewässertyp/-struktur/-größe, Beeinträchtigungen & Prädationsdruck.",
+            "q": [15, 62, 86, 117]
+          },
+          {
+            "label": "Besatzmaterial & Kontrolle",
+            "text": "Nur Fische wählen, die der Gewässerpopulation möglichst nahestehen; vor dem Besatz auf Art und äußere Krankheitsmerkmale prüfen.",
+            "q": [116, 123]
+          },
+          {
+            "label": "Besatzverbote & Fehler",
+            "text": "Gentechnisch veränderte Fische verboten (BNatSchG); verbotene Fische in offenen Gewässern: Sonnenbarsch, Schwarzmeergrundeln, Forellenbarsch; verbotene Krebse: Kamber-, Signal-, Roter Amerikanischer Sumpfkrebs; nie sinnvoll: Hechte + Forellen; keine Aale in Krebsgewässer (fressen Butterkrebse).",
+            "q": [1, 52, 63, 74, 139]
+          },
+          {
+            "label": "Gefahren von Fehl-/Überbesatz",
+            "text": "Einschleppen von Krankheiten/Fremdarten, Störung von Arten-/Altersstruktur und biologischem Gleichgewicht; Überbesatz führt zu Nahrungskonkurrenz, Unterernährung, Verbuttung oder Abwanderung.",
+            "q": [77, 80, 83, 154]
+          }
+        ]
+      },
+      {
+        "id": "geo-artenschutz",
+        "title": "Invasive Arten, Prädatoren & Umweltverhalten",
+        "facts": [
+          {
+            "label": "Gebietsfremde Arten",
+            "text": "Neophyten = nicht heimische Pflanzen; Neozoen = nicht heimische Tiere; invasive Art = verdrängt heimische Arten; Aussetzen beeinträchtigt ökologisches Gleichgewicht; Bisam und Nutria fressen u. a. geschützte Großmuscheln und Amphibien.",
+            "q": [28, 30, 31, 79, 118]
+          },
+          {
+            "label": "Biber",
+            "text": "Positiv: fördert Strukturvielfalt; negativ: Dammbau behindert oder unterbindet Fischwanderung.",
+            "q": [92, 97]
+          },
+          {
+            "label": "Fischfressende Tiere",
+            "text": "Kormorane fressen Fische aller Art & Größe (ernsthafte Bestandsgefährdung möglich); Graureiher frisst Fische, Amphibien, kleinere Nagetiere; Fischotter frisst Fische, Flusskrebse, Amphibien, kleine Wasservögel.",
+            "q": [108, 124, 125, 126]
+          },
+          {
+            "label": "Artenschutz & Verhalten am Wasser",
+            "text": "Alle heimischen Amphibien stehen unter Naturschutz; Uferschwalbe & Eisvogel brüten in Steilufern (Eisvogelschutz: Steilufer erhalten, Nistbereiche schützen); beim Watangeln Großmuschel-Lebensräume meiden; Schnurreste verrotten nicht; verlorenes Blei ist schädliches Schwermetall.",
+            "q": [75, 78, 81, 101, 122, 142]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rk",
+    "kategorie": "3. Rechtskunde (Rk)",
+    "shortTitle": "Rechtskunde",
+    "intro": "Hessisches Fischereigesetz, Pachtrecht, Schonbestimmungen, Tierschutz beim Angeln und Töten sowie Naturschutz.",
+    "topics": [
+      {
+        "id": "rk-fischereirecht",
+        "title": "Fischereirecht, Pacht, Jugend & Zugang",
+        "facts": [
+          {
+            "label": "Fischbegriff & Eigentum",
+            "text": "Fische i. S. d. HFischG sind Fische, Neunaugen, Krebse und Muscheln; Fische in offenen Gewässern sind herrenlos (Fischereirecht ermächtigt zur Aneignung); Eigentumsfischereirecht steht dem Gewässereigentümer zu.",
+            "q": [34, 58, 81, 87]
+          },
+          {
+            "label": "Hegepflicht & Nachhaltigkeit",
+            "text": "Mit dem Fischereirecht ist die Hegepflicht verbunden (Erhalt/Förderung eines gewässerangepassten, artenreichen, gesunden, standortgerechten Bestandes); nachhaltige Fischerei schöpft Ertrag ohne Bestandsbeeinträchtigung ab.",
+            "q": [17, 30, 39]
+          },
+          {
+            "label": "Fischereipachtvertrag",
+            "text": "Befristete Übertragung eines Fischereirechts auf einen Pächter; bedarf der Schriftform; abschließbar durch natürliche oder juristische Personen nach § 15 Abs. 2 HFischG.",
+            "q": [20, 59, 85]
+          },
+          {
+            "label": "Jugendfischerei (Hessen)",
+            "text": "Jugendliche zwischen 10 und 16 Jahren dürfen ohne Fischereischein (mit gezahlter Fischereiabgabe) angeln – aber NICHT ohne Begleitung eines volljährigen Fischereischeininhabers.",
+            "q": [69, 86, 89]
+          },
+          {
+            "label": "Fischereiaufseher & Genehmigungen",
+            "text": "Der amtlich verpflichtete Fischereiaufseher darf Personalien eines Fischwilderers feststellen; Elektrofischerei bedarf der behördlichen Genehmigung.",
+            "q": [73, 84]
+          },
+          {
+            "label": "Betretungs-, Fahr- & Wasserrecht",
+            "text": "Auf überfluteten Grundstücken dürfen Fischereiausübungsberechtigte und Helfer fischen; Campingplatzufer darf betreten werden; PKW nur auf gewidmeten Straßen; Schifffahrt auf Bundeswasserstraßen nicht beeinträchtigen; Gemeingebrauch = erlaubnisfreie Nutzung; Befahrverbote prüfen.",
+            "q": [19, 21, 29, 60, 61, 80]
+          }
+        ]
+      },
+      {
+        "id": "rk-schonbestimmungen",
+        "title": "Schonzeiten, Entnahmemaße & Besatzverbote",
+        "facts": [
+          {
+            "label": "Zuständigkeit & Definitionen",
+            "text": "Bundesländer regeln Mindestmaße/Schonzeiten unterschiedlich (Landesrecht, ergänzend EU/Bund); vor dem Angeln stets informieren. Mindestmaß = Mindestgröße zur Entnahme; Schonzeit = keine gezielte Befischung (ganzjährig = dauerhaft); Baglimits = Tagesfangbegrenzung je Art/Angler.",
+            "q": [5, 24, 26, 27, 28, 44, 53, 54, 57]
+          },
+          {
+            "label": "Konkrete Hessen-Maße & -Regeln",
+            "text": "Hecht: Entnahmemaß 50–90 cm; Äsche: 30–45 cm; Aal: Schonzeit (trotz Laichgebiet außerhalb); Kaulbarsch: ganzjährig frei; Barsch: keine Fangbeschränkung; Regenbogenforelle (24 cm am 01.11.): entnehmbar; Gründling im Juli: keine Geldbuße; Edelkrebs/Flusskrebs: Fang- & Entnahmeverbot.",
+            "q": [62, 63, 66, 67, 72, 76, 82, 94]
+          },
+          {
+            "label": "Besatz- & Aussetzverbote",
+            "text": "In Fließgewässern der Forellenregion ist der Besatz von Bachsaiblingen und Regenbogenforellen verboten; Aquarienfische dürfen nicht in freie Flüsse verbracht werden.",
+            "q": [68, 79, 88]
+          }
+        ]
+      },
+      {
+        "id": "rk-tierschutz",
+        "title": "Tierschutzgesetz & waidgerechtes Angeln",
+        "facts": [
+          {
+            "label": "Grundsatz (§ 1 TierSchG)",
+            "text": "Niemand darf einem Tier ohne vernünftigen Grund Schmerzen, Leiden oder Schäden zufügen; Fische sind Wirbeltiere, das Tierschutzgesetz gilt auch für sie.",
+            "q": [18, 45, 90, 91]
+          },
+          {
+            "label": "Leid & Stress",
+            "text": "Fische können Leid empfinden (bewusstes Schmerzempfinden nicht abschließend geklärt) und Stress (z. B. beim Drill und bei der Hälterung).",
+            "q": [7, 8]
+          },
+          {
+            "label": "Zurücksetzen & Setzkescher",
+            "text": "Generelles Zurücksetzen aller Fische kann gegen das TierSchG verstoßen (kein vernünftiger Grund); nicht entnommene Fische vorsichtig mit nassen Händen abhaken & zurücksetzen; Fische aus dem Setzkescher dürfen NICHT zurückgesetzt werden.",
+            "q": [12, 52, 65]
+          },
+          {
+            "label": "Wett- & Gemeinschaftsfischen",
+            "text": "Wettfischen ist verboten (kein vernünftiger Grund); gemeinschaftliches Fischen zur Erzielung von Geldpreisen ist an allen Gewässern verboten; Gemeinschaftliches Fischen = bekanntgemachte Veranstaltung mit mindestens 7 Personen.",
+            "q": [6, 32, 71, 83]
+          },
+          {
+            "label": "Gerät, Biss & Drill",
+            "text": "Gerät nach Zweckmäßigkeit und Tierschutz wählen; ausgelegte Angeln ständig überwachen; Anhieb unmittelbar nach Biss; Drill mit straffer Schnur so kurz wie möglich; nicht angeln, wo sicheres Anlanden unmöglich ist; mittlere/große Fische mit Unterfangkescher landen.",
+            "q": [9, 10, 13, 50, 51, 55]
+          },
+          {
+            "label": "Schonender Umgang & Öffentlichkeit",
+            "text": "Fische nur mit nassen Händen anfassen (Schleimhautschutz); nie länger als nötig an der Luft lassen; Fotos lebender Fische mit sichtbarem Augendrehreflex (Social Media) können als TierSchG-Verstoß angezeigt werden; Töten stets verantwortungsvoll durchführen.",
+            "q": [14, 15, 23, 40]
+          }
+        ]
+      },
+      {
+        "id": "rk-toeten",
+        "title": "Betäuben, Töten, Krebse & Abfälle",
+        "facts": [
+          {
+            "label": "Rechtsgrundlage & Sachkunde",
+            "text": "Tierschutz-Schlachtverordnung beachten; zum Betäuben und Töten ist der Sachkundenachweis (Kenntnisse und Fähigkeiten) erforderlich.",
+            "q": [31, 43]
+          },
+          {
+            "label": "Reihenfolge Hilfsmittel (Entnahme)",
+            "text": "Landehilfe (Kescher) -> Maßband -> Schlagholz -> scharfes Messer -> Hakenlöser/Hakenlösezange.",
+            "q": [41]
+          },
+          {
+            "label": "Waidgerechtes Töten (Standard)",
+            "text": "Betäuben durch Schlag auf den Gehirnschädel mit stumpfem Gegenstand/Schlagholz (Lage des Gehirns kennen!) -> Kontrolle: Ausbleiben des Augendrehreflexes -> Entbluten durch Kiemenrundschnitt oder Herzstich mit scharfem Messer.",
+            "q": [11, 42, 46, 47, 56, 78]
+          },
+          {
+            "label": "Ausnahmen ohne vorherige Betäubung",
+            "text": "Aale (Wirbelsäulenstich direkt hinter dem Kopf + sofortiges Entfernen der Eingeweide inkl. Herz) und Plattfische (schneller Schnitt durch Kehle und Wirbelsäule).",
+            "q": [37, 48, 49]
+          },
+          {
+            "label": "Krebse & Schlachtabfälle",
+            "text": "Flusskrebse auf feuchter Unterlage im Transportbehältnis aufbewahren/transportieren; Töten durch einzelnes Einwerfen in stark kochendes Wasser; Fischeingeweide sind Abfall und dürfen nicht ins Gewässer geworfen werden.",
+            "q": [2, 3, 74]
+          }
+        ]
+      },
+      {
+        "id": "rk-verbote",
+        "title": "Verbotene Fangmittel & Messer",
+        "facts": [
+          {
+            "label": "Verbotene Fanggeräte & Stellen",
+            "text": "Schlingen, Reißangeln und Harpunen sind grundsätzlich verboten; an und in Fischwanderhilfen gilt Angelverbot; Aalreusen dürfen Fließgewässer höchstens bis zur halben Breite absperren.",
+            "q": [1, 36, 64, 77]
+          },
+          {
+            "label": "Waffengesetz (Messer)",
+            "text": "Stehende Messer mit über 12 cm Klingenlänge dürfen bei Fischerei und Jagd geführt werden (sonst nur in verschlossenen Behältnissen).",
+            "q": [4]
+          }
+        ]
+      },
+      {
+        "id": "rk-naturschutz",
+        "title": "Natur-, Biotop-, Arten- & Gewässerschutz",
+        "facts": [
+          {
+            "label": "Artenschutz & Biotopschutz (BNatSchG)",
+            "text": "Neben Fischereirecht stets Arten- und Tierschutz beachten; Biotopschutz schützt besonders bedeutsame Lebensräume, darunter naturnahe Bereiche fließender und stehender Binnengewässer inkl. Vegetation.",
+            "q": [16, 22, 38]
+          },
+          {
+            "label": "Freischneideverbot & Schutzgebiete",
+            "text": "Gehölze und Röhrichte vom 1. März bis 30. September grundsätzlich nicht schneiden/beseitigen; in Schutzgebieten kann Angeln eingeschränkt/verboten sein (in NSG je nach Verordnung; Beschränkung sinnvoll, wenn Schutzzweck es erfordert & Hege gewährleistet ist).",
+            "q": [33, 35, 92, 93]
+          },
+          {
+            "label": "Geschützte Arten & EU-WRRL",
+            "text": "Alle einheimischen Froscharten sind besonders geschützt (nie als Köder!); Kormorane nicht mit Schrotflinte abschießen; EU-WRRL (2000/60/EG) fordert guten ökologischen & chemischen Zustand bzw. gutes ökologisches Potenzial.",
+            "q": [25, 70, 75]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gk",
+    "kategorie": "4. Gerätekunde (Gk)",
+    "shortTitle": "Gerätekunde",
+    "intro": "Ruten, Rollen, Schnüre, Haken, Posen, Angelmethoden, Köderkunde sowie sachgerechte Fischverwertung.",
+    "topics": [
+      {
+        "id": "gk-ruten",
+        "title": "Angelruten, Ringe & Zubehör",
+        "facts": [
+          {
+            "label": "Steckrute vs. Teleskoprute",
+            "text": "Steckrute: ≥ 2 zusammensteckbare Teile (Nachteil: ungünstigere Transportlänge); Teleskoprute: zusammenschiebbar (Nachteil: schlechtere Aktion bei gleicher Länge/Wurfgewicht; Spitze zuletzt und vorsichtig einschieben).",
+            "q": [14, 19, 56, 57, 84]
+          },
+          {
+            "label": "Kohlefaserruten",
+            "text": "Trotz großer Steifheit besonders leicht und gut handhabbar; Vorsicht bei Gewitter und unter Stromleitungen.",
+            "q": [92, 103]
+          },
+          {
+            "label": "Spezielle Ruten & Längen",
+            "text": "Feederrute = sensible Endspitze zur Bissanzeige; kurze Rute = leichtes Spinnfischen; Hechtrute (toter Köderfisch) = über 2,50 m; Schnur an Kopfrute ≈ Rutenlänge; Wurfgewicht nicht überschreiten (Bruchgefahr).",
+            "q": [3, 17, 107, 111, 115]
+          },
+          {
+            "label": "Rutenringe & Pflege",
+            "text": "Leitringe = zwischen Führungs- und Endring; Spitzen-/Endringe am stärksten belastet; Rollenringe = Big-Game-Fischen; Ringe regelmäßig auf Rillen/Risse/feste Bindungen prüfen (schadhafte Ringe führen zu Schnurabriss im Drill).",
+            "q": [6, 18, 58, 101, 114]
+          },
+          {
+            "label": "Rod-Pod",
+            "text": "Rutenhalter, der vorwiegend beim Karpfenangeln eingesetzt wird.",
+            "q": [33]
+          }
+        ]
+      },
+      {
+        "id": "gk-rollen",
+        "title": "Angelrollen & Bremse",
+        "facts": [
+          {
+            "label": "Stationärrolle",
+            "text": "Spule steht beim Einholen fest, Achse parallel zur Rute, mit Schnurfangbügel; NICHT geeignet zum Fliegenfischen; kleine Stationärrolle nicht für Hecht (fasst zu wenig starke Schnur).",
+            "q": [1, 16, 71, 96, 108]
+          },
+          {
+            "label": "Multirolle",
+            "text": "Schnurspule dreht sich / rotiert; NICHT geeignet zum Fliegenfischen.",
+            "q": [15, 70, 80]
+          },
+          {
+            "label": "Schnurbremse & Perücke",
+            "text": "Schnurbremse verhindert Schnurriss im Drill und wird nach Reißfestigkeit der Vorfach-/Hauptschnur eingestellt; Perücke = ohne Kontrolle ablaufende, verhedderte Schnur.",
+            "q": [60, 72, 95, 97]
+          }
+        ]
+      },
+      {
+        "id": "gk-schnuere",
+        "title": "Schnüre, Vorfach, Knoten & Wirbel",
+        "facts": [
+          {
+            "label": "Monofil vs. Multifil",
+            "text": "Monofil = einfädige Kunststoffschnur (dunkel & kühl lagern; 0,30 mm ≈ > 3,3 kg Tragkraft); Multifil = gedrehte/geflochtene Schnur (im Winter bei starkem Frost vermeiden: eingedrungenes Wasser gefriert -> Bruch).",
+            "q": [4, 12, 13, 87, 88]
+          },
+          {
+            "label": "Klassifizierung & Wahl",
+            "text": "Angelschnüre nach Durchmesser & Tragkraft (Wahl nach Zielfisch, Fischgröße & Gewässer); Fliegenschnüre nach Gewicht (AFTMA): DT 6 F = schwimmend, F / S = Schwimmschnur mit 3 m sinkender Spitze.",
+            "q": [73, 74, 78, 82, 112]
+          },
+          {
+            "label": "Hauptschnur, Vorfach & Schlagschnur",
+            "text": "Hauptschnur = auf der Rolle bis zum Vorfach; Vorfach = dünnerer Teil zwischen Haken & Hauptschnur (Friedfisch: nächst kleinerer Durchmesser); Schlagschnur = stärkere Schnur vorn an der Hauptschnur; Stahlvorfach Hecht (toter Köderfisch) ≥ 35 cm.",
+            "q": [93, 99, 104, 106, 109]
+          },
+          {
+            "label": "Knoten, Pflege & Gerätetest",
+            "text": "Knoten senken Tragkraft; Monofil beim Zusammenziehen anfeuchten; Schnur vor jedem Angeln prüfen; aufgeraute erste Meter abschneiden & entsorgen; wichtigster Gerätetest vor Beginn = Zugprobe + Bremse einstellen.",
+            "q": [20, 21, 62, 68, 81]
+          },
+          {
+            "label": "Wirbel",
+            "text": "Vermeidet Schnurverdrehung/-drall (v. a. beim Spinnfischen); sollte größere Tragfähigkeit als die Hauptschnur haben.",
+            "q": [36, 61, 94]
+          }
+        ]
+      },
+      {
+        "id": "gk-montage",
+        "title": "Haken, Posen, Blei & Bissanzeiger",
+        "facts": [
+          {
+            "label": "Abstimmungsregeln",
+            "text": "Schnur nicht dünner, Haken nicht kleiner als nötig; großer Haken + starke Schnur + steife Spitze bzw. kleiner Haken + dünne Schnur + weiche Spitze.",
+            "q": [34, 35]
+          },
+          {
+            "label": "Haken & Lösen",
+            "text": "Hakengröße 1, 2, 3 = große Haken; Einfachhaken für Karpfenartige; Drilling = 3 Spitzen; Schonhaken = ohne Widerhaken (schonendes Zurücksetzen); Lösen mit Lösezange/Hakenlöser.",
+            "q": [5, 25, 37, 69, 105, 110]
+          },
+          {
+            "label": "Pose & Beschwerung",
+            "text": "Pose = auftreibender Bissanzeiger; Laufpose bei Tiefe > Rutenlänge (Stopperknoten/Gummistopper); Beschwerung als Wurfgewicht & zum Austarieren (senkrechte Stellung durch Gewichte unter der Pose ≤ Auftrieb).",
+            "q": [2, 24, 75, 79, 91]
+          },
+          {
+            "label": "Bleiformen",
+            "text": "Posenangeln = Schrotbleie; Grundangeln = Sarg- und Birnenblei; Brandungsangeln = Krallenblei.",
+            "q": [64, 65, 66]
+          },
+          {
+            "label": "Bissanzeiger & Hilfsmittel",
+            "text": "Knicklicht = selbstleuchtend fürs Nachtangeln; Spürangeln = Biss mit Fingern spüren; Boilie ist KEIN Bissanzeiger; Selbsthakmontage = kein unmittelbarer Anhieb nötig; Sbirolino = leichte Köder weit werfen; Ködernadel = Köder aufziehen; Köderfischsenke = Kleinfischfanggerät.",
+            "q": [9, 10, 11, 46, 85, 90, 100]
+          }
+        ]
+      },
+      {
+        "id": "gk-methoden",
+        "title": "Angelmethoden & Zielfische",
+        "facts": [
+          {
+            "label": "Friedfisch- & Grundmethoden",
+            "text": "Stippangeln = kleine Weißfische (Maden, Mais, Teig); Posenangeln = Rotaugen; Grundangeln = Aal & Karpfen (Würmer, toter Köderfisch, Boilies).",
+            "q": [38, 39, 44, 45, 50, 55]
+          },
+          {
+            "label": "Raubfisch- & Fliegenmethoden",
+            "text": "Spinnangeln = Hecht & Zander (Blinker, Spinner, Twister; Köderführung entscheidend); Schleppangeln = vom fahrenden Boot (Wobbler, Blinker, Gummifisch; Hecht monofil: 30–50 m Schnur im Wasser); Fliegenfischen = Forellen (Fliegen, Nymphen, Streamer).",
+            "q": [32, 41, 42, 52, 53, 54, 86, 98]
+          },
+          {
+            "label": "Meeresmethoden",
+            "text": "Brandungsangeln = Grundangeln vom Meeresstrand auf Dorsch & Flunder (Wattwürmer, Fetzenköder, Seeringelwürmer); Paternosterangeln = Hering.",
+            "q": [22, 40, 43, 51]
+          },
+          {
+            "label": "Besondere Einsatzbedingungen",
+            "text": "Watfischen = im Wasser stehend/gehend (Gefahr: Wathose füllt sich bei Sturz -> Ertrinken); Streetfishing = Stadtgebiet (Passanten nicht gefährden); Gewässer mit Berufsfischern: schwer erkennbare Fanggeräte beachten.",
+            "q": [7, 23, 26, 47, 49]
+          }
+        ]
+      },
+      {
+        "id": "gk-koeder",
+        "title": "Köderkunde",
+        "facts": [
+          {
+            "label": "Natur- & Teigköder",
+            "text": "Toter Köderfisch für Zander, Aal, Hecht; Boilies = gekochte Teigkugeln zum Fang von Karpfenartigen (Cypriniden).",
+            "q": [30, 48]
+          },
+          {
+            "label": "Kunstköder",
+            "text": "Blinker = taumelnder Metallköder; Spinner = gut für Flussbarsch; Wobbler = Tauchschaufel; Twister = Raubfischköder; Pilker = schwerer Metallköder (Heben & Senken imitiert Beutefisch); Jig = stellt Tintenfisch dar.",
+            "q": [29, 31, 63, 83, 102, 113]
+          },
+          {
+            "label": "Fliegenköder",
+            "text": "Trockenfliegen schwimmen auf der Wasseroberfläche; der Streamer ist im Regelfall größer als die Nymphe.",
+            "q": [8, 89]
+          }
+        ]
+      },
+      {
+        "id": "gk-verwertung",
+        "title": "Fischverarbeitung, Hygiene & Räuchern",
+        "facts": [
+          {
+            "label": "Ausnehmen",
+            "text": "Beim Öffnen der Bauchdecke die Gallenblase nicht beschädigen; die Niere separat entfernen.",
+            "q": [67, 77]
+          },
+          {
+            "label": "Lagerung & Frische",
+            "text": "Zu lange/unsachgemäße Lagerung führt zu Keimwachstum und veränderter Fleischbeschaffenheit; nicht verzehrtauglich = trübe Augen, starker Fischgeruch, schlechte Fleischbeschaffenheit (Drucktest).",
+            "q": [59, 76]
+          },
+          {
+            "label": "Räuchern",
+            "text": "Heißräuchern bei über 65 °C; Kalträuchern bei nicht mehr als 20 °C.",
+            "q": [27, 28]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sfk",
+    "kategorie": "5. Spezielle Fischkunde",
+    "shortTitle": "Spezielle Fischkunde",
+    "intro": "Steckbriefe, Erkennungsmerkmale, Lebensweise und Fortpflanzung einzelner Fischarten und Flusskrebse.",
+    "topics": [
+      {
+        "id": "sfk-cypriniden",
+        "title": "Karpfenartige & Schmerlen",
+        "facts": [
+          {
+            "label": "Merkmale & Räuber",
+            "text": "Schlundzähne sind bei Karpfenartigen besonders ausgeprägt; Döbel (Aitel) und Rapfen verhalten sich ausgewachsen wie Großtierfresser (Raubfische).",
+            "q": [21, 31]
+          },
+          {
+            "label": "Schleie, Karausche & Giebel",
+            "text": "Schleie: 2 Bartfäden, lebt fortpflanzungsfähig zwischen Pflanzen am Bodengrund; Schleie & Karausche haben geringe O₂-Ansprüche; Rückenflosse Karausche konvex (nach außen), Giebel konkav; Giebel hat keine Barteln (Unterschied zu Schuppenkarpfen).",
+            "q": [1, 8, 12, 24, 32]
+          },
+          {
+            "label": "Brasse, Rotfeder & Moderlieschen",
+            "text": "Brasse (Blei): Maul rüsselartig vorstreckbar; Rotfeder: scharf gekielter Bauch zwischen Bauch- und Afterflossen; Moderlieschen: < 10 cm, Weiher-Schwarmfisch, spindelförmig, oberständiges Maul, kurze Seitenlinie, Bauch hinter Bauchflossen gekielt.",
+            "q": [5, 17, 35]
+          },
+          {
+            "label": "Barbe & Bachschmerle",
+            "text": "Barbe: seltener Grundfisch (fehlende Kiesbänke), 4 Barteln, giftiger Rogen; Bachschmerle: Grundfisch klarer, sandig-kiesiger Gewässer, länglich-rundlich, kleine Augen, 6 Barteln, abgerundete Flossen.",
+            "q": [34, 36]
+          }
+        ]
+      },
+      {
+        "id": "sfk-raub-salmoniden",
+        "title": "Salmoniden, Stint, Hecht & Barschartige",
+        "facts": [
+          {
+            "label": "Salmoniden & Fettflosse",
+            "text": "Zu den Salmoniden zählen Meerforelle, Bachforelle, Lachs und Huchen; neben Forellen & Zwergwels besitzen auch Coregonen und Stint eine Fettflosse.",
+            "q": [23, 28]
+          },
+          {
+            "label": "Stint",
+            "text": "Heringsgroßer Küstenfisch (bis 30 cm), bezahntes oberständiges Maul, Fettflosse, Geruch nach frischer Salatgurke; laicht in Flüssen (Elbe, Weser).",
+            "q": [30]
+          },
+          {
+            "label": "Hecht & Zander",
+            "text": "Hechtweibchen: laichreif nach Vollendung des 3. Lebensjahres, 20.000–50.000 Eier/kg Körpergewicht, laicht an flachen verkrauteten Uferstellen; Zander laicht von April bis Mai.",
+            "q": [4, 6, 13, 25]
+          },
+          {
+            "label": "Barschartige",
+            "text": "Flussbarsch vs. Kaulbarsch: Unterscheidung über Rückenflossen (Flussbarsch: getrennte Rückenflossen, erste stachelstrahlig mit schwarzem Fleck am Hinterrand – 0 Fehler); Zingel, Streber und Schrätzer leben nur im Donaueinzugsgebiet.",
+            "q": [7, 18, 33]
+          }
+        ]
+      },
+      {
+        "id": "sfk-weitere",
+        "title": "Aal, Stichling, Koppe, Stör & Plattfische",
+        "facts": [
+          {
+            "label": "Europäischer Aal",
+            "text": "Besitzt Brust-, aber keine Bauchflossen; Weibchen größer; geschlechtsreife abwandernde Aale = Blankaale; laicht nur einmal im Leben in der Sargasso-See.",
+            "q": [9, 14, 16, 26, 27]
+          },
+          {
+            "label": "Stichling & Mühlkoppe",
+            "text": "Stichling betreibt intensive Brutpflege (Männchen baut Nest für Eier mehrerer Weibchen); Mühlkoppe (Groppe) hat keine Schwimmblase.",
+            "q": [2, 15, 29]
+          },
+          {
+            "label": "Sterlet & Scholle",
+            "text": "Sterlet gehört zu den störartigen Fischen; Scholle trägt auf Augenseite und Flossensäumen deutliche rote Punkte.",
+            "q": [19, 20]
+          }
+        ]
+      },
+      {
+        "id": "sfk-krebse",
+        "title": "Flusskrebse",
+        "facts": [
+          {
+            "label": "Heimische & fremde Krebse",
+            "text": "Steinkrebs ist einheimisch; Eier des Edelkrebses entwickeln sich unter dem Hinterleib des Weibchens; Flusskrebse sind durch Krebspest und Wasserverunreinigung bedroht; Signalkrebs ist nicht einheimisch und kein Besatzkrebs.",
+            "q": [3, 10, 11, 22]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -17,6 +17,11 @@
         </div>
       </div>
 
+      <nav class="nav-tabs" aria-label="Hauptnavigation">
+        <button class="nav-tab active" data-view="exam" id="tabExamBtn">Prüfung &amp; Üben</button>
+        <button class="nav-tab" data-view="learn" id="tabLearnBtn">Lernen</button>
+      </nav>
+
       <div class="header-stats">
         <span class="stat-pill" id="catalogStat">Fragenkatalog: 563 Fragen</span>
         <button class="btn btn-ghost small" id="themeToggleBtn" title="Farbschema wechseln">
@@ -79,6 +84,7 @@
         <div class="exam-start-actions">
           <button id="startExamBtn" class="btn btn-primary btn-lg">Probeklausur jetzt starten</button>
           <button id="startRandomBtn" class="btn btn-secondary btn-lg">Zufällige Fragen üben</button>
+          <button id="openLearnFromStartBtn" class="btn btn-ghost btn-lg">Kompaktwissen lernen</button>
         </div>
 
         <div id="randomPromptBox" class="random-prompt hidden">
@@ -227,6 +233,50 @@
         </div>
       </div>
     </section>
+
+    <section id="view-learn" class="view">
+      <div class="learn-layout">
+        <aside class="card sidebar">
+          <div class="sidebar-header">
+            <h2>Kompaktwissen</h2>
+            <p class="muted small" id="learnProgressSummary">0 / 34 Themen gelernt · 563 Fragen</p>
+            <input
+              type="search"
+              id="learnSearchInput"
+              class="search-input"
+              placeholder="Stichwort, Fischart, Gesetz oder #Nr. suchen..."
+              autocomplete="off"
+            />
+          </div>
+          <div id="learnTree" class="course-tree"></div>
+        </aside>
+
+        <div class="learn-content">
+          <div class="card learn-hero-card">
+            <div class="learn-hero-head">
+              <div>
+                <span class="badge badge-accent">Alle 563 Prüfungsfragen &amp; Lösungen</span>
+                <h1>Kompaktwissen Fischerprüfung Hessen</h1>
+                <p class="muted small">
+                  Alle prüfungsrelevanten Fakten aus allen 5 Sachgebieten kurz und bündig zusammengefasst.
+                  Klicke auf eine <strong>#Nr.</strong>-Marke, um die zugehörige Originalfrage direkt zu üben.
+                </p>
+              </div>
+            </div>
+            <div id="learnCategoryPills" class="learn-cat-pills"></div>
+            <div class="learn-toolbar">
+              <span class="muted small" id="learnMatchSummary">5 Sachgebiete</span>
+              <div class="learn-toolbar-actions">
+                <button id="learnExpandAllBtn" class="btn btn-ghost small">Alle aufklappen</button>
+                <button id="learnCollapseAllBtn" class="btn btn-ghost small">Alle zuklappen</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="learnSectionsContainer" class="learn-sections"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -266,6 +316,22 @@
         <button id="copySyncUrlBtn" class="btn btn-primary">Link kopieren</button>
       </div>
       <p class="muted small" id="copySyncFeedback"></p>
+    </div>
+  </div>
+
+  <div id="learnQuestionModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="learnModalMeta">
+    <div class="card modal-card learn-question-modal-card">
+      <div class="modal-head">
+        <span class="badge badge-accent" id="learnModalMeta">Frage</span>
+        <button id="closeLearnModalBtn" class="btn btn-ghost small" aria-label="Schließen">✕</button>
+      </div>
+      <h2 class="question-text" id="learnModalQuestion">Frage...</h2>
+      <div id="learnModalOptions" class="options-list"></div>
+      <div id="learnModalFeedback"></div>
+      <div class="quiz-footer">
+        <span class="muted small">Tastatur: <strong>1–3</strong> Antwort · <strong>Esc</strong> Schließen</span>
+        <button id="learnModalRevealBtn" class="btn btn-ghost small">Lösung anzeigen</button>
+      </div>
     </div>
   </div>
 

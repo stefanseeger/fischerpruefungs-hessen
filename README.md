@@ -7,6 +7,9 @@ Interaktive Lern- und Prüfungsvorbereitung für die staatliche Fischerprüfung 
 
 ## Funktionen
 
+- **Lernen (Kompaktwissen):**
+  - Alle 563 Prüfungsfragen und Lösungen aus allen 5 Sachgebieten thematisch gegliedert, kurz und bündig zusammengefasst
+  - Volltext- und Fragennummern-Suche (`#Nr.`), Themen-Fortschrittsmarkierung (*Gelernt*) sowie direkter Klick auf jede `#Nr.`-Marke zum Üben der Originalfrage
 - **Probeklausur nach Prüfungsordnung (HFischV):**
   - 60 zufällig ausgewählte Fragen (12 Fragen je Sachgebiet aus allen 5 Sachgebieten)
   - 120 Minuten Countdown-Timer mit automatischer Abgabe

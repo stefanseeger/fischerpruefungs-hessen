@@ -3,15 +3,25 @@
 const STORAGE_KEY = "fischerpruefung_hessen_progress_v1";
 const LEGACY_STORAGE_KEY = "fk_hessen_progress_v1";
 const THEME_STORAGE_KEY = "fischerpruefung_hessen_theme";
+const LEARN_DONE_STORAGE_KEY = "fischerpruefung_hessen_learn_done_v1";
 const EXAM_DURATION_SECONDS = 120 * 60; // 120 Minuten nach HFischV
 const EXAM_QUESTIONS_PER_CAT = 12;      // 12 Fragen * 5 Sachgebiete = 60 Fragen
 const EXAM_MIN_TOTAL = 45;              // Mindestens 45/60 gesamt
 const EXAM_MIN_PER_CAT = 9;             // Mindestens 9/12 pro Sachgebiet
 
 const state = {
+  activeView: "exam",
   questions: [],
   categories: [],
   progress: loadProgress(),
+  learn: {
+    categories: [],
+    activeCat: "all",
+    query: "",
+    doneTopics: loadLearnDone(),
+    modalQuestion: null,
+    modalAnsweredKey: null,
+  },
   random: {
     items: [],
     pos: 0,
@@ -62,6 +72,35 @@ function saveProgress() {
     })
   );
   updateCatalogStat();
+}
+
+function loadLearnDone() {
+  try {
+    const raw = localStorage.getItem(LEARN_DONE_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return new Set(parsed);
+    }
+  } catch {
+    // Ignore corrupted storage
+  }
+  return new Set();
+}
+
+function saveLearnDone() {
+  localStorage.setItem(
+    LEARN_DONE_STORAGE_KEY,
+    JSON.stringify([...state.learn.doneTopics])
+  );
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 function updateCatalogStat() {
@@ -1178,9 +1217,34 @@ function checkIncomingSync() {
 function initKeyboardShortcuts() {
   document.addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+    const shareModalOpen = !document.getElementById("shareModal").classList.contains("hidden");
+    const learnModalOpen = !document.getElementById("learnQuestionModal").classList.contains("hidden");
+
+    if (e.key === "Escape") {
+      if (learnModalOpen) {
+        closeLearnQuestionModal();
+        return;
+      }
+      if (shareModalOpen) {
+        document.getElementById("shareModal").classList.add("hidden");
+        return;
+      }
+    }
+
     const tag = document.activeElement?.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-    if (!document.getElementById("shareModal").classList.contains("hidden")) return;
+    if (shareModalOpen) return;
+
+    if (learnModalOpen) {
+      if (e.key === "1" || e.key === "2" || e.key === "3") {
+        const idx = Number(e.key) - 1;
+        document.querySelectorAll("#learnModalOptions .option-btn")[idx]?.click();
+      }
+      return;
+    }
+
+    if (state.activeView !== "exam") return;
 
     const examVisible = !document.getElementById("examActiveScreen").classList.contains("hidden");
     const randomVisible = !document.getElementById("randomPracticeScreen").classList.contains("hidden");
@@ -1256,33 +1320,447 @@ async function fetchQuestions() {
   return await fallbackRes.json();
 }
 
+async function fetchLearnData() {
+  try {
+    const res = await fetch("./data/lernwissen.json");
+    if (res.ok) return await res.json();
+  } catch {
+    // Ignore fetch error; UI will show empty state
+  }
+  return [];
+}
+
+function switchView(viewName, force = false) {
+  if (viewName === state.activeView) return;
+  if (
+    !force &&
+    viewName === "learn" &&
+    state.exam.active &&
+    !confirm("Eine Probeklausur läuft gerade (Timer läuft im Hintergrund weiter). Trotzdem zu Lernen wechseln?")
+  ) {
+    return;
+  }
+
+  state.activeView = viewName;
+  document.getElementById("view-exam").classList.toggle("active", viewName === "exam");
+  document.getElementById("view-learn").classList.toggle("active", viewName === "learn");
+  document.querySelectorAll(".nav-tab[data-view]").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.view === viewName);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function getFilteredLearnData() {
+  const query = state.learn.query.trim().toLowerCase();
+  const numQuery = query.replace(/^#/, "");
+  const isNumSearch = /^\d+$/.test(numQuery);
+  const activeCat = state.learn.activeCat;
+
+  return state.learn.categories
+    .filter((cat) => activeCat === "all" || cat.id === activeCat)
+    .map((cat) => {
+      if (!query) return cat;
+      const catMatches =
+        cat.shortTitle.toLowerCase().includes(query) ||
+        cat.kategorie.toLowerCase().includes(query);
+      const matchedTopics = cat.topics
+        .map((topic) => {
+          const topicMatches = topic.title.toLowerCase().includes(query);
+          if (catMatches || topicMatches) return topic;
+          const matchedFacts = topic.facts.filter((f) => {
+            const textMatch =
+              f.label.toLowerCase().includes(query) ||
+              f.text.toLowerCase().includes(query);
+            const refMatch = isNumSearch && f.q.includes(Number(numQuery));
+            return textMatch || refMatch;
+          });
+          if (matchedFacts.length === 0) return null;
+          return { ...topic, facts: matchedFacts };
+        })
+        .filter(Boolean);
+
+      if (matchedTopics.length === 0) return null;
+      return { ...cat, topics: matchedTopics };
+    })
+    .filter(Boolean);
+}
+
+function renderLearnCategoryPills() {
+  const container = document.getElementById("learnCategoryPills");
+  if (!container) return;
+  container.innerHTML = "";
+
+  const allBtn = document.createElement("button");
+  allBtn.className = `btn btn-secondary small ${state.learn.activeCat === "all" ? "active" : ""}`;
+  allBtn.textContent = `Alle Sachgebiete (${state.learn.categories.length})`;
+  allBtn.addEventListener("click", () => {
+    state.learn.activeCat = "all";
+    renderLearnCategoryPills();
+    renderLearnSidebar();
+    renderLearnContent();
+  });
+  container.appendChild(allBtn);
+
+  state.learn.categories.forEach((cat) => {
+    const btn = document.createElement("button");
+    btn.className = `btn btn-secondary small ${state.learn.activeCat === cat.id ? "active" : ""}`;
+    btn.textContent = cat.shortTitle;
+    btn.addEventListener("click", () => {
+      state.learn.activeCat = cat.id;
+      renderLearnCategoryPills();
+      renderLearnSidebar();
+      renderLearnContent();
+    });
+    container.appendChild(btn);
+  });
+}
+
+function renderLearnSidebar() {
+  const totalTopics = state.learn.categories.reduce((acc, c) => acc + c.topics.length, 0);
+  const doneCount = state.learn.categories.reduce(
+    (acc, c) => acc + c.topics.filter((t) => state.learn.doneTopics.has(t.id)).length,
+    0
+  );
+  const totalQuestions = state.questions.length || 563;
+  const summaryEl = document.getElementById("learnProgressSummary");
+  if (summaryEl) {
+    summaryEl.textContent = `${doneCount} / ${totalTopics} Themen gelernt · ${totalQuestions} Fragen`;
+  }
+
+  const treeEl = document.getElementById("learnTree");
+  if (!treeEl) return;
+  treeEl.innerHTML = "";
+
+  state.learn.categories.forEach((cat) => {
+    const group = document.createElement("div");
+    group.className = "module-group";
+
+    const catDone = cat.topics.filter((t) => state.learn.doneTopics.has(t.id)).length;
+    const catBtn = document.createElement("button");
+    catBtn.className = `learn-tree-cat-btn ${state.learn.activeCat === cat.id ? "active" : ""}`;
+    catBtn.innerHTML = `<span>${escapeHtml(cat.shortTitle)}</span><span class="chapter-count">${catDone}/${cat.topics.length}</span>`;
+    catBtn.addEventListener("click", () => {
+      state.learn.activeCat = state.learn.activeCat === cat.id ? "all" : cat.id;
+      renderLearnCategoryPills();
+      renderLearnSidebar();
+      renderLearnContent();
+    });
+    group.appendChild(catBtn);
+
+    cat.topics.forEach((topic) => {
+      const isDone = state.learn.doneTopics.has(topic.id);
+      const tBtn = document.createElement("button");
+      tBtn.className = `learn-tree-btn ${isDone ? "done" : ""}`;
+      tBtn.innerHTML = `
+        <span class="learn-tree-title">${isDone ? "✓ " : ""}${escapeHtml(topic.title)}</span>
+        <span class="chapter-count">${topic.facts.length}</span>
+      `;
+      tBtn.addEventListener("click", () => {
+        if (state.learn.activeCat !== "all" && state.learn.activeCat !== cat.id) {
+          state.learn.activeCat = cat.id;
+          renderLearnCategoryPills();
+          renderLearnSidebar();
+          renderLearnContent();
+        }
+        const target = document.getElementById(`topic-${topic.id}`);
+        if (target) {
+          target.open = true;
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+      group.appendChild(tBtn);
+    });
+
+    treeEl.appendChild(group);
+  });
+}
+
+function practiceCategoryFromLearn(kategorie) {
+  switchView("exam");
+  if (state.exam.active) return;
+
+  document.getElementById("randomPracticeScreen").classList.add("hidden");
+  document.getElementById("examResultsScreen").classList.add("hidden");
+  document.getElementById("examStartScreen").classList.remove("hidden");
+  document.getElementById("catalogSearchSection").classList.remove("hidden");
+
+  document
+    .querySelectorAll('#randomCategoryCheckboxes input[type="checkbox"]')
+    .forEach((cb) => {
+      cb.checked = cb.value === kategorie;
+    });
+  updateRandomPromptCounts();
+  const promptBox = document.getElementById("randomPromptBox");
+  promptBox.classList.remove("hidden");
+  promptBox.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function renderLearnContent() {
+  const container = document.getElementById("learnSectionsContainer");
+  const matchSummary = document.getElementById("learnMatchSummary");
+  if (!container) return;
+
+  const filtered = getFilteredLearnData();
+  const topicCount = filtered.reduce((acc, c) => acc + c.topics.length, 0);
+  const factCount = filtered.reduce(
+    (acc, c) => acc + c.topics.reduce((s, t) => s + t.facts.length, 0),
+    0
+  );
+  if (matchSummary) {
+    matchSummary.textContent = `${filtered.length} Sachgebiete · ${topicCount} Themen · ${factCount} Merkpunkte`;
+  }
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="card"><p class="muted">Keine passenden Lerninhalte für diese Suche gefunden.</p></div>`;
+    return;
+  }
+
+  container.innerHTML = "";
+  filtered.forEach((cat) => {
+    const catSection = document.createElement("section");
+    catSection.className = "card learn-cat-section";
+
+    const catQuestionCount = state.questions.filter((q) => q.kategorie === cat.kategorie).length;
+    const header = document.createElement("div");
+    header.className = "learn-cat-header";
+    header.innerHTML = `
+      <div>
+        <span class="badge badge-info">${escapeHtml(cat.kategorie)} · ${catQuestionCount} Fragen</span>
+        <h2>${escapeHtml(cat.shortTitle)}</h2>
+        <p class="muted small">${escapeHtml(cat.intro)}</p>
+      </div>
+    `;
+    const practiceBtn = document.createElement("button");
+    practiceBtn.className = "btn btn-secondary small";
+    practiceBtn.textContent = "Sachgebiet üben";
+    practiceBtn.addEventListener("click", () => practiceCategoryFromLearn(cat.kategorie));
+    header.appendChild(practiceBtn);
+    catSection.appendChild(header);
+
+    const topicsWrap = document.createElement("div");
+    topicsWrap.className = "learn-topics-list";
+
+    cat.topics.forEach((topic) => {
+      const isDone = state.learn.doneTopics.has(topic.id);
+      const details = document.createElement("details");
+      details.className = `learn-topic-card ${isDone ? "done" : ""}`;
+      details.id = `topic-${topic.id}`;
+      details.open = true;
+
+      const summary = document.createElement("summary");
+      summary.className = "learn-topic-summary";
+      summary.innerHTML = `
+        <div class="learn-topic-title-wrap">
+          <span class="learn-topic-arrow" aria-hidden="true">▸</span>
+          <span class="learn-topic-title">${escapeHtml(topic.title)}</span>
+          <span class="chapter-count">${topic.facts.length} Punkte</span>
+        </div>
+      `;
+
+      const doneLabel = document.createElement("label");
+      doneLabel.className = "learn-done-toggle";
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = isDone;
+      checkbox.addEventListener("click", (e) => e.stopPropagation());
+      checkbox.addEventListener("change", () => {
+        if (checkbox.checked) state.learn.doneTopics.add(topic.id);
+        else state.learn.doneTopics.delete(topic.id);
+        saveLearnDone();
+        details.classList.toggle("done", checkbox.checked);
+        renderLearnSidebar();
+      });
+      doneLabel.addEventListener("click", (e) => e.stopPropagation());
+      doneLabel.appendChild(checkbox);
+      doneLabel.appendChild(document.createTextNode("Gelernt"));
+      summary.appendChild(doneLabel);
+      details.appendChild(summary);
+
+      const ul = document.createElement("ul");
+      ul.className = "learn-facts-list";
+
+      topic.facts.forEach((fact) => {
+        const li = document.createElement("li");
+        li.className = "learn-fact-item";
+
+        const body = document.createElement("div");
+        body.className = "learn-fact-body";
+        body.innerHTML = `<strong>${escapeHtml(fact.label)}:</strong> ${escapeHtml(fact.text)}`;
+        li.appendChild(body);
+
+        const refs = document.createElement("div");
+        refs.className = "learn-fact-refs";
+        fact.q.forEach((num) => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          const status = state.progress.questionStatus[`${cat.kategorie}::${num}`];
+          chip.className = `learn-ref-chip ${status === "correct" ? "is-correct" : status === "wrong" ? "is-wrong" : ""}`;
+          chip.textContent = `#${num}`;
+          chip.title = `Originalfrage Nr. ${num} öffnen`;
+          chip.addEventListener("click", () => openLearnQuestionModal(cat.kategorie, num));
+          refs.appendChild(chip);
+        });
+        li.appendChild(refs);
+        ul.appendChild(li);
+      });
+
+      details.appendChild(ul);
+      topicsWrap.appendChild(details);
+    });
+
+    catSection.appendChild(topicsWrap);
+    container.appendChild(catSection);
+  });
+}
+
+function openLearnQuestionModal(kategorie, nummer) {
+  const q = state.questions.find(
+    (item) => item.kategorie === kategorie && item.nummer === nummer
+  );
+  if (!q) return;
+  state.learn.modalQuestion = q;
+  state.learn.modalAnsweredKey = null;
+  renderLearnQuestionModal();
+  document.getElementById("learnQuestionModal").classList.remove("hidden");
+}
+
+function closeLearnQuestionModal() {
+  document.getElementById("learnQuestionModal").classList.add("hidden");
+  state.learn.modalQuestion = null;
+  state.learn.modalAnsweredKey = null;
+}
+
+function renderLearnQuestionModal() {
+  const q = state.learn.modalQuestion;
+  if (!q) return;
+
+  const answeredKey = state.learn.modalAnsweredKey;
+  const answered = answeredKey !== null;
+  const isRevealed = answeredKey === "__revealed__";
+  const isOk = answeredKey === q.richtige_antwort;
+
+  document.getElementById("learnModalMeta").textContent = `${q.kategorie} · Nr. ${q.nummer}`;
+  document.getElementById("learnModalQuestion").textContent = `${q.nummer}. ${q.frage}`;
+
+  const optContainer = document.getElementById("learnModalOptions");
+  optContainer.innerHTML = "";
+  Object.entries(q.antwortmoeglichkeiten).forEach(([key, text]) => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn";
+    btn.disabled = answered;
+    if (answered) {
+      if (key === q.richtige_antwort) btn.classList.add("correct");
+      else if (key === answeredKey) btn.classList.add("wrong");
+    }
+    btn.innerHTML = `<span class="option-key">${optionNum(key)}</span><span>${escapeHtml(text)}</span>`;
+    btn.addEventListener("click", () => {
+      state.learn.modalAnsweredKey = key;
+      state.progress.questionStatus[questionUid(q)] =
+        key === q.richtige_antwort ? "correct" : "wrong";
+      saveProgress();
+      renderLearnQuestionModal();
+      renderLearnContent();
+      renderCatalogResults(false);
+    });
+    optContainer.appendChild(btn);
+  });
+
+  const feedbackEl = document.getElementById("learnModalFeedback");
+  if (answered) {
+    feedbackEl.innerHTML = `
+      <div class="quiz-feedback ${isOk || isRevealed ? "ok" : "err"}">
+        <div>
+          ${
+            isOk
+              ? "Richtig!"
+              : isRevealed
+              ? `Richtige Antwort: <strong>${optionNum(q.richtige_antwort)})</strong> ${escapeHtml(q.richtige_antwort_text)}`
+              : `Leider falsch. Richtig ist <strong>${optionNum(q.richtige_antwort)})</strong> ${escapeHtml(q.richtige_antwort_text)}`
+          }
+        </div>
+        ${
+          !isOk && q.erklaerung
+            ? `<div class="explanation-text"><strong>Erklärung:</strong> ${escapeHtml(q.erklaerung)}</div>`
+            : ""
+        }
+      </div>
+    `;
+  } else {
+    feedbackEl.innerHTML = "";
+  }
+}
+
+function initLearnView() {
+  document.getElementById("tabExamBtn")?.addEventListener("click", () => switchView("exam"));
+  document.getElementById("tabLearnBtn")?.addEventListener("click", () => switchView("learn"));
+  document.getElementById("openLearnFromStartBtn")?.addEventListener("click", () => switchView("learn"));
+
+  document.getElementById("learnSearchInput")?.addEventListener("input", (e) => {
+    state.learn.query = e.target.value;
+    renderLearnContent();
+  });
+
+  document.getElementById("learnExpandAllBtn")?.addEventListener("click", () => {
+    document.querySelectorAll("#learnSectionsContainer .learn-topic-card").forEach((d) => {
+      d.open = true;
+    });
+  });
+
+  document.getElementById("learnCollapseAllBtn")?.addEventListener("click", () => {
+    document.querySelectorAll("#learnSectionsContainer .learn-topic-card").forEach((d) => {
+      d.open = false;
+    });
+  });
+
+  const modal = document.getElementById("learnQuestionModal");
+  document.getElementById("closeLearnModalBtn")?.addEventListener("click", closeLearnQuestionModal);
+  modal?.addEventListener("click", (e) => {
+    if (e.target === modal) closeLearnQuestionModal();
+  });
+  document.getElementById("learnModalRevealBtn")?.addEventListener("click", () => {
+    if (!state.learn.modalQuestion) return;
+    state.learn.modalAnsweredKey = "__revealed__";
+    renderLearnQuestionModal();
+  });
+}
+
 async function init() {
   initTheme();
   initExamControls();
   initRandomPractice();
   initCatalogSearch();
   initShareAndSync();
+  initLearnView();
   initKeyboardShortcuts();
   document.getElementById("resetProgressBtn").addEventListener("click", () => {
-    if (!confirm("Gespeicherten Lernstand (richtige/falsche Fragen & Klausuren) wirklich zurücksetzen?")) {
+    if (!confirm("Gespeicherten Lernstand (richtige/falsche Fragen, Klausuren & gelernte Themen) wirklich zurücksetzen?")) {
       return;
     }
     state.progress = { examHistory: [], questionStatus: {} };
+    state.learn.doneTopics = new Set();
     localStorage.removeItem(STORAGE_KEY);
     localStorage.removeItem(LEGACY_STORAGE_KEY);
+    localStorage.removeItem(LEARN_DONE_STORAGE_KEY);
     updateCatalogStat();
     updateRandomPromptCounts();
     renderExamHistory();
     renderSelectedCatalogQuestion();
     renderCatalogResults();
+    renderLearnSidebar();
+    renderLearnContent();
   });
-  state.questions = await fetchQuestions();
+  const [questions, learnData] = await Promise.all([fetchQuestions(), fetchLearnData()]);
+  state.questions = questions;
   state.categories = [...new Set(state.questions.map((q) => q.kategorie))];
+  state.learn.categories = Array.isArray(learnData) ? learnData : [];
   updateCatalogStat();
   populateReviewCategories();
   renderRandomCategoryCheckboxes();
   renderExamHistory();
   renderCatalogResults();
+  renderLearnCategoryPills();
+  renderLearnSidebar();
+  renderLearnContent();
   checkIncomingSync();
   window.addEventListener("hashchange", checkIncomingSync);
 }
