@@ -71,7 +71,107 @@ function saveProgress() {
       questionStatus: state.progress.questionStatus,
     })
   );
+  syncAllProgressViews();
+}
+
+function getTopicQuestionStats(cat, topic) {
+  const uids = new Set();
+  topic.facts.forEach((f) => {
+    f.q.forEach((num) => uids.add(`${cat.kategorie}::${num}`));
+  });
+  let correct = 0;
+  let wrong = 0;
+  uids.forEach((uid) => {
+    const status = state.progress.questionStatus[uid];
+    if (status === "correct") correct += 1;
+    else if (status === "wrong") wrong += 1;
+  });
+  return {
+    total: uids.size,
+    correct,
+    wrong,
+    open: uids.size - correct - wrong,
+  };
+}
+
+function getCategoryQuestionStats(kategorie) {
+  const catQuestions = state.questions.filter((q) => q.kategorie === kategorie);
+  let correct = 0;
+  let wrong = 0;
+  catQuestions.forEach((q) => {
+    const status = state.progress.questionStatus[questionUid(q)];
+    if (status === "correct") correct += 1;
+    else if (status === "wrong") wrong += 1;
+  });
+  return {
+    total: catQuestions.length,
+    correct,
+    wrong,
+    open: catQuestions.length - correct - wrong,
+  };
+}
+
+function syncLearnProgressUi() {
+  const totalTopics = state.learn.categories.reduce((acc, c) => acc + c.topics.length, 0);
+  const doneCount = state.learn.categories.reduce(
+    (acc, c) => acc + c.topics.filter((t) => state.learn.doneTopics.has(t.id)).length,
+    0
+  );
+  const totalQuestions = state.questions.length || 563;
+  const totalCorrect = state.questions.filter(
+    (q) => state.progress.questionStatus[questionUid(q)] === "correct"
+  ).length;
+
+  const summaryEl = document.getElementById("learnProgressSummary");
+  if (summaryEl) {
+    summaryEl.textContent = `${doneCount} / ${totalTopics} Themen gelernt · ${totalCorrect} / ${totalQuestions} Fragen richtig`;
+  }
+
+  document.querySelectorAll(".learn-ref-chip[data-uid]").forEach((chip) => {
+    const uid = chip.dataset.uid;
+    const status = state.progress.questionStatus[uid];
+    chip.classList.toggle("is-correct", status === "correct");
+    chip.classList.toggle("is-wrong", status === "wrong");
+    const num = uid.split("::")[1] || "";
+    const statusLabel = status === "correct" ? "Richtig" : status === "wrong" ? "Falsch" : "Offen";
+    chip.title = `Originalfrage Nr. ${num} öffnen (${statusLabel})`;
+  });
+
+  state.learn.categories.forEach((cat) => {
+    const catStatEl = document.querySelector(`.learn-cat-qstat[data-cat-id="${cat.id}"]`);
+    if (catStatEl) {
+      const catStats = getCategoryQuestionStats(cat.kategorie);
+      const wrongPart = catStats.wrong > 0 ? ` · ${catStats.wrong} falsch` : "";
+      catStatEl.textContent = `${cat.kategorie} · ${catStats.correct}/${catStats.total} richtig${wrongPart}`;
+    }
+
+    cat.topics.forEach((topic) => {
+      const topicStatEl = document.querySelector(`.learn-topic-qstat[data-topic-id="${topic.id}"]`);
+      if (topicStatEl) {
+        const stats = getTopicQuestionStats(cat, topic);
+        topicStatEl.textContent = `${stats.correct}/${stats.total} richtig`;
+        topicStatEl.classList.toggle("all-correct", stats.total > 0 && stats.correct === stats.total);
+      }
+    });
+  });
+}
+
+function syncAllProgressViews() {
   updateCatalogStat();
+  updateRandomPromptCounts();
+  syncLearnProgressUi();
+
+  if (state.activeView === "exam" && state.questions.length > 0) {
+    const statusFilterEl = document.getElementById("catalogStatusFilter");
+    if ((statusFilterEl && statusFilterEl.value !== "all") || !catalogVirtualSpacer) {
+      renderCatalogResults(false);
+    } else {
+      renderCatalogVirtualWindow();
+    }
+    if (selectedCatalogQuestion) {
+      renderSelectedCatalogQuestion();
+    }
+  }
 }
 
 function loadLearnDone() {
@@ -1081,7 +1181,12 @@ function encodeSyncUrl() {
   ]);
 
   const jsonBytes = new TextEncoder().encode(
-    JSON.stringify({ v: 1, q: toBase64Url(packed), e: compactExams })
+    JSON.stringify({
+      v: 1,
+      q: toBase64Url(packed),
+      e: compactExams,
+      d: [...state.learn.doneTopics],
+    })
   );
   const token = toBase64Url(jsonBytes);
   return `${window.location.origin}${window.location.pathname}#sync=${token}`;
@@ -1120,7 +1225,9 @@ function decodeSyncToken(token) {
       };
     });
 
-    return { questionStatus, examHistory };
+    const doneTopics = Array.isArray(payload.d) ? payload.d : [];
+
+    return { questionStatus, examHistory, doneTopics };
   } catch {
     return null;
   }
@@ -1181,12 +1288,13 @@ function checkIncomingSync() {
   const finishSync = () => {
     banner.classList.add("hidden");
     history.replaceState(null, "", window.location.pathname + window.location.search);
+    saveLearnDone();
     saveProgress();
-    updateCatalogStat();
-    updateRandomPromptCounts();
     renderExamHistory();
     renderSelectedCatalogQuestion();
     renderCatalogResults();
+    renderLearnSidebar();
+    syncLearnProgressUi();
   };
 
   document.getElementById("syncMergeBtn").addEventListener("click", () => {
@@ -1199,12 +1307,14 @@ function checkIncomingSync() {
       const key = `${h.date}|${h.totalCorrect}|${h.elapsedSeconds}`;
       if (!seen.has(key)) state.progress.examHistory.push(h);
     });
+    incoming.doneTopics.forEach((id) => state.learn.doneTopics.add(id));
     finishSync();
   });
 
   document.getElementById("syncReplaceBtn").addEventListener("click", () => {
     state.progress.questionStatus = incoming.questionStatus;
     state.progress.examHistory = incoming.examHistory;
+    state.learn.doneTopics = new Set(incoming.doneTopics);
     finishSync();
   });
 
@@ -1347,6 +1457,17 @@ function switchView(viewName, force = false) {
   document.querySelectorAll(".nav-tab[data-view]").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.view === viewName);
   });
+
+  if (viewName === "exam") {
+    updateRandomPromptCounts();
+    renderCatalogResults(false);
+    if (selectedCatalogQuestion) {
+      renderSelectedCatalogQuestion();
+    }
+  } else if (viewName === "learn") {
+    syncLearnProgressUi();
+  }
+
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -1422,9 +1543,12 @@ function renderLearnSidebar() {
     0
   );
   const totalQuestions = state.questions.length || 563;
+  const totalCorrect = state.questions.filter(
+    (q) => state.progress.questionStatus[questionUid(q)] === "correct"
+  ).length;
   const summaryEl = document.getElementById("learnProgressSummary");
   if (summaryEl) {
-    summaryEl.textContent = `${doneCount} / ${totalTopics} Themen gelernt · ${totalQuestions} Fragen`;
+    summaryEl.textContent = `${doneCount} / ${totalTopics} Themen gelernt · ${totalCorrect} / ${totalQuestions} Fragen richtig`;
   }
 
   const treeEl = document.getElementById("learnTree");
@@ -1520,12 +1644,11 @@ function renderLearnContent() {
     const catSection = document.createElement("section");
     catSection.className = "card learn-cat-section";
 
-    const catQuestionCount = state.questions.filter((q) => q.kategorie === cat.kategorie).length;
     const header = document.createElement("div");
     header.className = "learn-cat-header";
     header.innerHTML = `
       <div>
-        <span class="badge badge-info">${escapeHtml(cat.kategorie)} · ${catQuestionCount} Fragen</span>
+        <span class="badge badge-info learn-cat-qstat" data-cat-id="${escapeHtml(cat.id)}">${escapeHtml(cat.kategorie)}</span>
         <h2>${escapeHtml(cat.shortTitle)}</h2>
         <p class="muted small">${escapeHtml(cat.intro)}</p>
       </div>
@@ -1554,6 +1677,7 @@ function renderLearnContent() {
           <span class="learn-topic-arrow" aria-hidden="true">▸</span>
           <span class="learn-topic-title">${escapeHtml(topic.title)}</span>
           <span class="chapter-count">${topic.facts.length} Punkte</span>
+          <span class="learn-topic-qstat" data-topic-id="${escapeHtml(topic.id)}"></span>
         </div>
       `;
 
@@ -1593,7 +1717,9 @@ function renderLearnContent() {
         fact.q.forEach((num) => {
           const chip = document.createElement("button");
           chip.type = "button";
-          const status = state.progress.questionStatus[`${cat.kategorie}::${num}`];
+          const uid = `${cat.kategorie}::${num}`;
+          const status = state.progress.questionStatus[uid];
+          chip.dataset.uid = uid;
           chip.className = `learn-ref-chip ${status === "correct" ? "is-correct" : status === "wrong" ? "is-wrong" : ""}`;
           chip.textContent = `#${num}`;
           chip.title = `Originalfrage Nr. ${num} öffnen`;
@@ -1611,6 +1737,8 @@ function renderLearnContent() {
     catSection.appendChild(topicsWrap);
     container.appendChild(catSection);
   });
+
+  syncLearnProgressUi();
 }
 
 function openLearnQuestionModal(kategorie, nummer) {
@@ -1642,6 +1770,22 @@ function renderLearnQuestionModal() {
   document.getElementById("learnModalMeta").textContent = `${q.kategorie} · Nr. ${q.nummer}`;
   document.getElementById("learnModalQuestion").textContent = `${q.nummer}. ${q.frage}`;
 
+  const savedStatus = state.progress.questionStatus[questionUid(q)];
+  const statusBadge = document.getElementById("learnModalStatusBadge");
+  if (statusBadge) {
+    statusBadge.classList.remove("hidden", "badge-success", "badge-danger", "badge-info");
+    if (savedStatus === "correct") {
+      statusBadge.textContent = "Richtig";
+      statusBadge.classList.add("badge-success");
+    } else if (savedStatus === "wrong") {
+      statusBadge.textContent = "Falsch";
+      statusBadge.classList.add("badge-danger");
+    } else {
+      statusBadge.textContent = "Offen";
+      statusBadge.classList.add("badge-info");
+    }
+  }
+
   const optContainer = document.getElementById("learnModalOptions");
   optContainer.innerHTML = "";
   Object.entries(q.antwortmoeglichkeiten).forEach(([key, text]) => {
@@ -1659,8 +1803,6 @@ function renderLearnQuestionModal() {
         key === q.richtige_antwort ? "correct" : "wrong";
       saveProgress();
       renderLearnQuestionModal();
-      renderLearnContent();
-      renderCatalogResults(false);
     });
     optContainer.appendChild(btn);
   });
@@ -1763,6 +1905,17 @@ async function init() {
   renderLearnContent();
   checkIncomingSync();
   window.addEventListener("hashchange", checkIncomingSync);
+  window.addEventListener("storage", (e) => {
+    if (e.key === STORAGE_KEY || e.key === LEGACY_STORAGE_KEY) {
+      state.progress = loadProgress();
+      renderExamHistory();
+      syncAllProgressViews();
+    } else if (e.key === LEARN_DONE_STORAGE_KEY) {
+      state.learn.doneTopics = loadLearnDone();
+      renderLearnSidebar();
+      renderLearnContent();
+    }
+  });
 }
 
 init();
