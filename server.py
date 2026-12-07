@@ -13,7 +13,7 @@ from urllib.parse import unquote, urlparse
 
 ROOT_DIR = Path(__file__).resolve().parent
 WEB_DIR = ROOT_DIR / "web"
-QUESTIONS_MANIFEST = ROOT_DIR / "hessen_pruefungsfragen.json"
+QUESTIONS_MANIFEST = WEB_DIR / "data" / "hessen" / "fragen.json"
 DEFAULT_PORT = 8765
 
 
@@ -44,6 +44,7 @@ class AppHandler(BaseHTTPRequestHandler):
         self.send_response(HTTPStatus.OK)
         self.send_header("Content-Type", mime_type or "application/octet-stream")
         self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
         self.end_headers()
         if self.command != "HEAD":
             self.wfile.write(data)
@@ -54,7 +55,8 @@ class AppHandler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
         req_path = unquote(urlparse(self.path).path)
         if req_path == "/api/questions":
-            questions = json.loads(QUESTIONS_MANIFEST.read_text(encoding="utf-8"))
+            payload = json.loads(QUESTIONS_MANIFEST.read_text(encoding="utf-8"))
+            questions = payload["fragen"] if isinstance(payload, dict) else payload
             self.send_json(questions)
             return
 

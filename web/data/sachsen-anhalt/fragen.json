@@ -1,0 +1,30 @@
+{
+  "bundesland": "Sachsen-Anhalt",
+  "slug": "sachsen-anhalt",
+  "schema_version": "1.0",
+  "verfuegbar": false,
+  "status": "oeffentlich_nicht_zugaenglich",
+  "loesungen_enthalten": false,
+  "katalog_version": null,
+  "katalog_datum": null,
+  "stand": null,
+  "abgerufen_am": "2026-12-07",
+  "naechste_pruefung_empfohlen": "2027-06-05",
+  "zustaendige_stelle": "Ministerium für Wirtschaft, Tourismus, Landwirtschaft und Forsten des Landes Sachsen-Anhalt",
+  "quelle": "https://fischerpruefung.sachsen-anhalt.de/",
+  "quellen": {
+    "seite": "https://fischerpruefung.sachsen-anhalt.de/",
+    "dateien": []
+  },
+  "hinweis": "Der offizielle Fragenkatalog für Sachsen-Anhalt ist nicht als öffentlich herunterladbare Datei zugänglich. Das Landesportal fischerpruefung.sachsen-anhalt.de bietet eine geschützte Web-Anwendung; ein frei abrufbarer PDF- oder JSON-Katalog wird behördlich nicht veröffentlicht.",
+  "lizenz_hinweis": "Keine Frageninhalte übernommen (nicht öffentlich frei zugänglich bzw. ausdrücklicher Urheberrechtsvorbehalt).",
+  "pruefungsdetails": {
+    "pruefungsfragen": 60,
+    "sachgebiete": 5
+  },
+  "anzahl_fragen": 0,
+  "kategorien": [],
+  "ki_loesungen_enthalten": false,
+  "loesungen_status": "nicht_verfuegbar",
+  "fragen": []
+}

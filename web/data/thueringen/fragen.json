@@ -1,0 +1,31 @@
+{
+  "bundesland": "Thüringen",
+  "slug": "thueringen",
+  "schema_version": "1.0",
+  "verfuegbar": false,
+  "status": "oeffentlich_nicht_zugaenglich",
+  "loesungen_enthalten": false,
+  "katalog_version": null,
+  "katalog_datum": null,
+  "stand": null,
+  "abgerufen_am": "2026-12-07",
+  "naechste_pruefung_empfohlen": "2027-06-05",
+  "zustaendige_stelle": "Landesanglerverband Thüringen e.V. (LAVT) / Thüringer Ministerium für Umwelt, Energie und Naturschutz",
+  "quelle": "https://www.lavt.de/fischereischein-online-trainer/",
+  "quellen": {
+    "seite": "https://www.lavt.de/fischereischein-online-trainer/",
+    "dateien": []
+  },
+  "hinweis": "Der offizielle Fragenkatalog für die Fischerprüfung in Thüringen ist nicht als öffentlich herunterladbare Katalogdatei zugänglich. Die Bereitstellung erfolgt über den interaktiven Online-Trainer des Landesanglerverbands Thüringen (LAVT) sowie über Lehrgänge.",
+  "lizenz_hinweis": "Keine Frageninhalte übernommen (nicht öffentlich frei zugänglich bzw. ausdrücklicher Urheberrechtsvorbehalt).",
+  "pruefungsdetails": {
+    "anzahl_katalogfragen_ca": 600,
+    "pruefungsfragen": 60,
+    "sachgebiete": 6
+  },
+  "anzahl_fragen": 0,
+  "kategorien": [],
+  "ki_loesungen_enthalten": false,
+  "loesungen_status": "nicht_verfuegbar",
+  "fragen": []
+}

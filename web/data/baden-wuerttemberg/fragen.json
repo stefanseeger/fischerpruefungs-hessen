@@ -1,0 +1,31 @@
+{
+  "bundesland": "Baden-Württemberg",
+  "slug": "baden-wuerttemberg",
+  "schema_version": "1.0",
+  "verfuegbar": false,
+  "status": "oeffentlich_nicht_zugaenglich",
+  "loesungen_enthalten": false,
+  "katalog_version": null,
+  "katalog_datum": null,
+  "stand": null,
+  "abgerufen_am": "2026-12-07",
+  "naechste_pruefung_empfohlen": "2027-06-05",
+  "zustaendige_stelle": "Landesfischereiverband Baden-Württemberg e.V. (LFVBW) / Ministerium für Ernährung, Ländlichen Raum und Verbraucherschutz",
+  "quelle": "https://shop-lfvbw.de/",
+  "quellen": {
+    "seite": "https://shop-lfvbw.de/",
+    "dateien": []
+  },
+  "hinweis": "Der offizielle Fragenkatalog für die staatliche Fischerprüfung in Baden-Württemberg ist öffentlich nicht frei zugänglich. Er ist urheberrechtlich geschützt und wird vom Landesfischereiverband Baden-Württemberg e.V. (LFVBW) ausschließlich kostenpflichtig bzw. im Rahmen anerkannter Vorbereitungslehrgänge bereitgestellt.",
+  "lizenz_hinweis": "Keine Frageninhalte übernommen (nicht öffentlich frei zugänglich bzw. ausdrücklicher Urheberrechtsvorbehalt).",
+  "pruefungsdetails": {
+    "anzahl_katalogfragen_ca": 816,
+    "pruefungsfragen": 60,
+    "sachgebiete": 5
+  },
+  "anzahl_fragen": 0,
+  "kategorien": [],
+  "ki_loesungen_enthalten": false,
+  "loesungen_status": "nicht_verfuegbar",
+  "fragen": []
+}

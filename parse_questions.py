@@ -11,7 +11,7 @@ import pymupdf
 
 ROOT_DIR = Path(__file__).resolve().parent
 PDF_PATH = ROOT_DIR / "fischerpruefungsfragen_und-antworten_hessen_mit_loesungen.pdf"
-OUT_PATH = ROOT_DIR / "hessen_pruefungsfragen.json"
+OUT_PATH = ROOT_DIR / "web" / "data" / "hessen" / "fragen.json"
 
 HEADER_PREFIXES = (
     "Fragenkatalog der Fischereischeinprüfung",

@@ -1,0 +1,13 @@
+{
+  "bundesland": "Berlin",
+  "slug": "berlin",
+  "verfuegbar": false,
+  "status": "oeffentlich_nicht_zugaenglich",
+  "hinweis": "Der offizielle Fragenkatalog für die Anglerprüfung in Berlin ist öffentlich nicht frei als Datei zugänglich. Das Fischereiamt Berlin veröffentlicht keinen kostenfreien Download; die Prüfungsfragen werden über zugelassene Verbände und Vorbereitungslehrgänge bereitgestellt.",
+  "quelle": "https://www.berlin.de/fischereiamt/",
+  "quellen": {
+    "seite": "https://www.berlin.de/fischereiamt/",
+    "dateien": []
+  },
+  "kategorien": []
+}

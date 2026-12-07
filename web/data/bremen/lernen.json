@@ -1,0 +1,13 @@
+{
+  "bundesland": "Bremen",
+  "slug": "bremen",
+  "verfuegbar": false,
+  "status": "oeffentlich_nicht_zugaenglich",
+  "hinweis": "Der offizielle Fragenkatalog für die Fischerprüfung im Land Bremen ist öffentlich nicht frei als Datei zugänglich. Es existiert kein kostenloser öffentlicher Download; die Unterlagen werden über anerkannte Vorbereitungslehrgänge ausgegeben.",
+  "quelle": "https://www.lfvbremen.de/",
+  "quellen": {
+    "seite": "https://www.lfvbremen.de/",
+    "dateien": []
+  },
+  "kategorien": []
+}

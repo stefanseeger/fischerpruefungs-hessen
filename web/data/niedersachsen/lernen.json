@@ -1,0 +1,13 @@
+{
+  "bundesland": "Niedersachsen",
+  "slug": "niedersachsen",
+  "verfuegbar": false,
+  "status": "oeffentlich_nicht_zugaenglich",
+  "hinweis": "Der offizielle Fragenkatalog für die Fischerprüfung in Niedersachsen ist öffentlich nicht frei als Datei zugänglich. Der Fragenkatalog wird durch die Fischereiverbände in kostenpflichtigen Lehrmaterialien bzw. über Lehrgänge und lizenzierte Online-Angebote bereitgestellt.",
+  "quelle": "https://www.av-nds.de/",
+  "quellen": {
+    "seite": "https://www.av-nds.de/",
+    "dateien": []
+  },
+  "kategorien": []
+}

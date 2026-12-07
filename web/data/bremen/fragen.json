@@ -1,0 +1,31 @@
+{
+  "bundesland": "Bremen",
+  "slug": "bremen",
+  "schema_version": "1.0",
+  "verfuegbar": false,
+  "status": "oeffentlich_nicht_zugaenglich",
+  "loesungen_enthalten": false,
+  "katalog_version": null,
+  "katalog_datum": null,
+  "stand": null,
+  "abgerufen_am": "2026-12-07",
+  "naechste_pruefung_empfohlen": "2027-06-05",
+  "zustaendige_stelle": "Landesfischereiverband Bremen e.V.",
+  "quelle": "https://www.lfvbremen.de/",
+  "quellen": {
+    "seite": "https://www.lfvbremen.de/",
+    "dateien": []
+  },
+  "hinweis": "Der offizielle Fragenkatalog für die Fischerprüfung im Land Bremen ist öffentlich nicht frei als Datei zugänglich. Es existiert kein kostenloser öffentlicher Download; die Unterlagen werden über anerkannte Vorbereitungslehrgänge ausgegeben.",
+  "lizenz_hinweis": "Keine Frageninhalte übernommen (nicht öffentlich frei zugänglich bzw. ausdrücklicher Urheberrechtsvorbehalt).",
+  "pruefungsdetails": {
+    "anzahl_katalogfragen_ca": 360,
+    "pruefungsfragen": 60,
+    "sachgebiete": 6
+  },
+  "anzahl_fragen": 0,
+  "kategorien": [],
+  "ki_loesungen_enthalten": false,
+  "loesungen_status": "nicht_verfuegbar",
+  "fragen": []
+}

@@ -23,9 +23,8 @@ jobs:
 
       - name: Assemble static site
         run: |
-          mkdir -p dist/data
+          mkdir -p dist
           cp -r web/* dist/
-          cp hessen_pruefungsfragen.json dist/data/hessen_pruefungsfragen.json
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

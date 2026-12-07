@@ -1,0 +1,929 @@
+{
+  "titel": "Fischerprüfung Deutschland – Fragenkataloge nach Bundesland",
+  "schema_version": "1.0",
+  "erzeugt_am": "2026-12-07",
+  "lizenz_hinweis": "Amtliches Werk gemäß § 5 UrhG (unveränderte Textwiedergabe mit Quellenangabe gem. §§ 62, 63 UrhG). Urheberrechtlich geschützte Abbildungen/Grafiken aus Original-PDFs sind nicht enthalten.",
+  "datenschutz_hinweis": "Enthält ausschließlich öffentlich zugängliche amtliche Prüfungsfragen bzw. Quellenverweise; keine personenbezogenen Daten.",
+  "anzahl_bundeslaender": 16,
+  "anzahl_verfuegbar": 8,
+  "anzahl_mit_loesungen": 4,
+  "anzahl_mit_ki_loesungen": 4,
+  "anzahl_nicht_zugaenglich": 8,
+  "gesamtanzahl_fragen": 5759,
+  "bundeslaender": [
+    {
+      "bundesland": "Baden-Württemberg",
+      "slug": "baden-wuerttemberg",
+      "datei": "baden-wuerttemberg/fragen.json",
+      "lernen_verfuegbar": false,
+      "lernen_datei": null,
+      "verfuegbar": false,
+      "status": "oeffentlich_nicht_zugaenglich",
+      "loesungen_enthalten": false,
+      "ki_loesungen_enthalten": false,
+      "loesungen_status": "nicht_verfuegbar",
+      "katalog_version": null,
+      "katalog_datum": null,
+      "stand": null,
+      "abgerufen_am": "2026-12-07",
+      "anzahl_fragen": 0,
+      "kategorien": [],
+      "quelle": "https://shop-lfvbw.de/",
+      "quellen": {
+        "seite": "https://shop-lfvbw.de/",
+        "dateien": []
+      },
+      "hinweis": "Der offizielle Fragenkatalog für die staatliche Fischerprüfung in Baden-Württemberg ist öffentlich nicht frei zugänglich. Er ist urheberrechtlich geschützt und wird vom Landesfischereiverband Baden-Württemberg e.V. (LFVBW) ausschließlich kostenpflichtig bzw. im Rahmen anerkannter Vorbereitungslehrgänge bereitgestellt.",
+      "lizenz_hinweis": "Keine Frageninhalte übernommen (nicht öffentlich frei zugänglich bzw. ausdrücklicher Urheberrechtsvorbehalt)."
+    },
+    {
+      "bundesland": "Bayern",
+      "slug": "bayern",
+      "datei": "bayern/fragen.json",
+      "lernen_verfuegbar": true,
+      "lernen_datei": "bayern/lernen.json",
+      "verfuegbar": true,
+      "status": "oeffentlich_zugaenglich",
+      "loesungen_enthalten": true,
+      "ki_loesungen_enthalten": false,
+      "loesungen_status": "amtlich",
+      "katalog_version": "2026-03-11",
+      "katalog_datum": "2026-03-11",
+      "stand": "11.03.2026",
+      "abgerufen_am": "2026-12-07",
+      "anzahl_fragen": 1052,
+      "kategorien": [
+        "1. Fischkunde",
+        "2. Gewässerkunde",
+        "3. Schutz und Pflege der Fischgewässer, Fischhege",
+        "4. Fanggeräte, fischereiliche Praxis, Behandlung gefangener Fische",
+        "5. Einschlägige Rechtsvorschriften",
+        "B2. Bildfragen – Fischkunde / Fischarten",
+        "B1. Bildfragen – Gewässerkunde / Insektenlarven",
+        "B3. Bildfragen – Fanggeräte",
+        "B4. Bildfragen – Angelknoten"
+      ],
+      "pruefungsordnung": {
+        "rechtsgrundlage": "AVBayFiG (Bayern)",
+        "anzahl_fragen": 60,
+        "zeitlimit_minuten": 60,
+        "mindestpunktzahl_gesamt": 45,
+        "mindestpunktzahl_pro_sachgebiet": 6,
+        "praxispruefung": null,
+        "sachgebiete": [
+          {
+            "titel": "1. Fischkunde",
+            "anzahl": 12,
+            "kategorien": [
+              "1. Fischkunde",
+              "B2. Bildfragen – Fischkunde / Fischarten"
+            ]
+          },
+          {
+            "titel": "2. Gewässerkunde",
+            "anzahl": 12,
+            "kategorien": [
+              "2. Gewässerkunde",
+              "B1. Bildfragen – Gewässerkunde / Insektenlarven"
+            ]
+          },
+          {
+            "titel": "3. Schutz und Pflege der Fischgewässer, Fischhege",
+            "anzahl": 12,
+            "kategorien": [
+              "3. Schutz und Pflege der Fischgewässer, Fischhege"
+            ]
+          },
+          {
+            "titel": "4. Fanggeräte, fischereiliche Praxis, Behandlung gefangener Fische",
+            "anzahl": 12,
+            "kategorien": [
+              "4. Fanggeräte, fischereiliche Praxis, Behandlung gefangener Fische",
+              "B3. Bildfragen – Fanggeräte",
+              "B4. Bildfragen – Angelknoten"
+            ]
+          },
+          {
+            "titel": "5. Einschlägige Rechtsvorschriften",
+            "anzahl": 12,
+            "kategorien": [
+              "5. Einschlägige Rechtsvorschriften"
+            ]
+          }
+        ]
+      },
+      "quelle": "https://fischerpruefung-online.bayern.de/fprApp/verwaltung/Downloads",
+      "quellen": {
+        "seite": "https://fischerpruefung-online.bayern.de/fprApp/verwaltung/Downloads",
+        "dateien": [
+          {
+            "titel": "Prüfungsfragen der staatlichen Fischerprüfung Bayern 2026 (PDF, Stand: März 2026)",
+            "url": "https://fischerpruefung-online.bayern.de/fprApp/verwaltung/Downloads",
+            "typ": "pdf",
+            "hinweis": "Abruf über das JSF-Download-Formular auf der Download-Seite (kein statischer Direktlink)."
+          }
+        ]
+      },
+      "lizenz_hinweis": "Amtliches Werk gemäß § 5 UrhG (unveränderte Textwiedergabe mit Quellenangabe gem. §§ 62, 63 UrhG). Urheberrechtlich geschützte Abbildungen/Grafiken aus Original-PDFs sind nicht enthalten."
+    },
+    {
+      "bundesland": "Berlin",
+      "slug": "berlin",
+      "datei": "berlin/fragen.json",
+      "lernen_verfuegbar": false,
+      "lernen_datei": null,
+      "verfuegbar": false,
+      "status": "oeffentlich_nicht_zugaenglich",
+      "loesungen_enthalten": false,
+      "ki_loesungen_enthalten": false,
+      "loesungen_status": "nicht_verfuegbar",
+      "katalog_version": null,
+      "katalog_datum": null,
+      "stand": null,
+      "abgerufen_am": "2026-12-07",
+      "anzahl_fragen": 0,
+      "kategorien": [],
+      "quelle": "https://www.berlin.de/fischereiamt/",
+      "quellen": {
+        "seite": "https://www.berlin.de/fischereiamt/",
+        "dateien": []
+      },
+      "hinweis": "Der offizielle Fragenkatalog für die Anglerprüfung in Berlin ist öffentlich nicht frei als Datei zugänglich. Das Fischereiamt Berlin veröffentlicht keinen kostenfreien Download; die Prüfungsfragen werden über zugelassene Verbände und Vorbereitungslehrgänge bereitgestellt.",
+      "lizenz_hinweis": "Keine Frageninhalte übernommen (nicht öffentlich frei zugänglich bzw. ausdrücklicher Urheberrechtsvorbehalt)."
+    },
+    {
+      "bundesland": "Brandenburg",
+      "slug": "brandenburg",
+      "datei": "brandenburg/fragen.json",
+      "lernen_verfuegbar": true,
+      "lernen_datei": "brandenburg/lernen.json",
+      "verfuegbar": true,
+      "status": "oeffentlich_zugaenglich",
+      "loesungen_enthalten": true,
+      "ki_loesungen_enthalten": false,
+      "loesungen_status": "amtlich",
+      "katalog_version": "2010-01",
+      "katalog_datum": "2025-12-01",
+      "stand": "Januar 2010 (PDF geändert 01.12.2025)",
+      "abgerufen_am": "2026-12-07",
+      "anzahl_fragen": 597,
+      "kategorien": [
+        "I. Fischkunde und -hege",
+        "II. Pflege der Fischgewässer",
+        "III. Fanggeräte und deren Gebrauch",
+        "IV. Behandlung der gefangenen Fische",
+        "V. Einschlägige Rechtsvorschriften"
+      ],
+      "pruefungsordnung": {
+        "rechtsgrundlage": "FischScheinV (Brandenburg)",
+        "anzahl_fragen": 60,
+        "zeitlimit_minuten": 120,
+        "mindestpunktzahl_gesamt": 45,
+        "mindestpunktzahl_pro_sachgebiet": 6,
+        "praxispruefung": null,
+        "sachgebiete": [
+          {
+            "titel": "I. Fischkunde und -hege",
+            "anzahl": 12,
+            "kategorien": [
+              "I. Fischkunde und -hege"
+            ]
+          },
+          {
+            "titel": "II. Pflege der Fischgewässer",
+            "anzahl": 12,
+            "kategorien": [
+              "II. Pflege der Fischgewässer"
+            ]
+          },
+          {
+            "titel": "III. Fanggeräte und deren Gebrauch",
+            "anzahl": 12,
+            "kategorien": [
+              "III. Fanggeräte und deren Gebrauch"
+            ]
+          },
+          {
+            "titel": "IV. Behandlung der gefangenen Fische",
+            "anzahl": 12,
+            "kategorien": [
+              "IV. Behandlung der gefangenen Fische"
+            ]
+          },
+          {
+            "titel": "V. Einschlägige Rechtsvorschriften",
+            "anzahl": 12,
+            "kategorien": [
+              "V. Einschlägige Rechtsvorschriften"
+            ]
+          }
+        ]
+      },
+      "quelle": "https://fischereischeintest.brandenburg.de/documents/23225194/23226566/Pr%C3%BCfungsfragen.pdf/677a859c-a277-5b87-d027-ea34b2f6378e",
+      "quellen": {
+        "seite": "https://fischereischeintest.brandenburg.de/",
+        "dateien": [
+          {
+            "titel": "Prüfungsfragen Brandenburg (PDF)",
+            "url": "https://fischereischeintest.brandenburg.de/documents/23225194/23226566/Pr%C3%BCfungsfragen.pdf/677a859c-a277-5b87-d027-ea34b2f6378e",
+            "typ": "pdf"
+          }
+        ]
+      },
+      "lizenz_hinweis": "Amtliches Werk gemäß § 5 UrhG (unveränderte Textwiedergabe mit Quellenangabe gem. §§ 62, 63 UrhG). Urheberrechtlich geschützte Abbildungen/Grafiken aus Original-PDFs sind nicht enthalten."
+    },
+    {
+      "bundesland": "Bremen",
+      "slug": "bremen",
+      "datei": "bremen/fragen.json",
+      "lernen_verfuegbar": false,
+      "lernen_datei": null,
+      "verfuegbar": false,
+      "status": "oeffentlich_nicht_zugaenglich",
+      "loesungen_enthalten": false,
+      "ki_loesungen_enthalten": false,
+      "loesungen_status": "nicht_verfuegbar",
+      "katalog_version": null,
+      "katalog_datum": null,
+      "stand": null,
+      "abgerufen_am": "2026-12-07",
+      "anzahl_fragen": 0,
+      "kategorien": [],
+      "quelle": "https://www.lfvbremen.de/",
+      "quellen": {
+        "seite": "https://www.lfvbremen.de/",
+        "dateien": []
+      },
+      "hinweis": "Der offizielle Fragenkatalog für die Fischerprüfung im Land Bremen ist öffentlich nicht frei als Datei zugänglich. Es existiert kein kostenloser öffentlicher Download; die Unterlagen werden über anerkannte Vorbereitungslehrgänge ausgegeben.",
+      "lizenz_hinweis": "Keine Frageninhalte übernommen (nicht öffentlich frei zugänglich bzw. ausdrücklicher Urheberrechtsvorbehalt)."
+    },
+    {
+      "bundesland": "Hamburg",
+      "slug": "hamburg",
+      "datei": "hamburg/fragen.json",
+      "lernen_verfuegbar": false,
+      "lernen_datei": null,
+      "verfuegbar": false,
+      "status": "urheberrechtlich_geschuetzt",
+      "loesungen_enthalten": false,
+      "ki_loesungen_enthalten": false,
+      "loesungen_status": "nicht_verfuegbar",
+      "katalog_version": null,
+      "katalog_datum": null,
+      "stand": null,
+      "abgerufen_am": "2026-12-07",
+      "anzahl_fragen": 0,
+      "kategorien": [],
+      "quelle": "https://anglerverband-hh.de/angelpruefung/handbuch-pruefungsvorbereitung",
+      "quellen": {
+        "seite": "https://anglerverband-hh.de/angelpruefung/handbuch-pruefungsvorbereitung",
+        "dateien": [
+          {
+            "titel": "Der Weg zur Angelprüfung – Offizielle Prüfungsfragen Hamburg (PDF, nur zur eigenen Ansicht auf der Verbandsseite)",
+            "url": "https://anglerverband-hh.de/images/pdf/Pruefungsvorbereitung_2020-11-10.pdf",
+            "typ": "pdf"
+          }
+        ]
+      },
+      "hinweis": "Das Handbuch mit den Prüfungsfragen ist beim Anglerverband Hamburg e.V. zwar online abrufbar, enthält jedoch einen ausdrücklichen Urheberrechtsvorbehalt („Nachdruck, Vervielfältigung oder digitale Nutzung nur mit Genehmigung des Anglerverband Hamburg e.V.“). Die Fragen werden daher ohne Genehmigung nicht in dieses Repository übernommen.",
+      "lizenz_hinweis": "Keine Frageninhalte übernommen (nicht öffentlich frei zugänglich bzw. ausdrücklicher Urheberrechtsvorbehalt)."
+    },
+    {
+      "bundesland": "Hessen",
+      "slug": "hessen",
+      "datei": "hessen/fragen.json",
+      "lernen_verfuegbar": true,
+      "lernen_datei": "hessen/lernen.json",
+      "verfuegbar": true,
+      "status": "oeffentlich_zugaenglich",
+      "loesungen_enthalten": true,
+      "ki_loesungen_enthalten": false,
+      "loesungen_status": "amtlich",
+      "katalog_version": "2026-09-18",
+      "katalog_datum": "2026-09-18",
+      "stand": "Bundeseinheitlicher Fragenkatalog + Hessen",
+      "abgerufen_am": "2026-12-07",
+      "anzahl_fragen": 563,
+      "kategorien": [
+        "1. Allgemeine Fischkunde (AFk)",
+        "2. Gewässerökologie (GeÖ)",
+        "3. Rechtskunde (Rk)",
+        "4. Gerätekunde (Gk)",
+        "5. Spezielle Fischkunde"
+      ],
+      "pruefungsordnung": {
+        "rechtsgrundlage": "HFischV (Hessen)",
+        "anzahl_fragen": 60,
+        "zeitlimit_minuten": 120,
+        "mindestpunktzahl_gesamt": 45,
+        "mindestpunktzahl_pro_sachgebiet": 9,
+        "praxispruefung": null,
+        "sachgebiete": [
+          {
+            "titel": "1. Allgemeine Fischkunde (AFk)",
+            "anzahl": 12,
+            "kategorien": [
+              "1. Allgemeine Fischkunde (AFk)"
+            ]
+          },
+          {
+            "titel": "2. Gewässerökologie (GeÖ)",
+            "anzahl": 12,
+            "kategorien": [
+              "2. Gewässerökologie (GeÖ)"
+            ]
+          },
+          {
+            "titel": "3. Rechtskunde (Rk)",
+            "anzahl": 12,
+            "kategorien": [
+              "3. Rechtskunde (Rk)"
+            ]
+          },
+          {
+            "titel": "4. Gerätekunde (Gk)",
+            "anzahl": 12,
+            "kategorien": [
+              "4. Gerätekunde (Gk)"
+            ]
+          },
+          {
+            "titel": "5. Spezielle Fischkunde",
+            "anzahl": 12,
+            "kategorien": [
+              "5. Spezielle Fischkunde"
+            ]
+          }
+        ]
+      },
+      "quelle": "https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2025-06/fischerpruefungsfragen_und-antworten_hessen_mit_loesungen.pdf",
+      "quellen": {
+        "seite": "https://landwirtschaft.hessen.de/wasser/fischerei",
+        "dateien": [
+          {
+            "titel": "Fischerprüfungsfragen und -antworten Hessen mit Lösungen (PDF)",
+            "url": "https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2025-06/fischerpruefungsfragen_und-antworten_hessen_mit_loesungen.pdf",
+            "typ": "pdf"
+          }
+        ]
+      },
+      "lizenz_hinweis": "Amtliches Werk gemäß § 5 UrhG (unveränderte Textwiedergabe mit Quellenangabe gem. §§ 62, 63 UrhG). Urheberrechtlich geschützte Abbildungen/Grafiken aus Original-PDFs sind nicht enthalten."
+    },
+    {
+      "bundesland": "Mecklenburg-Vorpommern",
+      "slug": "mecklenburg-vorpommern",
+      "datei": "mecklenburg-vorpommern/fragen.json",
+      "lernen_verfuegbar": true,
+      "lernen_datei": "mecklenburg-vorpommern/lernen.json",
+      "verfuegbar": true,
+      "status": "oeffentlich_zugaenglich",
+      "loesungen_enthalten": false,
+      "ki_loesungen_enthalten": true,
+      "loesungen_status": "ki_geschaetzt",
+      "katalog_version": "2021-07-01",
+      "katalog_datum": "2021-07-03",
+      "stand": "01.07.2021",
+      "abgerufen_am": "2026-12-07",
+      "anzahl_fragen": 1072,
+      "kategorien": [
+        "Allgemeine Fischkunde",
+        "Besondere Fischkunde",
+        "Gewässerkunde",
+        "Gerätekunde",
+        "Rechtskunde"
+      ],
+      "pruefungsordnung": {
+        "rechtsgrundlage": "FSchPrVO M-V",
+        "anzahl_fragen": 60,
+        "zeitlimit_minuten": 90,
+        "mindestpunktzahl_gesamt": 45,
+        "mindestpunktzahl_pro_sachgebiet": 6,
+        "praxispruefung": null,
+        "sachgebiete": [
+          {
+            "titel": "Allgemeine Fischkunde",
+            "anzahl": 12,
+            "kategorien": [
+              "Allgemeine Fischkunde"
+            ]
+          },
+          {
+            "titel": "Besondere Fischkunde",
+            "anzahl": 12,
+            "kategorien": [
+              "Besondere Fischkunde"
+            ]
+          },
+          {
+            "titel": "Gewässerkunde",
+            "anzahl": 12,
+            "kategorien": [
+              "Gewässerkunde"
+            ]
+          },
+          {
+            "titel": "Gerätekunde",
+            "anzahl": 12,
+            "kategorien": [
+              "Gerätekunde"
+            ]
+          },
+          {
+            "titel": "Rechtskunde",
+            "anzahl": 12,
+            "kategorien": [
+              "Rechtskunde"
+            ]
+          }
+        ]
+      },
+      "quelle": "https://www.lallf.de/fischerei/fischereischein/fischereischeinpruefung/",
+      "quellen": {
+        "seite": "https://www.lallf.de/fischerei/fischereischein/fischereischeinpruefung/",
+        "dateien": [
+          {
+            "titel": "Fischereischeinprüfungsfragen M-V – Allgemeine Fischkunde (PDF)",
+            "url": "https://www.lallf.de/fileadmin/media/PDF/fischer/2_Merkblaetter/FSP_MV_allgFischkunde2021.pdf",
+            "typ": "pdf"
+          },
+          {
+            "titel": "Fischereischeinprüfungsfragen M-V – Besondere Fischkunde (PDF)",
+            "url": "https://www.lallf.de/fileadmin/media/PDF/fischer/2_Merkblaetter/FSP_MV_besFischkunde2021.pdf",
+            "typ": "pdf"
+          },
+          {
+            "titel": "Fischereischeinprüfungsfragen M-V – Gewässerkunde (PDF)",
+            "url": "https://www.lallf.de/fileadmin/media/PDF/fischer/2_Merkblaetter/FSP_MV_Gewaesserkunde2021.pdf",
+            "typ": "pdf"
+          },
+          {
+            "titel": "Fischereischeinprüfungsfragen M-V – Gerätekunde (PDF)",
+            "url": "https://www.lallf.de/fileadmin/media/PDF/fischer/2_Merkblaetter/FSP_MV_Geraetekunde2021.pdf",
+            "typ": "pdf"
+          },
+          {
+            "titel": "Fischereischeinprüfungsfragen M-V – Rechtskunde (PDF)",
+            "url": "https://www.lallf.de/fileadmin/media/PDF/fischer/2_Merkblaetter/FSP_MV_Rechtskunde2021.pdf",
+            "typ": "pdf"
+          }
+        ]
+      },
+      "lizenz_hinweis": "Amtliches Werk gemäß § 5 UrhG (unveränderte Textwiedergabe mit Quellenangabe gem. §§ 62, 63 UrhG). Urheberrechtlich geschützte Abbildungen/Grafiken aus Original-PDFs sind nicht enthalten."
+    },
+    {
+      "bundesland": "Niedersachsen",
+      "slug": "niedersachsen",
+      "datei": "niedersachsen/fragen.json",
+      "lernen_verfuegbar": false,
+      "lernen_datei": null,
+      "verfuegbar": false,
+      "status": "oeffentlich_nicht_zugaenglich",
+      "loesungen_enthalten": false,
+      "ki_loesungen_enthalten": false,
+      "loesungen_status": "nicht_verfuegbar",
+      "katalog_version": null,
+      "katalog_datum": null,
+      "stand": null,
+      "abgerufen_am": "2026-12-07",
+      "anzahl_fragen": 0,
+      "kategorien": [],
+      "quelle": "https://www.av-nds.de/",
+      "quellen": {
+        "seite": "https://www.av-nds.de/",
+        "dateien": []
+      },
+      "hinweis": "Der offizielle Fragenkatalog für die Fischerprüfung in Niedersachsen ist öffentlich nicht frei als Datei zugänglich. Der Fragenkatalog wird durch die Fischereiverbände in kostenpflichtigen Lehrmaterialien bzw. über Lehrgänge und lizenzierte Online-Angebote bereitgestellt.",
+      "lizenz_hinweis": "Keine Frageninhalte übernommen (nicht öffentlich frei zugänglich bzw. ausdrücklicher Urheberrechtsvorbehalt)."
+    },
+    {
+      "bundesland": "Nordrhein-Westfalen",
+      "slug": "nordrhein-westfalen",
+      "datei": "nordrhein-westfalen/fragen.json",
+      "lernen_verfuegbar": true,
+      "lernen_datei": "nordrhein-westfalen/lernen.json",
+      "verfuegbar": true,
+      "status": "oeffentlich_zugaenglich",
+      "loesungen_enthalten": false,
+      "ki_loesungen_enthalten": true,
+      "loesungen_status": "ki_geschaetzt",
+      "katalog_version": "2014-09-09",
+      "katalog_datum": "2014-09-09",
+      "stand": "Anlage 1 zur Fischerprüfungsordnung NRW",
+      "abgerufen_am": "2026-12-07",
+      "anzahl_fragen": 359,
+      "kategorien": [
+        "A. ALLGEMEINE FISCHKUNDE",
+        "B. SPEZIELLE FISCHKUNDE",
+        "C. GEWÄSSERKUNDE UND FISCHHEGE",
+        "D. NATUR- UND TIERSCHUTZ",
+        "E. GERÄTEKUNDE",
+        "F. GESETZESKUNDE"
+      ],
+      "pruefungsordnung": {
+        "rechtsgrundlage": "Fischerprüfungsordnung NRW (FischPrO)",
+        "anzahl_fragen": 60,
+        "zeitlimit_minuten": 60,
+        "mindestpunktzahl_gesamt": 45,
+        "mindestpunktzahl_pro_sachgebiet": 6,
+        "praxispruefung": "Zusätzlicher Praxisteil vor Ort: Fischbestimmung (6 Bildtafeln, mind. 4 richtig) sowie Zusammenstellen einer Angelrute.",
+        "sachgebiete": [
+          {
+            "titel": "A. ALLGEMEINE FISCHKUNDE",
+            "anzahl": 10,
+            "kategorien": [
+              "A. ALLGEMEINE FISCHKUNDE"
+            ]
+          },
+          {
+            "titel": "B. SPEZIELLE FISCHKUNDE",
+            "anzahl": 10,
+            "kategorien": [
+              "B. SPEZIELLE FISCHKUNDE"
+            ]
+          },
+          {
+            "titel": "C. GEWÄSSERKUNDE UND FISCHHEGE",
+            "anzahl": 10,
+            "kategorien": [
+              "C. GEWÄSSERKUNDE UND FISCHHEGE"
+            ]
+          },
+          {
+            "titel": "D. NATUR- UND TIERSCHUTZ",
+            "anzahl": 10,
+            "kategorien": [
+              "D. NATUR- UND TIERSCHUTZ"
+            ]
+          },
+          {
+            "titel": "E. GERÄTEKUNDE",
+            "anzahl": 10,
+            "kategorien": [
+              "E. GERÄTEKUNDE"
+            ]
+          },
+          {
+            "titel": "F. GESETZESKUNDE",
+            "anzahl": 10,
+            "kategorien": [
+              "F. GESETZESKUNDE"
+            ]
+          }
+        ]
+      },
+      "quelle": "https://www.fischereiverband-nrw.de/content/gesetze/fischerpruefung_anlage_1.pdf",
+      "quellen": {
+        "seite": "https://www.fischereiverband-nrw.de/content/gesetze/fischerpruefung.php",
+        "dateien": [
+          {
+            "titel": "Anlage 1 zur Fischerprüfungsordnung NRW – Prüfungsfragen (PDF)",
+            "url": "https://www.fischereiverband-nrw.de/content/gesetze/fischerpruefung_anlage_1.pdf",
+            "typ": "pdf"
+          }
+        ]
+      },
+      "lizenz_hinweis": "Amtliches Werk (Anlage zur Rechtsverordnung) gemäß § 5 Abs. 1 UrhG (unveränderte Textwiedergabe mit Quellenangabe gem. §§ 62, 63 UrhG)."
+    },
+    {
+      "bundesland": "Rheinland-Pfalz",
+      "slug": "rheinland-pfalz",
+      "datei": "rheinland-pfalz/fragen.json",
+      "lernen_verfuegbar": false,
+      "lernen_datei": null,
+      "verfuegbar": false,
+      "status": "oeffentlich_nicht_zugaenglich",
+      "loesungen_enthalten": false,
+      "ki_loesungen_enthalten": false,
+      "loesungen_status": "nicht_verfuegbar",
+      "katalog_version": null,
+      "katalog_datum": null,
+      "stand": null,
+      "abgerufen_am": "2026-12-07",
+      "anzahl_fragen": 0,
+      "kategorien": [],
+      "quelle": "https://www.lfvrlp.de/",
+      "quellen": {
+        "seite": "https://www.lfvrlp.de/",
+        "dateien": []
+      },
+      "hinweis": "Der offizielle Fragenkatalog für die staatliche Fischerprüfung in Rheinland-Pfalz ist öffentlich nicht frei als Datei zugänglich. Der Fragenkatalog unterliegt dem Urheberrecht/Vertrieb über Lehrgangs- und Verlagsmaterialien (kein kostenloser amtlicher PDF-Download).",
+      "lizenz_hinweis": "Keine Frageninhalte übernommen (nicht öffentlich frei zugänglich bzw. ausdrücklicher Urheberrechtsvorbehalt)."
+    },
+    {
+      "bundesland": "Saarland",
+      "slug": "saarland",
+      "datei": "saarland/fragen.json",
+      "lernen_verfuegbar": true,
+      "lernen_datei": "saarland/lernen.json",
+      "verfuegbar": true,
+      "status": "oeffentlich_zugaenglich",
+      "loesungen_enthalten": false,
+      "ki_loesungen_enthalten": true,
+      "loesungen_status": "ki_geschaetzt",
+      "katalog_version": "2023-05",
+      "katalog_datum": "2023-03-29",
+      "stand": "05/2023",
+      "abgerufen_am": "2026-12-07",
+      "anzahl_fragen": 541,
+      "kategorien": [
+        "1. Allgemeine Fischkunde",
+        "2. Besondere Fischkunde",
+        "3. Gerätekunde",
+        "4. Gesetzeskunde",
+        "5. Gewässerkunde"
+      ],
+      "pruefungsordnung": {
+        "rechtsgrundlage": "Landesfischereiordnung Saarland (LFO)",
+        "anzahl_fragen": 60,
+        "zeitlimit_minuten": 120,
+        "mindestpunktzahl_gesamt": 45,
+        "mindestpunktzahl_pro_sachgebiet": 0,
+        "praxispruefung": null,
+        "sachgebiete": [
+          {
+            "titel": "1. Allgemeine Fischkunde",
+            "anzahl": 12,
+            "kategorien": [
+              "1. Allgemeine Fischkunde"
+            ]
+          },
+          {
+            "titel": "2. Besondere Fischkunde",
+            "anzahl": 12,
+            "kategorien": [
+              "2. Besondere Fischkunde"
+            ]
+          },
+          {
+            "titel": "3. Gerätekunde",
+            "anzahl": 12,
+            "kategorien": [
+              "3. Gerätekunde"
+            ]
+          },
+          {
+            "titel": "4. Gesetzeskunde",
+            "anzahl": 12,
+            "kategorien": [
+              "4. Gesetzeskunde"
+            ]
+          },
+          {
+            "titel": "5. Gewässerkunde",
+            "anzahl": 12,
+            "kategorien": [
+              "5. Gewässerkunde"
+            ]
+          }
+        ]
+      },
+      "quelle": "https://www.fischereiverband-saar.de/wp-content/uploads/2023/05/03-Lernfrage-zur-saarlaendischen-Fischerpruefung.pdf",
+      "quellen": {
+        "seite": "https://www.fischereiverband-saar.de/fischerpruefung/",
+        "dateien": [
+          {
+            "titel": "Lernfragen zur saarländischen Fischerprüfung (PDF)",
+            "url": "https://www.fischereiverband-saar.de/wp-content/uploads/2023/05/03-Lernfrage-zur-saarlaendischen-Fischerpruefung.pdf",
+            "typ": "pdf"
+          }
+        ]
+      },
+      "lizenz_hinweis": "Amtliches Werk gemäß § 5 UrhG (unveränderte Textwiedergabe mit Quellenangabe gem. §§ 62, 63 UrhG). Urheberrechtlich geschützte Abbildungen/Grafiken aus Original-PDFs sind nicht enthalten."
+    },
+    {
+      "bundesland": "Sachsen",
+      "slug": "sachsen",
+      "datei": "sachsen/fragen.json",
+      "lernen_verfuegbar": true,
+      "lernen_datei": "sachsen/lernen.json",
+      "verfuegbar": true,
+      "status": "oeffentlich_zugaenglich",
+      "loesungen_enthalten": true,
+      "ki_loesungen_enthalten": false,
+      "loesungen_status": "amtlich",
+      "katalog_version": "2025-06",
+      "katalog_datum": "2025-07-08",
+      "stand": "06/2025",
+      "abgerufen_am": "2026-12-07",
+      "anzahl_fragen": 1027,
+      "kategorien": [
+        "1. Allgemeine Fischkunde",
+        "2. Spezielle Fischkunde",
+        "3. Gewässerkunde",
+        "4. Gerätekunde",
+        "5. Gesetzeskunde"
+      ],
+      "pruefungsordnung": {
+        "rechtsgrundlage": "SächsFischVO",
+        "anzahl_fragen": 60,
+        "zeitlimit_minuten": 90,
+        "mindestpunktzahl_gesamt": 45,
+        "mindestpunktzahl_pro_sachgebiet": 8,
+        "praxispruefung": null,
+        "sachgebiete": [
+          {
+            "titel": "1. Allgemeine Fischkunde",
+            "anzahl": 12,
+            "kategorien": [
+              "1. Allgemeine Fischkunde"
+            ]
+          },
+          {
+            "titel": "2. Spezielle Fischkunde",
+            "anzahl": 12,
+            "kategorien": [
+              "2. Spezielle Fischkunde"
+            ]
+          },
+          {
+            "titel": "3. Gewässerkunde",
+            "anzahl": 12,
+            "kategorien": [
+              "3. Gewässerkunde"
+            ]
+          },
+          {
+            "titel": "4. Gerätekunde",
+            "anzahl": 12,
+            "kategorien": [
+              "4. Gerätekunde"
+            ]
+          },
+          {
+            "titel": "5. Gesetzeskunde",
+            "anzahl": 12,
+            "kategorien": [
+              "5. Gesetzeskunde"
+            ]
+          }
+        ]
+      },
+      "quelle": "https://www.fischerei.sachsen.de/fischereischein-lehrgang-pruefung-3995.html",
+      "quellen": {
+        "seite": "https://www.fischerei.sachsen.de/fischereischein-lehrgang-pruefung-3995.html",
+        "dateien": [
+          {
+            "titel": "Prüfungsfragen Sachsen 2025 – 1. Allgemeine Fischkunde (PDF)",
+            "url": "https://www.fischerei.sachsen.de/download/SN_Pruefungsfragen_2025_SG_1_Allgemeine_Fischkunde_218.pdf",
+            "typ": "pdf"
+          },
+          {
+            "titel": "Prüfungsfragen Sachsen 2025 – 2. Spezielle Fischkunde (PDF)",
+            "url": "https://www.fischerei.sachsen.de/download/SN_Pruefungsfragen_2025_SG_2_Spezielle_Fischkunde_219.pdf",
+            "typ": "pdf"
+          },
+          {
+            "titel": "Prüfungsfragen Sachsen 2025 – 3. Gewässerkunde (PDF)",
+            "url": "https://www.fischerei.sachsen.de/download/SN_Pruefungsfragen_2025_SG_3_Gewaesserkunde_187.pdf",
+            "typ": "pdf"
+          },
+          {
+            "titel": "Prüfungsfragen Sachsen 2025 – 4. Gerätekunde (PDF)",
+            "url": "https://www.fischerei.sachsen.de/download/SN_Pruefungsfragen_2025_SG_4_Geraetekunde_164.pdf",
+            "typ": "pdf"
+          },
+          {
+            "titel": "Prüfungsfragen Sachsen 2025 – 5. Gesetzeskunde (PDF)",
+            "url": "https://www.fischerei.sachsen.de/download/SN_Pruefungsfragen_2025_SG_5_Gesetzeskunde_239.pdf",
+            "typ": "pdf"
+          }
+        ]
+      },
+      "lizenz_hinweis": "Amtliches Werk gemäß § 5 UrhG (unveränderte Textwiedergabe mit Quellenangabe gem. §§ 62, 63 UrhG). Urheberrechtlich geschützte Abbildungen/Grafiken aus Original-PDFs sind nicht enthalten."
+    },
+    {
+      "bundesland": "Sachsen-Anhalt",
+      "slug": "sachsen-anhalt",
+      "datei": "sachsen-anhalt/fragen.json",
+      "lernen_verfuegbar": false,
+      "lernen_datei": null,
+      "verfuegbar": false,
+      "status": "oeffentlich_nicht_zugaenglich",
+      "loesungen_enthalten": false,
+      "ki_loesungen_enthalten": false,
+      "loesungen_status": "nicht_verfuegbar",
+      "katalog_version": null,
+      "katalog_datum": null,
+      "stand": null,
+      "abgerufen_am": "2026-12-07",
+      "anzahl_fragen": 0,
+      "kategorien": [],
+      "quelle": "https://fischerpruefung.sachsen-anhalt.de/",
+      "quellen": {
+        "seite": "https://fischerpruefung.sachsen-anhalt.de/",
+        "dateien": []
+      },
+      "hinweis": "Der offizielle Fragenkatalog für Sachsen-Anhalt ist nicht als öffentlich herunterladbare Datei zugänglich. Das Landesportal fischerpruefung.sachsen-anhalt.de bietet eine geschützte Web-Anwendung; ein frei abrufbarer PDF- oder JSON-Katalog wird behördlich nicht veröffentlicht.",
+      "lizenz_hinweis": "Keine Frageninhalte übernommen (nicht öffentlich frei zugänglich bzw. ausdrücklicher Urheberrechtsvorbehalt)."
+    },
+    {
+      "bundesland": "Schleswig-Holstein",
+      "slug": "schleswig-holstein",
+      "datei": "schleswig-holstein/fragen.json",
+      "lernen_verfuegbar": true,
+      "lernen_datei": "schleswig-holstein/lernen.json",
+      "verfuegbar": true,
+      "status": "oeffentlich_zugaenglich",
+      "loesungen_enthalten": false,
+      "ki_loesungen_enthalten": true,
+      "loesungen_status": "ki_geschaetzt",
+      "katalog_version": "2026-01",
+      "katalog_datum": "2026-02-05",
+      "stand": "Bundeseinheitlicher Fragenkatalog (10/2023) + Landesspezifische Fragen SH (01/2026)",
+      "abgerufen_am": "2026-12-07",
+      "anzahl_fragen": 548,
+      "kategorien": [
+        "Allgemeine Fischkunde (AFk)",
+        "Spezielle Fischkunde (SFk)",
+        "Gewässerökologie (GeÖ)",
+        "Rechtskunde (Rk)",
+        "Gerätekunde (Gk)",
+        "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026"
+      ],
+      "pruefungsordnung": {
+        "rechtsgrundlage": "LFischG / AV-FischG SH",
+        "anzahl_fragen": 50,
+        "anzahl_fragen_offiziell": 60,
+        "zeitlimit_minuten": 90,
+        "mindestpunktzahl_gesamt": 38,
+        "mindestpunktzahl_gesamt_offiziell": 45,
+        "mindestpunktzahl_pro_sachgebiet": 6,
+        "praxispruefung": "Offiziell 60 Fragen in 6 Sachgebieten à 10 Fragen (mind. 45/60 gesamt, je 6/10) sowie vorab ein mindestens 8-stündiger Praxistag. Da ‚Spezielle Fischkunde (SFk)‘ ausschließlich 65 Bildfragen ohne frei verfügbare Abbildungen umfasst, simuliert die Online-Probeklausur die 5 textbasierten Sachgebiete (50 Fragen, anteilig mind. 38/50).",
+        "sachgebiete": [
+          {
+            "titel": "Allgemeine Fischkunde (AFk)",
+            "anzahl": 10,
+            "kategorien": [
+              "Allgemeine Fischkunde (AFk)"
+            ]
+          },
+          {
+            "titel": "Gewässerökologie (GeÖ)",
+            "anzahl": 10,
+            "kategorien": [
+              "Gewässerökologie (GeÖ)"
+            ]
+          },
+          {
+            "titel": "Rechtskunde (Rk)",
+            "anzahl": 10,
+            "kategorien": [
+              "Rechtskunde (Rk)"
+            ]
+          },
+          {
+            "titel": "Gerätekunde (Gk)",
+            "anzahl": 10,
+            "kategorien": [
+              "Gerätekunde (Gk)"
+            ]
+          },
+          {
+            "titel": "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026",
+            "anzahl": 10,
+            "kategorien": [
+              "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026"
+            ]
+          }
+        ]
+      },
+      "quelle": "https://www.schleswig-holstein.de/DE/fachinhalte/F/fischerei/Downloads/pruefungsfragen_fischereischein_neu_ab_2023.pdf?__blob=publicationFile&v=6",
+      "quellen": {
+        "seite": "https://www.schleswig-holstein.de/DE/fachinhalte/F/fischerei/Startseite_Box_Recht_Infos.html",
+        "dateien": [
+          {
+            "titel": "Fragenkatalog der Fischereischeinprüfung Schleswig-Holstein (PDF)",
+            "url": "https://www.schleswig-holstein.de/DE/fachinhalte/F/fischerei/Downloads/pruefungsfragen_fischereischein_neu_ab_2023.pdf?__blob=publicationFile&v=6",
+            "typ": "pdf"
+          }
+        ]
+      },
+      "lizenz_hinweis": "Amtliches Werk gemäß § 5 UrhG; laut MLLEV Schleswig-Holstein unterliegen die Fragen keinen lizenzrechtlichen Beschränkungen und dürfen frei verwendet werden. Urheberrechtlich geschützte Abbildungen sind nicht enthalten."
+    },
+    {
+      "bundesland": "Thüringen",
+      "slug": "thueringen",
+      "datei": "thueringen/fragen.json",
+      "lernen_verfuegbar": false,
+      "lernen_datei": null,
+      "verfuegbar": false,
+      "status": "oeffentlich_nicht_zugaenglich",
+      "loesungen_enthalten": false,
+      "ki_loesungen_enthalten": false,
+      "loesungen_status": "nicht_verfuegbar",
+      "katalog_version": null,
+      "katalog_datum": null,
+      "stand": null,
+      "abgerufen_am": "2026-12-07",
+      "anzahl_fragen": 0,
+      "kategorien": [],
+      "quelle": "https://www.lavt.de/fischereischein-online-trainer/",
+      "quellen": {
+        "seite": "https://www.lavt.de/fischereischein-online-trainer/",
+        "dateien": []
+      },
+      "hinweis": "Der offizielle Fragenkatalog für die Fischerprüfung in Thüringen ist nicht als öffentlich herunterladbare Katalogdatei zugänglich. Die Bereitstellung erfolgt über den interaktiven Online-Trainer des Landesanglerverbands Thüringen (LAVT) sowie über Lehrgänge.",
+      "lizenz_hinweis": "Keine Frageninhalte übernommen (nicht öffentlich frei zugänglich bzw. ausdrücklicher Urheberrechtsvorbehalt)."
+    }
+  ]
+}

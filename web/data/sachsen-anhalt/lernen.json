@@ -1,0 +1,13 @@
+{
+  "bundesland": "Sachsen-Anhalt",
+  "slug": "sachsen-anhalt",
+  "verfuegbar": false,
+  "status": "oeffentlich_nicht_zugaenglich",
+  "hinweis": "Der offizielle Fragenkatalog für Sachsen-Anhalt ist nicht als öffentlich herunterladbare Datei zugänglich. Das Landesportal fischerpruefung.sachsen-anhalt.de bietet eine geschützte Web-Anwendung; ein frei abrufbarer PDF- oder JSON-Katalog wird behördlich nicht veröffentlicht.",
+  "quelle": "https://fischerpruefung.sachsen-anhalt.de/",
+  "quellen": {
+    "seite": "https://fischerpruefung.sachsen-anhalt.de/",
+    "dateien": []
+  },
+  "kategorien": []
+}

@@ -4,17 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Open Fischerprüfung – Lernen, Üben &amp; Probeklausur (Hessen)</title>
+  <style>html:not(.access-granted) body { visibility: hidden; }</style>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <span class="brand-badge">HE</span>
-        <div>
-          <div class="brand-title">Open Fischerprüfung</div>
-          <div class="brand-sub">Hessen · Lernen, Üben &amp; Probeklausur (HFischV)</div>
+      <div class="brand-group">
+        <div class="brand">
+          <span class="brand-badge" id="brandBadge">HE</span>
+          <div>
+            <div class="brand-title">Open Fischerprüfung</div>
+            <div class="brand-sub" id="brandSub">Hessen · HFischV (Hessen)</div>
+          </div>
         </div>
+
+        <button
+          type="button"
+          class="state-picker-btn"
+          id="statePickerBtn"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          title="Bundesland wechseln"
+        >
+          <span class="state-picker-label" id="statePickerLabel">Hessen</span>
+          <span class="badge badge-success state-picker-status" id="statePickerBadge">Amtlich</span>
+          <span class="state-picker-caret" aria-hidden="true">▾</span>
+        </button>
       </div>
 
       <div class="header-stats">
@@ -45,29 +61,46 @@
       </div>
     </div>
 
+    <div id="aiSolutionsBanner" class="card ai-banner hidden" role="status">
+      <div class="ai-banner-head">
+        <span class="badge badge-warning">KI-Lösungen</span>
+        <strong id="aiSolutionsBannerTitle">Hinweis zu KI-Antwortvorschlägen</strong>
+      </div>
+      <p class="muted small" id="aiSolutionsBannerText">
+        Für dieses Bundesland veröffentlicht die zuständige Stelle einen Fragenkatalog ohne amtlichen Lösungsschlüssel.
+        Alle Antworten und Erklärungen sind KI-gestützte Vorschläge (<code>KI-Vorschlag</code>) und können im Einzelfall abweichen – im Zweifel bitte das Original-PDF prüfen.
+      </p>
+    </div>
+
+    <section id="unavailableStateCard" class="card unavailable-card hidden" aria-live="polite"></section>
+
     <section id="modeGuide" class="mode-guide" aria-label="Modus wählen">
       <button type="button" class="mode-card active" data-view="learn">
-        <span class="mode-step-badge">1 · Verstehen</span>
+        <span class="mode-card-badges">
+          <span class="mode-step-badge">1 · Verstehen</span>
+          <span class="badge badge-warning mode-ai-badge" id="modeAiBadgeLearn">KI-generiert</span>
+        </span>
         <strong class="mode-card-title">Lernen</strong>
-        <span class="mode-card-desc">Kompaktwissen zu allen 563 Fragen thematisch nachlesen – ohne Zeitdruck.</span>
+        <span class="mode-card-desc" id="modeDescLearn">KI-generiertes Kompaktwissen zu allen Fragen thematisch nachlesen – ohne Zeitdruck.</span>
         <span class="mode-meta" id="modeMetaLearn">0 / 34 Themen gelernt</span>
       </button>
       <button type="button" class="mode-card" data-view="practice">
         <span class="mode-step-badge">2 · Trainieren</span>
         <strong class="mode-card-title">Üben</strong>
-        <span class="mode-card-desc">Fragen zufällig oder gezielt trainieren – mit Sofort-Feedback &amp; Erklärungen.</span>
+        <span class="mode-card-desc" id="modeDescPractice">Fragen zufällig oder gezielt trainieren – mit Sofort-Feedback &amp; Erklärungen.</span>
         <span class="mode-meta" id="modeMetaPractice">0 / 563 richtig</span>
       </button>
       <button type="button" class="mode-card" data-view="exam">
         <span class="mode-step-badge">3 · Testen</span>
         <strong class="mode-card-title">Probeklausur</strong>
-        <span class="mode-card-desc">60 Fragen in 120 Min. unter Echtbedingungen – Bewertung erst nach Abgabe.</span>
+        <span class="mode-card-desc" id="modeDescExam">60 Fragen in 120 Min. unter Echtbedingungen – Bewertung erst nach Abgabe.</span>
         <span class="mode-meta" id="modeMetaExam">Noch keine Klausur</span>
       </button>
     </section>
 
     <section id="view-learn" class="view active">
-      <div class="learn-layout">
+      <div id="learnUnavailableCard" class="card learn-unavailable-card hidden"></div>
+      <div id="learnLayout" class="learn-layout">
         <aside class="card sidebar">
           <div class="sidebar-header">
             <h2>Kompaktwissen</h2>
@@ -126,6 +159,17 @@
             <button id="randomToggleAllCatsBtn" class="btn btn-ghost small" type="button">Alle abwählen</button>
           </div>
           <div id="randomCategoryCheckboxes" class="random-cat-grid"></div>
+          <div class="random-extra-options">
+            <label
+              class="random-cat-chip random-image-toggle"
+              id="randomIncludeImagesLabel"
+              data-tooltip="Die zugehörigen Bilder fehlen aus urheberrechtlichen Gründen. Bei Aktivierung wird für Bildfragen direkt die richtige Antwort ausgewählt."
+            >
+              <input type="checkbox" id="randomIncludeImages" />
+              <span id="randomIncludeImagesText">Bildfragen einbeziehen</span>
+              <span class="tooltip-icon" aria-hidden="true">ⓘ</span>
+            </label>
+          </div>
           <p class="muted small" id="randomPromptMsg">Wähle den gewünschten Fragen-Pool aus:</p>
           <div class="random-prompt-options">
             <button class="btn btn-secondary" data-random-mode="unanswered" id="randomModeUnanswered">
@@ -181,12 +225,15 @@
         <div class="random-practice-head">
           <div class="exam-progress-info">
             <span class="badge badge-accent" id="randomCategoryBadge">Kategorie</span>
+            <span class="badge badge-warning hidden" id="randomAiBadge">KI-Vorschlag</span>
+            <span class="badge badge-bildfrage hidden" id="randomBildfrageBadge">Bild urheberrechtlich geschützt</span>
             <span class="muted" id="randomProgressText">Frage 1 / 10 · Richtig: 0</span>
           </div>
           <button id="exitRandomBtn" class="btn btn-ghost">← Zurück zu Üben</button>
         </div>
 
         <h2 class="question-text" id="randomQuestionText">Frage...</h2>
+        <div id="randomImageNotice" class="image-copyright-notice hidden"></div>
         <div id="randomOptionsList" class="options-list"></div>
         <div id="randomFeedbackSlot"></div>
 
@@ -202,9 +249,9 @@
       <!-- Exam Start Screen -->
       <div id="examStartScreen" class="card exam-start">
         <div class="exam-hero">
-          <span class="badge badge-accent">Schritt 3 · Offizielle Prüfungsordnung Hessen (HFischV)</span>
+          <span class="badge badge-accent" id="examStartBadge">Schritt 3 · Offizielle Prüfungsordnung Hessen (HFischV)</span>
           <h1>Probeklausur unter Echtbedingungen</h1>
-          <p class="muted">
+          <p class="muted" id="examStartDesc">
             Simuliere die staatliche Fischerprüfung mit 120 Minuten Zeitlimit. Anders als beim Üben gibt es
             während der Klausur kein Sofort-Feedback – die offizielle Auswertung erfolgt erst nach Abgabe.
           </p>
@@ -212,22 +259,24 @@
 
         <div class="rules-grid">
           <div class="rule-box">
-            <div class="rule-value">60 Fragen</div>
-            <div class="rule-label">12 Fragen je Sachgebiet (Zufallsauswahl aus 563 Fragen)</div>
+            <div class="rule-value" id="ruleQuestionsVal">60 Fragen</div>
+            <div class="rule-label" id="ruleQuestionsLabel">12 Fragen je Sachgebiet (Zufallsauswahl aus 563 Fragen)</div>
           </div>
           <div class="rule-box">
-            <div class="rule-value">120 Min.</div>
-            <div class="rule-label">Offizielles Zeitlimit mit automatischer Abgabe</div>
+            <div class="rule-value" id="ruleTimeVal">120 Min.</div>
+            <div class="rule-label" id="ruleTimeLabel">Offizielles Zeitlimit mit automatischer Abgabe</div>
           </div>
           <div class="rule-box">
-            <div class="rule-value">≥ 45 / 60</div>
-            <div class="rule-label">Mindestens 45 richtige Antworten insgesamt</div>
+            <div class="rule-value" id="ruleMinTotalVal">≥ 45 / 60</div>
+            <div class="rule-label" id="ruleMinTotalLabel">Mindestens 45 richtige Antworten insgesamt</div>
           </div>
           <div class="rule-box">
-            <div class="rule-value">≥ 9 / 12</div>
-            <div class="rule-label">Mindestens 9 Richtige in jedem der 5 Sachgebiete</div>
+            <div class="rule-value" id="ruleMinCatVal">≥ 9 / 12</div>
+            <div class="rule-label" id="ruleMinCatLabel">Mindestens 9 Richtige in jedem der 5 Sachgebiete</div>
           </div>
         </div>
+
+        <div id="examPraxisNote" class="exam-praxis-note hidden"></div>
 
         <div class="exam-start-actions">
           <button id="startExamBtn" class="btn btn-primary btn-lg">Probeklausur jetzt starten</button>
@@ -255,10 +304,14 @@
         <div class="exam-layout">
           <div class="card exam-question-card">
             <div class="question-meta">
-              <span class="badge badge-accent" id="examCurrentCategory">Kategorie</span>
+              <div class="question-meta-badges">
+                <span class="badge badge-accent" id="examCurrentCategory">Kategorie</span>
+                <span class="badge badge-bildfrage hidden" id="examBildfrageBadge">Bild urheberrechtlich geschützt</span>
+              </div>
               <span class="muted" id="examCatalogNumber">Katalog-Nr.</span>
             </div>
             <h2 class="question-text" id="examQuestionText">Frage...</h2>
+            <div id="examImageNotice" class="image-copyright-notice hidden"></div>
             <div id="examOptionsList" class="options-list"></div>
 
             <div class="exam-nav-footer">
@@ -282,15 +335,15 @@
         <div class="card result-banner" id="resultBanner"></div>
 
         <div class="card">
-          <h2>Auswertung nach Sachgebieten (mind. 9 / 12 erforderlich)</h2>
+          <h2 id="examCategoryResultsHeading">Auswertung nach Sachgebieten (mind. 9 / 12 erforderlich)</h2>
           <div id="categoryResultsGrid" class="category-results-grid"></div>
         </div>
 
         <div class="card">
           <div class="review-header">
-            <h2>Detailauswertung aller 60 Fragen</h2>
+            <h2 id="examReviewHeading">Detailauswertung aller 60 Fragen</h2>
             <div class="review-filters">
-              <button class="btn btn-secondary active" data-review-filter="all">Alle (60)</button>
+              <button class="btn btn-secondary active" data-review-filter="all" id="reviewFilterAllBtn">Alle (60)</button>
               <button class="btn btn-secondary" data-review-filter="correct">Nur Richtig</button>
               <button class="btn btn-secondary" data-review-filter="wrong">Nur Fehler</button>
               <select id="reviewCategoryFilter" class="select-input">
@@ -307,21 +360,11 @@
   </main>
 
   <footer class="site-footer">
-    <div class="footer-inner">
+    <div class="footer-inner" id="siteFooterInner">
       <p>
         <strong>Quelle des Fragenkatalogs:</strong>
         <a href="https://landwirtschaft.hessen.de/wasser/fischerei" target="_blank" rel="noopener noreferrer">
           Hessisches Ministerium für Landwirtschaft und Umwelt – Fischerei
-        </a>
-      </p>
-      <p>
-        <strong>Verwendete Fragen (Jahr 2025):</strong>
-        <a
-          href="https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2025-06/fischerpruefungsfragen_und-antworten_hessen_mit_loesungen.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Fischerprüfungsfragen und -antworten Hessen mit Lösungen (PDF, 2025)
         </a>
       </p>
       <p>
@@ -336,6 +379,131 @@
       </p>
     </div>
   </footer>
+
+  <div id="legalModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="card modal-card legal-modal-card">
+      <div class="modal-head legal-modal-head">
+        <h2 id="legalModalTitle">Rechtliche Informationen</h2>
+        <button id="closeLegalModalBtn" class="btn btn-ghost small" aria-label="Schließen">✕</button>
+      </div>
+      <nav class="legal-nav" aria-label="Rechtliche Informationen">
+        <a href="#legal-impressum">Impressum</a>
+        <a href="#legal-datenschutz">Datenschutzerklärung</a>
+        <a href="#legal-quellen">Quellen &amp; rechtliche Hinweise</a>
+      </nav>
+
+      <div class="legal-content">
+        <section id="legal-impressum">
+          <h2>Impressum</h2>
+          <h3>Angaben gemäß § 18 Abs. 1 MStV</h3>
+          <address>
+            [Straße Hausnummer]<br />
+            [PLZ Ort]<br />
+            Deutschland
+          </address>
+          <h3>Hinweis zum Projekt</h3>
+          <p>
+            Diese Website ist ein rein privates, nicht-kommerzielles und kostenfreies Lernangebot ohne Gewinnerzielungsabsicht.
+            Es werden weder Werbung noch kostenpflichtige Dienste angeboten.
+          </p>
+          <h3>Haftung für Inhalte und Links</h3>
+          <p>
+            Die Inhalte dieser Web-App wurden mit größtmöglicher Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und
+            Aktualität der bereitgestellten Prüfungsfragen, Lösungsvorschläge und gesetzlichen Regelungen wird jedoch keine
+            Gewähr übernommen. Maßgeblich für die staatliche Fischerprüfung sind ausschließlich die jeweils aktuellen
+            amtlichen Vorgaben der zuständigen Landesbehörden. Für Inhalte externer verlinkter Seiten sind ausschließlich
+            deren Betreiber verantwortlich.
+          </p>
+        </section>
+
+        <section id="legal-datenschutz">
+          <h2>Datenschutzerklärung</h2>
+          <h3>1. Verantwortlicher</h3>
+          <p>
+            Verantwortlich für die Datenverarbeitung auf dieser Website im Sinne der DSGVO ist:
+          </p>
+          <address>
+            Stefan Seeger, [Straße Hausnummer], [PLZ Ort]<br />
+            E-Mail: <a href="mailto:seega@gmx.com">seega@gmx.com</a>
+          </address>
+
+          <h3>2. Hosting über GitHub Pages</h3>
+          <p>
+            Diese Website wird über <strong>GitHub Pages</strong> bereitgestellt, einen Dienst der GitHub, Inc.,
+            88 Colin P Kelly Jr St, San Francisco, CA 94107, USA (für Nutzer im EWR: GitHub B.V.,
+            Prins Bernhardplein 200, 1097 JB Amsterdam, Niederlande).
+          </p>
+          <p>
+            Beim Aufruf dieser Website erfasst GitHub technisch bedingt sogenannte Server-Logfiles, die unter anderem
+            folgende Daten enthalten können:
+          </p>
+          <ul>
+            <li>IP-Adresse des aufrufenden Geräts</li>
+            <li>Datum und Uhrzeit des Zugriffs</li>
+            <li>Aufgerufene Seite bzw. Datei</li>
+            <li>Verwendeter Browser und Betriebssystem</li>
+          </ul>
+          <p>
+            Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren
+            und stabilen Bereitstellung der Website). GitHub ist nach dem EU-US Data Privacy Framework zertifiziert.
+            Weitere Informationen findest du in der
+            <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von GitHub</a>.
+          </p>
+
+          <h3>3. Lokale Speicherung im Browser (<code>localStorage</code>)</h3>
+          <p>
+            Um deinen persönlichen Lernfortschritt und deine Einstellungen zu speichern, nutzt diese Web-App den lokalen
+            Speicher (<code>localStorage</code>) deines Browsers. Diese Daten verbleiben ausschließlich auf deinem Endgerät,
+            werden nicht an Server übertragen und nicht ausgewertet. Du kannst sie jederzeit über die Einstellungen deines
+            Browsers oder innerhalb der App löschen. Die Speicherung ist für die Funktion der App technisch erforderlich
+            (§ 25 Abs. 2 Nr. 2 TDDDG).
+          </p>
+
+          <h3>4. Keine Cookies, kein Tracking</h3>
+          <p>
+            Diese Website setzt keine Tracking-Cookies, keine Analyse-Tools und keine externen Werbenetzwerke ein.
+            Alle Schriften und Ressourcen werden lokal mit der Web-App ausgeliefert.
+          </p>
+
+          <h3>5. Kontaktaufnahme per E-Mail</h3>
+          <p>
+            Wenn du per E-Mail Kontakt aufnimmst, werden deine Angaben ausschließlich zur Bearbeitung der Anfrage
+            gespeichert (Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO) und anschließend gelöscht, sofern keine gesetzlichen
+            Aufbewahrungspflichten bestehen.
+          </p>
+
+          <h3>6. Deine Rechte</h3>
+          <p>
+            Du hast nach der DSGVO das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17),
+            Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) sowie Widerspruch (Art. 21).
+            Zudem besteht ein Beschwerderecht bei einer Datenschutz-Aufsichtsbehörde.
+          </p>
+        </section>
+
+        <section id="legal-quellen">
+          <h2>Quellen &amp; rechtliche Hinweise</h2>
+          <h3>Urheberrecht &amp; amtliche Werke</h3>
+          <p>
+            Die in dieser Web-App enthaltenen Prüfungsfragen sind amtliche Werke gemäß § 5 UrhG. Die Texte werden
+            unverändert unter Angabe der jeweiligen Quelle (gemäß §§ 62, 63 UrhG) wiedergegeben. Urheberrechtlich
+            geschützte Abbildungen, Zeichnungen und Grafiken aus den Original-PDFs (z. B. Fischtafeln, Knoten- oder
+            Gerätedarstellungen) sind nicht Bestandteil dieser Web-App.
+          </p>
+          <h3>Hinweis zu KI-gestützten Lösungsvorschlägen</h3>
+          <p>
+            Für Bundesländer, deren amtlicher Fragenkatalog ohne offizielle Musterlösungen veröffentlicht wird
+            (Mecklenburg-Vorpommern, Nordrhein-Westfalen und Schleswig-Holstein), enthält diese App separat gekennzeichnete,
+            KI-gestützte Lösungsvorschläge. Diese sind ausdrücklich keine amtlichen Inhalte und dienen lediglich als
+            unverbindliche Lernhilfe ohne Gewähr auf fachliche Korrektheit.
+          </p>
+          <h3>Verwendete Quellen nach Bundesland</h3>
+          <div id="legalSourcesByState" aria-live="polite">
+            <p class="muted small">Quellen werden geladen …</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
 
   <div id="shareModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
     <div class="card modal-card">
@@ -362,16 +530,32 @@
         <div class="learn-modal-head-badges">
           <span class="badge badge-accent" id="learnModalMeta">Frage</span>
           <span class="badge hidden" id="learnModalStatusBadge"></span>
+          <span class="badge badge-warning hidden" id="learnModalAiBadge">KI-Vorschlag</span>
+          <span class="badge badge-bildfrage hidden" id="learnModalBildfrageBadge">Bild urheberrechtlich geschützt</span>
         </div>
         <button id="closeLearnModalBtn" class="btn btn-ghost small" aria-label="Schließen">✕</button>
       </div>
       <h2 class="question-text" id="learnModalQuestion">Frage...</h2>
+      <div id="learnModalImageNotice" class="image-copyright-notice hidden"></div>
       <div id="learnModalOptions" class="options-list"></div>
       <div id="learnModalFeedback"></div>
       <div class="quiz-footer">
         <span class="muted small">Tastatur: <strong>1–3</strong> Antwort · <strong>Esc</strong> Schließen</span>
         <button id="learnModalRevealBtn" class="btn btn-ghost small">Lösung anzeigen</button>
       </div>
+    </div>
+  </div>
+
+  <div id="statePickerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="statePickerModalTitle">
+    <div class="card modal-card state-picker-modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="statePickerModalTitle">Bundesland wählen</h2>
+          <p class="muted small" id="statePickerModalSubtitle">Alle 16 deutschen Bundesländer im Überblick</p>
+        </div>
+        <button id="closeStatePickerModalBtn" class="btn btn-ghost small" aria-label="Schließen">✕</button>
+      </div>
+      <div id="statePickerGroups" class="state-picker-groups"></div>
     </div>
   </div>
 

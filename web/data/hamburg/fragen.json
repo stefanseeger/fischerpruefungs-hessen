@@ -1,0 +1,37 @@
+{
+  "bundesland": "Hamburg",
+  "slug": "hamburg",
+  "schema_version": "1.0",
+  "verfuegbar": false,
+  "status": "urheberrechtlich_geschuetzt",
+  "loesungen_enthalten": false,
+  "katalog_version": null,
+  "katalog_datum": null,
+  "stand": null,
+  "abgerufen_am": "2026-12-07",
+  "naechste_pruefung_empfohlen": "2027-06-05",
+  "zustaendige_stelle": "Anglerverband Hamburg e.V. (im Auftrag der Behörde für Umwelt, Klima, Energie und Agrarwirtschaft)",
+  "quelle": "https://anglerverband-hh.de/angelpruefung/handbuch-pruefungsvorbereitung",
+  "quellen": {
+    "seite": "https://anglerverband-hh.de/angelpruefung/handbuch-pruefungsvorbereitung",
+    "dateien": [
+      {
+        "titel": "Der Weg zur Angelprüfung – Offizielle Prüfungsfragen Hamburg (PDF, nur zur eigenen Ansicht auf der Verbandsseite)",
+        "url": "https://anglerverband-hh.de/images/pdf/Pruefungsvorbereitung_2020-11-10.pdf",
+        "typ": "pdf"
+      }
+    ]
+  },
+  "hinweis": "Das Handbuch mit den Prüfungsfragen ist beim Anglerverband Hamburg e.V. zwar online abrufbar, enthält jedoch einen ausdrücklichen Urheberrechtsvorbehalt („Nachdruck, Vervielfältigung oder digitale Nutzung nur mit Genehmigung des Anglerverband Hamburg e.V.“). Die Fragen werden daher ohne Genehmigung nicht in dieses Repository übernommen.",
+  "lizenz_hinweis": "Keine Frageninhalte übernommen (nicht öffentlich frei zugänglich bzw. ausdrücklicher Urheberrechtsvorbehalt).",
+  "pruefungsdetails": {
+    "anzahl_katalogfragen_ca": 368,
+    "pruefungsfragen": 60,
+    "sachgebiete": 6
+  },
+  "anzahl_fragen": 0,
+  "kategorien": [],
+  "ki_loesungen_enthalten": false,
+  "loesungen_status": "nicht_verfuegbar",
+  "fragen": []
+}

@@ -1,0 +1,3222 @@
+[
+  {
+    "id": "fischkunde",
+    "kategorie": "1. Fischkunde",
+    "shortTitle": "Allgemeine Fischkunde",
+    "intro": "Grundlagen zu Systematik, Herkunft und Körperform sowie Aufbau von Maul, Barteln, Haut, Schuppen und Kiemen heimischer Fische.",
+    "topics": [
+      {
+        "id": "fischkunde-systematik-und-koerperformen",
+        "title": "Systematik, Verbreitung & Körperform",
+        "facts": [
+          {
+            "label": "Wirbeltiergruppen und Fischfamilien",
+            "text": "Die meisten einheimischen Süßwasserfische sind Knochenfische, wobei die Karpfenartigen (Cypriniden, z. B. Elritze, Strömer, Moderlieschen) die artenreichste Gruppe bilden. Der Sterlet zählt zu den störartigen Fischen, der Schlammpeitzger zu den Schmerlenartigen (Cobitiden), Schrätzer und Streber zu den Barschartigen (Perciden) und Neunaugen zu den Rundmäulern.",
+            "q": [
+              "1.001",
+              "1.002",
+              "1.003",
+              "1.004",
+              "1.005",
+              "1.006",
+              "1.015",
+              "1.016"
+            ]
+          },
+          {
+            "label": "Merkmale der Neunaugen",
+            "text": "Der Name „Neunauge“ stammt daher, dass das ausgewachsene Tier auf jeder Körperseite sieben sichtbare Kiemenöffnungen und ein Auge sowie mittig am Kopf eine unpaare Nasenöffnung besitzt. Diese unpaare Riechgrube ist unter anderem beim Bachneunauge ausgebildet.",
+            "q": [
+              "1.018",
+              "1.052"
+            ]
+          },
+          {
+            "label": "Ursprüngliche Verbreitung in Bayern",
+            "text": "In Bayern sind Huchen, Frauennerfling, Perlfisch, Streber und Zingel ursprünglich nur im Einzugsgebiet der Donau heimisch. Bachsaibling und Regenbogenforelle waren dagegen in den bayerischen Gewässern ursprünglich nicht heimisch.",
+            "q": [
+              "1.009",
+              "1.010",
+              "1.011",
+              "1.012"
+            ]
+          },
+          {
+            "label": "Zuchtformen, Kreuzungen und Wuchsformen",
+            "text": "Die Goldorfe ist eine Variante des Nerflings (Aland), die Urform des Karpfens war langgestreckt und voll beschuppt, und als Zwerg- oder Kümmerformen gelten der Schwarzreuter (Seesaibling) sowie die Steinforelle (kleinwüchsige Bachforelle in kalten, nahrungsarmen Bächen). Kreuzungen sind der Elsässer Saibling (Seesaibling × Bachsaibling) und der Tigerfisch bzw. die Tigerforelle (Bachsaibling × Bachforelle).",
+            "q": [
+              "1.007",
+              "1.013",
+              "1.014",
+              "1.017",
+              "1.019",
+              "1.020"
+            ]
+          },
+          {
+            "label": "Körperformen und Artkennzeichen",
+            "text": "In starker Strömung lebende Fische wie der Bachsaibling besitzen in der Regel eine Spindel- oder Torpedoform, während Brachse, Karausche und Güster hochrückig (bei der Güster zudem seitlich abgeflacht) sind. Für die Äsche ist der Geruch nach Thymian kennzeichnend.",
+            "q": [
+              "1.021",
+              "1.022",
+              "1.023",
+              "1.024",
+              "1.025",
+              "1.026"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fischkunde-maulformen-und-bezahnung",
+        "title": "Maulstellungen, Bezahnung & Schlundzähne",
+        "facts": [
+          {
+            "label": "Unterständiges Maul und Bodenfische",
+            "text": "Bei einem unterständigen Maul ist der Unterkiefer kürzer als der Oberkiefer, wie bei Zährte (Seerüßling, mit kegelförmig hervorragender, dunkler Schnauze), Gründling, Frauennerfling, Barbe und Nase (mit hornigen, kantigen Lippenrändern); leicht unterständig ist es bei Perlfisch und Äsche (kleines Maul, kurze Maulspalte). Der Karpfen besitzt ein rüsselartig vorstülpbares Maul, und die Brachse ernährt sich überwiegend von Kleintieren.",
+            "q": [
+              "1.027",
+              "1.028",
+              "1.029",
+              "1.030",
+              "1.031",
+              "1.032",
+              "1.033",
+              "1.034",
+              "1.038",
+              "1.044",
+              "1.045",
+              "1.070"
+            ]
+          },
+          {
+            "label": "Endständiges und oberständiges Maul",
+            "text": "Der Aitel (Döbel) hat einen drehrunden Körper und ein endständiges Maul, der Schied (Rapfen) hingegen ein großes, bis unter die Augenmitte gespaltenes, oberständiges Maul ohne auffallende Bezahnung (Unterscheidung von Aitel und Nerfling/Aland), wobei beide Cypriniden im Alter auch räuberisch leben. Der Hecht besitzt ein entenschnabelartiges, oberständiges Maul mit abgeflachtem Kopf, das Blaufelchen im Vergleich die kleinste Maulspalte.",
+            "q": [
+              "1.035",
+              "1.036",
+              "1.037",
+              "1.039",
+              "1.040",
+              "1.041",
+              "1.042",
+              "1.043",
+              "1.046",
+              "1.047"
+            ]
+          },
+          {
+            "label": "Kieferbezahnung und Pflugscharbein",
+            "text": "Beim Neunauge ist das Maul mit Hornzähnen besetzt, während der Zander Hunds- oder Fangzähne und der Waller (Wels) Hechelzähne trägt. Für Forellenartige (Salmoniden) ist ein Pflugscharbein charakteristisch.",
+            "q": [
+              "1.048",
+              "1.049",
+              "1.050",
+              "1.051"
+            ]
+          },
+          {
+            "label": "Schlundzähne und Kauplatte",
+            "text": "Karpfenartige (Cypriniden) besitzen Schlundzähne und eine Kauplatte; Anzahl und Stellung der Schlundzähne an den Schlundknochen dienen dort als wichtiges Bestimmungsmerkmal. Arten wie Zingel, Zander und Regenbogenforelle haben weder Schlundzähne noch eine Kauplatte.",
+            "q": [
+              "1.008",
+              "1.071",
+              "1.072",
+              "1.073",
+              "1.074",
+              "1.075"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fischkunde-barteln-und-tastsinn",
+        "title": "Barteln & Artenunterscheidung",
+        "facts": [
+          {
+            "label": "Funktion der Barteln",
+            "text": "Barteln dienen als Geschmacks- und Tastorgane am Maul. Sie kommen bei verschiedenen Arten der Karpfenartigen (Cypriniden) sowie unter anderem bei Steinbeißer (Dorngrundel) und Rutte (Quappe, Trüsche) vor.",
+            "q": [
+              "1.053",
+              "1.058",
+              "1.069"
+            ]
+          },
+          {
+            "label": "Bartelzahlen der Karpfenartigen",
+            "text": "Karpfen und Barbe besitzen vier Barteln, die Schleie hat am Maul zwei kurze Barteln und der Gründling zwei Barteln, wodurch er sich von einer einsömmerigen Jungbarbe (vier Barteln) unterscheidet. Nase, Giebel und Karausche haben keine Barteln; die Karausche zeichnet sich zusätzlich durch einen nach außen gebogenen (konvexen) Rückenflossenrand aus.",
+            "q": [
+              "1.055",
+              "1.056",
+              "1.057",
+              "1.059",
+              "1.060",
+              "1.061",
+              "1.062",
+              "1.063",
+              "1.064"
+            ]
+          },
+          {
+            "label": "Barteln bei Wels, Steinbeißer, Rutte",
+            "text": "Der Waller (Wels) trägt sechs Barteln (zwei lange an der Oberlippe, vier an der Unterlippe), der Steinbeißer (Dorngrundel) ebenfalls sechs und der Zwergwels acht Barteln. Die Rutte (Quappe, Trüsche) besitzt dagegen nur eine Bartel am Unterkiefer.",
+            "q": [
+              "1.054",
+              "1.065",
+              "1.066",
+              "1.067",
+              "1.068"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fischkunde-haut-und-schuppenkleid",
+        "title": "Haut, Schleimschicht & Schuppen",
+        "facts": [
+          {
+            "label": "Aufbau und Funktion der Schleimschicht",
+            "text": "Der von außen sichtbare Teil der Fischschuppe ist von der Oberhaut mit der darüberliegenden, in Drüsenzellen der Oberhaut gebildeten Schleimschicht bedeckt. Diese Schleimschicht schützt gegen äußere Einflüsse und vermindert den Reibungswiderstand beim Schwimmen.",
+            "q": [
+              "1.076",
+              "1.077",
+              "1.078"
+            ]
+          },
+          {
+            "label": "Schuppenwachstum und Altersbestimmung",
+            "text": "Beim Wachstum der Fische vergrößern sich die Schuppen unter Bildung von Wachstumsringen, anhand derer sich das Alter eines Fisches feststellen lässt. Verliert ein Fisch Schuppen, bildet er neue Ersatzschuppen.",
+            "q": [
+              "1.079",
+              "1.080",
+              "1.104"
+            ]
+          },
+          {
+            "label": "Schmelzschuppen und schuppenlose Haut",
+            "text": "Stör und Sterlet tragen Schmelzschuppen, wobei der Sterlet am Körper zusätzlich Seiten- und Bauchschilde aufweist. Der Waller (Wels) hat keine Schuppen, während der Aal kleine, länglich ovale Schuppen besitzt, die in einer dicken schleimigen Haut verborgen sind.",
+            "q": [
+              "1.081",
+              "1.082",
+              "1.092",
+              "1.102",
+              "1.103"
+            ]
+          },
+          {
+            "label": "Rundschuppen und besondere Schuppenmerkmale",
+            "text": "Rundschuppen sind am hinteren Ende unbedornt und finden sich bei Forellenartigen (Salmoniden, nur Rundschuppen), Hecht, Brachse, Aitel (Döbel, Schuppen im Alter dunkel umrandet) sowie als sehr kleine Rundschuppen bei der Rutte (Quappe, Trüsche). Spiegelkarpfen und Brachse haben große Schuppen; bei der Rotfeder verläuft zwischen Bauchflossen und After eine scharfe Schuppenkante.",
+            "q": [
+              "1.083",
+              "1.084",
+              "1.091",
+              "1.093",
+              "1.094",
+              "1.095",
+              "1.096",
+              "1.098",
+              "1.099",
+              "1.100",
+              "1.101"
+            ]
+          },
+          {
+            "label": "Kammschuppen der Barschartigen",
+            "text": "Kammschuppen sind am hinteren Ende mit Dornen besetzt (bedornt). Sie sind typisch für Barschartige (Perciden) wie Flussbarsch, Zander, Kaulbarsch, Schrätzer und Zingel, die keine Rundschuppen besitzen.",
+            "q": [
+              "1.085",
+              "1.086",
+              "1.087",
+              "1.088",
+              "1.089",
+              "1.090",
+              "1.097"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fischkunde-kiemen-atmung-und-temperatur",
+        "title": "Kiemen, Atmung & Körpertemperatur",
+        "facts": [
+          {
+            "label": "Kiemenatmung und Sauerstoffbedarf",
+            "text": "Einheimische Fische atmen mit Kiemen (bei der Bachforelle vier Paar Kiemenbögen), über deren Oberfläche Sauerstoff aufgenommen und Kohlendioxid abgegeben wird. Die Sauerstoffaufnahme lässt sich durch Erhöhung der Frequenz der Kiemendeckelbewegungen steigern; den größten Sauerstoffbedarf hat die Bachforelle.",
+            "q": [
+              "1.106",
+              "1.107",
+              "1.108",
+              "1.109",
+              "1.110"
+            ]
+          },
+          {
+            "label": "Dornen an Kiemendeckel und Auge",
+            "text": "Beim Kaulbarsch endet der Kiemendeckel nach hinten mit einem Stachel, bei der Mühlkoppe trägt er einen kräftigen, gekrümmten Dorn. Für den Steinbeißer (Dorngrundel) ist ein zweispitziger Dorn unter dem Auge charakteristisch.",
+            "q": [
+              "1.105",
+              "1.111",
+              "1.112"
+            ]
+          },
+          {
+            "label": "Wechselwarme Tiere und Zuwachs",
+            "text": "Fische sind wechselwarme Tiere, weil sich ihre Körpertemperatur etwa der jeweiligen Wassertemperatur angleicht. Ihren größten Zuwachs erzielen heimische Fische daher in der warmen Jahreszeit.",
+            "q": [
+              "1.113",
+              "1.114",
+              "1.115"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fischkunde-stoffwechsel-kreislauf-und-verdauung",
+        "title": "Stoffwechsel, Kreislauf und Verdauung",
+        "facts": [
+          {
+            "label": "Bluttemperatur und Wachstum",
+            "text": "Die Temperatur des Fischblutes hängt hauptsächlich von der Wassertemperatur ab. In der warmen Jahreszeit beschleunigt sich der Stoffwechsel der Fische, weshalb sie schneller wachsen.",
+            "q": [
+              "1.116",
+              "1.117"
+            ]
+          },
+          {
+            "label": "Kiemenatmung, Herz und Darmatmung",
+            "text": "Das Herz liegt kehlständig unterhalb des Kiemenraums, und in den Kiemen wird das Blut mit Sauerstoff angereichert. Bei hoher Wassertemperatur ist der Sauerstoffbedarf am größten; bei extremem Sauerstoffmangel deckt der Schlammpeitzger einen Teil über Darmatmung.",
+            "q": [
+              "1.118",
+              "1.119",
+              "1.120",
+              "1.224"
+            ]
+          },
+          {
+            "label": "Darmlänge und Pylorusanhänge",
+            "text": "Der Karpfen besitzt im Verhältnis zur Körperlänge den längsten Darm (mindestens doppelte Körperlänge), der Hecht hingegen einen kurzen Darm. Forellenartige (Salmoniden) tragen am Darm zusätzlich Pylorusanhänge (Blindsäcke).",
+            "q": [
+              "1.225",
+              "1.226",
+              "1.227",
+              "1.228"
+            ]
+          },
+          {
+            "label": "Fische mit und ohne Magen",
+            "text": "Karpfenartige wie Schleie und Rotauge besitzen keinen Magen. Blaufelchen und Äsche verfügen dagegen über einen Magen.",
+            "q": [
+              "1.229",
+              "1.230"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fischkunde-flossenaufbau-und-flossenstellung",
+        "title": "Flossenaufbau, Stellung und Funktion",
+        "facts": [
+          {
+            "label": "Aufgaben und paarige Flossen",
+            "text": "Die Fortbewegung erfolgt in erster Linie mit Schwanz und Schwanzflosse, während Rücken- und Afterflossen die Körperhaltung stabilisieren. Neunaugen besitzen keine paarigen Flossen.",
+            "q": [
+              "1.139",
+              "1.140",
+              "1.141"
+            ]
+          },
+          {
+            "label": "Kehlständige und fehlende Bauchflossen",
+            "text": "Sitzt der Ansatz der Bauchflossen vor dem der Brustflossen, spricht man von kehlständigen Bauchflossen, wie bei der Rutte (Quappe, Trüsche). Der Aal hat gar keine Bauchflossen.",
+            "q": [
+              "1.121",
+              "1.126",
+              "1.153"
+            ]
+          },
+          {
+            "label": "Brust- und bauchständige Bauchflossen",
+            "text": "Brustständige Bauchflossen finden sich bei Flussbarsch, Zander und Mühlkoppe. Bauchständige Bauchflossen sitzen hinter dem Ansatz der Brustflossen, wie etwa beim Nerfling (Aland).",
+            "q": [
+              "1.122",
+              "1.123",
+              "1.127",
+              "1.128",
+              "1.129",
+              "1.130"
+            ]
+          },
+          {
+            "label": "Fettflosse ohne Flossenstrahlen",
+            "text": "Die Fettflosse hat keine Flossenstrahlen und liegt bei Forellenartigen (z. B. Bach- und Seesaibling), Renken (Felchen bzw. Blaufelchen, damit zwei Rückenflossen) sowie Zwergwels am Rücken im Schwanzbereich hinter der Rückenflosse. Die Mairenke (Seelaube) besitzt keine Fettflosse.",
+            "q": [
+              "1.124",
+              "1.125",
+              "1.142",
+              "1.143",
+              "1.144",
+              "1.145",
+              "1.146",
+              "1.179"
+            ]
+          },
+          {
+            "label": "Flossenstrahlen und Rückenstacheln",
+            "text": "Einheimische Barschartige (z. B. Flussbarsch) und die Mühlkoppe haben Stachelstrahlen mit Flossenhäuten in der ersten Rückenflosse, während die Rutte dort Weichstrahlen trägt und Dreistachliger sowie Neunstachliger Stichling Rückenstacheln ohne Flossenhäute besitzen. Bei älteren Karpfen heißt der längste Rückenflossenstrahl Hartstrahl.",
+            "q": [
+              "1.165",
+              "1.166",
+              "1.167",
+              "1.180",
+              "1.181",
+              "1.182"
+            ]
+          },
+          {
+            "label": "Rücken- und Afterflossenformen",
+            "text": "Beim Aal sind Rücken-, Schwanz- und Afterflosse zu einem durchgehenden Flossensaum zusammengewachsen. Der Hecht hat am Rücken nur eine weit nach hinten zurückgesetzte Flosse, der Waller (Wels) eine im Verhältnis sehr kurze Rückenflosse und eine lange Afterflosse.",
+            "q": [
+              "1.135",
+              "1.148",
+              "1.158",
+              "1.168",
+              "1.173",
+              "1.174"
+            ]
+          },
+          {
+            "label": "Besondere Schwanzflossenformen",
+            "text": "Der Sterlet besitzt eine auffallend unsymmetrische Schwanzflosse. Bei der Rutte (Quappe, Trüsche) ist die Schwanzflosse gerundet.",
+            "q": [
+              "1.171",
+              "1.172"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fischkunde-artmerkmale-faerbung-und-geschlecht",
+        "title": "Artmerkmale, Färbung und Geschlecht",
+        "facts": [
+          {
+            "label": "Geschlechtsbegriffe und Flossenmerkmale",
+            "text": "Männliche Fische nennt man Milchner, weibliche Rogner; bei Schleie und Äsche lässt sich das Geschlecht an den Flossen erkennen. Der Schleien-Milchner hat größere Bauchflossen mit stark verdicktem Hauptstrahl, während beim Äschen-Milchner die charakteristisch hohe und lange Rückenflosse eine lange Fahne bildet.",
+            "q": [
+              "1.131",
+              "1.134",
+              "1.154",
+              "1.155",
+              "1.156",
+              "1.157",
+              "1.163",
+              "1.175"
+            ]
+          },
+          {
+            "label": "Rotfeder, Rotauge, Hasel, Aitel",
+            "text": "Bei der Rotfeder beginnt der Ansatz der Rückenflosse deutlich hinter dem Ansatz der Bauchflossen, beim Rotauge dagegen senkrecht darüber. Aitel (Döbel) und Hasel lassen sich schon jung am nach außen gebogenen (konvexen) Afterflossenrand des Aitels unterscheiden.",
+            "q": [
+              "1.132",
+              "1.147",
+              "1.151",
+              "1.164",
+              "1.176",
+              "1.177"
+            ]
+          },
+          {
+            "label": "Brachse, Güster, Zobel, Zope",
+            "text": "Brachse, Güster, Zobel und Zope haben als Karpfenartige eine besonders lange Afterflosse, wobei beim Zobel zusätzlich der untere Schwanzflossenlappen sehr lang ist. Von der Güster unterscheidet sich die Brachse durch bis zum Bauchflossenansatz reichende Brustflossen.",
+            "q": [
+              "1.152",
+              "1.169",
+              "1.170",
+              "1.178"
+            ]
+          },
+          {
+            "label": "Rückenflossen heimischer Barscharten",
+            "text": "Flussbarsch und Rutte besitzen zwei Rückenflossen, die beim Flussbarsch deutlich getrennt sind – daran unterscheidet er sich auch eindeutig vom Kaulbarsch. Beim Schrätzer sind beide Rückenflossen miteinander verbunden.",
+            "q": [
+              "1.149",
+              "1.150",
+              "1.159",
+              "1.160",
+              "1.161"
+            ]
+          },
+          {
+            "label": "Streifen, Binden und Flecken",
+            "text": "Der Flussbarsch hat einen großen dunklen Fleck an der ersten Rückenflosse, der Jungzander dagegen in Reihen angeordnete dunkle Punkte auf Rücken- und Schwanzflosse. Der Schrätzer trägt regelmäßige dunkle Flecken auf der ersten Rückenflosse sowie 3–4 teils unterbrochene schwarze Längsstreifen, der Streber 4–5 scharf abgegrenzte dunkle Querbinden.",
+            "q": [
+              "1.136",
+              "1.137",
+              "1.186",
+              "1.193",
+              "1.194"
+            ]
+          },
+          {
+            "label": "Forellen und Huchen unterscheiden",
+            "text": "Die Bachforelle hat rote Körpertupfen, die erwachsene Seeforelle große, teils x-förmige schwarze Tupfen und die Regenbogenforelle schwarze Punkte auf der Schwanzflosse. Der Huchen besitzt keine schwarzen Punkte auf der Schwanzflosse und in der Jugendform auch keine roten Körperpunkte.",
+            "q": [
+              "1.162",
+              "1.184",
+              "1.185",
+              "1.187",
+              "1.188",
+              "1.189",
+              "1.190"
+            ]
+          },
+          {
+            "label": "Bach- und Seesaibling unterscheiden",
+            "text": "Beim Bachsaibling haben die bauchseitigen roten Flossen (Brust-, Bauch- und Afterflosse) einen weißen und dahinter einen schwarzen Vorderrand. Beim Seesaibling tragen diese Flossen nur einen weißen Streifen.",
+            "q": [
+              "1.138",
+              "1.192"
+            ]
+          },
+          {
+            "label": "Knochenplatten und Laichfärbung",
+            "text": "Der Dreistachlige Stichling besitzt Knochenplatten statt Schuppen. Während der Laichzeit tritt bei vielen Fischarten besonders die rote Farbe deutlich hervor.",
+            "q": [
+              "1.133",
+              "1.191"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fischkunde-schwimmblase",
+        "title": "Schwimmblase",
+        "facts": [
+          {
+            "label": "Funktion und Vorkommen",
+            "text": "Die Schwimmblase ermöglicht das schwerelose Schwimmen; sie ist etwa bei der Rutte vorhanden und beim Waller (Wels) fest mit dem Bauchfell verwachsen. Bei der Mühlkoppe fehlt eine Schwimmblase, beim Streber ist sie völlig zurückgebildet.",
+            "q": [
+              "1.198",
+              "1.199",
+              "1.200",
+              "1.201",
+              "1.204"
+            ]
+          },
+          {
+            "label": "Ein- und zweikammerige Schwimmblase",
+            "text": "Bachforelle und Äsche besitzen eine einkammerige Schwimmblase. Karpfenartige (Cypriniden) wie die Brachse haben eine durch eine Einschnürung geteilte zweikammerige Schwimmblase.",
+            "q": [
+              "1.202",
+              "1.203",
+              "1.205",
+              "1.206"
+            ]
+          },
+          {
+            "label": "Schwimmblasengang und Trommelsucht",
+            "text": "Bei erwachsenen Forellen- und Karpfenartigen ist ein Schwimmblasengang vorhanden, während Flussbarsch und Zander eine einkammerige Schwimmblase ohne Schwimmblasengang besitzen. Werden Fische schnell aus großer Tiefe heraufgeholt, kann ein Teilaustritt der Schwimmblase aus dem Maul („Trommelsucht“) entstehen.",
+            "q": [
+              "1.207",
+              "1.208",
+              "1.209",
+              "1.210",
+              "1.211"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fischkunde-sinnesorgane-und-altersbestimmung",
+        "title": "Sinnesorgane, Gehör und Altersbestimmung",
+        "facts": [
+          {
+            "label": "Gehörorgan und Altersbestimmung",
+            "text": "Fische, einschließlich der Karpfenartigen, haben ein inneres Gehörorgan und können Töne wahrnehmen. Beim Karpfen lässt sich mithilfe von Schuppen oder Gehörsteinchen das Alter bestimmen.",
+            "q": [
+              "1.195",
+              "1.196",
+              "1.197"
+            ]
+          },
+          {
+            "label": "Geschmacks- und Geruchssinn",
+            "text": "Der Geschmackssinn sitzt an den verschiedensten Körperstellen einschließlich Maul- und Kiemenraum. Knochenfische riechen über paarige Riechgruben zwischen Augen und Maulspitze, wobei der Geruchssinn beim Aal sehr gut entwickelt ist.",
+            "q": [
+              "1.212",
+              "1.213",
+              "1.214",
+              "1.215"
+            ]
+          },
+          {
+            "label": "Gesichtssinn bei Raub- und Friedfischen",
+            "text": "Salmoniden und Cypriniden nehmen Personen außerhalb des Wassers besonders bei glatter Wasseroberfläche und Bewegung schlecht getarnter Personen wahr; beim Hecht ist der optische Sinn am besten ausgeprägt. Der Waller (Wels) besitzt verhältnismäßig kleine Augen, die beim Beutefang wenig Bedeutung haben.",
+            "q": [
+              "1.216",
+              "1.217",
+              "1.218",
+              "1.219"
+            ]
+          },
+          {
+            "label": "Seitenlinienorgan und seine Ausprägung",
+            "text": "Das Seitenlinienorgan nimmt Strömungs- und Wasserdruckreize auf und zeigt beim Schneider eine schwarze Einfassung mit deutlichem Knick. Moderlieschen und Bitterling besitzen eine verkürzte, unvollständige Seitenlinie, wodurch sich das Moderlieschen von der Laube (Ukelei) unterscheidet.",
+            "q": [
+              "1.183",
+              "1.220",
+              "1.221",
+              "1.222",
+              "1.223"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fischkunde-innere-organe-und-geschlecht",
+        "title": "Innere Organe & Geschlechtsmerkmale",
+        "facts": [
+          {
+            "label": "Leber, Gallenblase und Nieren",
+            "text": "Die Gallenblase ist funktionell mit der Leber verbunden, die bei der Rutte (Quappe, Trüsche) besonders groß und fettreich ist. Die Nieren liegen unter der Wirbelsäule innerhalb der Leibeshöhle vom Kopfansatz bis auf Höhe des Afters.",
+            "q": [
+              "1.231",
+              "1.232",
+              "1.233"
+            ]
+          },
+          {
+            "label": "Verlauf des Rückenmarks",
+            "text": "Das Rückenmark (Hauptnervenstrang) verläuft geschützt oberhalb der Wirbelkörper durch die nach oben stehenden Dornfortsätze.",
+            "q": [
+              "1.234"
+            ]
+          },
+          {
+            "label": "Geschlechter und Geschlechtsprodukte",
+            "text": "Der männliche Fisch heißt Milchner (seine Flüssigkeit mit Samenzellen heißt Milch), der weibliche Fisch Rogner. Eier in den Eierstöcken werden als Rogen, vom Weibchen abgesetzte Eier als Laich bezeichnet.",
+            "q": [
+              "1.235",
+              "1.236",
+              "1.237",
+              "1.238",
+              "1.239"
+            ]
+          },
+          {
+            "label": "Geschlechtsreife und unpaare Eierstöcke",
+            "text": "Männliche Fische werden in der Regel eher geschlechtsreif als weibliche. Unpaare Eierstöcke kommen bei Flussbarsch und Bachneunauge vor.",
+            "q": [
+              "1.240",
+              "1.241"
+            ]
+          },
+          {
+            "label": "Laichausschlag und ungenießbarer Rogen",
+            "text": "Der Laichausschlag ist eine normale Reaktion bei bestimmten laichbereiten Fischen wie der Brachse. Bei der Barbe ist der Rogen zur Laichzeit ungenießbar.",
+            "q": [
+              "1.264",
+              "1.265",
+              "1.305"
+            ]
+          },
+          {
+            "label": "Laichhaken und Äschen-Rückenflosse",
+            "text": "Ältere männliche Salmoniden wie Bachforelle und Bachsaibling bilden am Unterkiefer einen Laichhaken aus, während der männliche Huchen (Milchner) keinen Laichhaken entwickelt. Die männliche Äsche erkennt man an ihrer längeren Rückenflosse.",
+            "q": [
+              "1.266",
+              "1.267",
+              "1.268",
+              "1.269",
+              "1.318"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fischkunde-laichverhalten-und-brutpflege",
+        "title": "Laichverhalten & Brutpflege",
+        "facts": [
+          {
+            "label": "Kieslaicher und Laichgruben",
+            "text": "Bachforelle, Seeforelle, Seesaibling, Äsche und Schneider sind Kieslaicher auf kiesigem Untergrund. Der Huchen schlägt zur Eiablage eine Laichgrube in das Kiesbett.",
+            "q": [
+              "1.244",
+              "1.245",
+              "1.247",
+              "1.248",
+              "1.249",
+              "1.311"
+            ]
+          },
+          {
+            "label": "Kraut-, Freiwasser- und Haftlaicher",
+            "text": "Karpfen und Schleie sind Krautlaicher, der Flussbarsch legt seine Eier in langen, netzartigen Gallertschnüren an Wasserpflanzen ab und der Zander klebt sie an Wurzeln und Steine. Der Blaufelchen laicht in der Freiwasserzone eines Sees.",
+            "q": [
+              "1.242",
+              "1.243",
+              "1.250",
+              "1.251",
+              "1.252"
+            ]
+          },
+          {
+            "label": "Laichzeiten und Wassertemperatur",
+            "text": "Bei Winterlaichern dauert die Eientwicklung am längsten; die Rutte (Quappe, Trüsche) laicht bei niedriger, die Schleie bei hoher Wassertemperatur. Der Hecht laicht von Februar bis Mai, der Zander von März bis Mai.",
+            "q": [
+              "1.246",
+              "1.253",
+              "1.254",
+              "1.255",
+              "1.309"
+            ]
+          },
+          {
+            "label": "Laichwanderung des Lachses",
+            "text": "Der Lachs führt eine Laichwanderung durch, steigt vom Meer ins Süßwasser auf und laicht dort ab.",
+            "q": [
+              "1.256",
+              "1.257",
+              "1.258"
+            ]
+          },
+          {
+            "label": "Brutpflege: Stichling und Mühlkoppe",
+            "text": "Brutpflege bedeutet das Beschützen des Laiches und der Brut und tritt heimisch etwa bei Mühlkoppe und Dreistachligem Stichling auf. Beim Dreistachligen Stichling baut das Männchen ein Nest aus Pflanzenteilen für die Eiablage und übernimmt intensive Brutpflege.",
+            "q": [
+              "1.259",
+              "1.260",
+              "1.261",
+              "1.262",
+              "1.263"
+            ]
+          },
+          {
+            "label": "Bitterling, Muscheln und Dottersack",
+            "text": "Der Bitterling benötigt zur Fortpflanzung Muscheln (z. B. die Teichmuschel), in die er seine Eier mit einer Legeröhre ablegt. Der Dottersack dient geschlüpfter Fischbrut anfangs zur Ernährung.",
+            "q": [
+              "1.282",
+              "1.283",
+              "1.312"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fischkunde-krebse-muscheln-neunaugen-und-aal",
+        "title": "Krebse, Muscheln, Neunaugen & Aal",
+        "facts": [
+          {
+            "label": "Edel- und Steinkrebs unterscheiden",
+            "text": "Männliche Edel- und Steinkrebse besitzen Griffelbeinpaare (Griffel) als Begattungs- bzw. Begattungshilfsorgan. Der Edelkrebs hat rot gefärbte Scherenunterseiten, der Steinkrebs bleibt klein und hat einen schmutzig weißen Bauch sowie dunkle Oberseite und Scheren.",
+            "q": [
+              "1.270",
+              "1.271",
+              "1.272",
+              "1.276",
+              "1.277"
+            ]
+          },
+          {
+            "label": "Krebseier und Häutung (Butterkrebs)",
+            "text": "Die Eier von Edel- und Steinkrebs entwickeln sich unter dem Hinterleib des Weibchens. Da der Panzer nicht mitwächst, häuten sich Krebse zum Wachsen und heißen frisch gehäutet Butterkrebs.",
+            "q": [
+              "1.273",
+              "1.274",
+              "1.275"
+            ]
+          },
+          {
+            "label": "Großmuscheln, Glochidien und Dreikantmuschel",
+            "text": "Die Flussperlmuschel fällt durch ihre dicke Schale mit zerklüfteter Oberfläche auf. Heimische Großmuscheln (z. B. Bach- und Perlmuschel) benötigen zur Vermehrung Fische als Wirte für ihre Glochidien-Larven (Perlmuschellarven parasitieren auf Bachforellenkiemen), während die Larven der Dreikantmuschel keine Wirtsfische brauchen.",
+            "q": [
+              "1.278",
+              "1.279",
+              "1.280",
+              "1.281",
+              "1.314"
+            ]
+          },
+          {
+            "label": "Neunaugen und Querder",
+            "text": "Das Larvenstadium der Neunaugen wird als Querder bezeichnet. Das Bachneunauge verbringt alle Entwicklungsstadien im Süßwasser.",
+            "q": [
+              "1.284",
+              "1.285"
+            ]
+          },
+          {
+            "label": "Aalstadien, Geschlecht und Altersbestimmung",
+            "text": "Der Aal entwickelt sich vom durchsichtigen Glasaal (Jugendstadium) über den Gelbaal (Fressstadium) zum abwandernden Blankaal, wobei weibliche Aale bedeutend größer werden. Die exakte Altersbestimmung erfolgt anhand der Gehörsteinchen (Otolithen).",
+            "q": [
+              "1.286",
+              "1.287",
+              "1.288",
+              "1.289",
+              "1.290"
+            ]
+          },
+          {
+            "label": "Winterruhe und Laichen des Aals",
+            "text": "Der Aal hält Winterruhe und laicht nur einmal im Leben.",
+            "q": [
+              "1.291",
+              "1.316"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fischkunde-lebensweise-wachstum-und-artmerkmale",
+        "title": "Lebensweise, Wachstum & Artmerkmale",
+        "facts": [
+          {
+            "label": "Lebensraum, Aktivität und Wachstum",
+            "text": "Fische wachsen lebenslang (im Alter artabhängig verlangsamt) mit der größten Gewichtszunahme im mittleren Alter. Der Strömer bevorzugt schnell fließende Kiesgewässer, die Barbe gehört zu den Bodenfischen, und Aal sowie Waller (Wels) sind vorwiegend nachtaktiv.",
+            "q": [
+              "1.292",
+              "1.293",
+              "1.294",
+              "1.296",
+              "1.297"
+            ]
+          },
+          {
+            "label": "Nahrungsspektrum und Kiemenreusendornen",
+            "text": "Felchen- und Renkenartige (Coregoniden, z. B. Schwebrenken und geschlechtsreife Blaufelchen) haben lange, feine Kiemenreusendornen und fressen hauptsächlich tierisches Plankton sowie Kleintiere. Fische mit unterständigem Maul und die erwachsene Schleie nehmen vorwiegend Bodennahrung auf, die Äsche hauptsächlich Insekten und deren Entwicklungsformen.",
+            "q": [
+              "1.295",
+              "1.298",
+              "1.299",
+              "1.300",
+              "1.301",
+              "1.302"
+            ]
+          },
+          {
+            "label": "Eingewanderte Grundeln in Bayern",
+            "text": "Schwarzmund-, Kessler- und Marmorierte Grundel sind in Bayern nicht ursprünglich heimisch und treten vermehrt in Donau und Main auf. Die Schwarzmundgrundel besitzt einen schwarzen Fleck auf der ersten Rückenflosse, und bei der Marmorierten Grundel sind die Bauchflossen zu einer Haftscheibe verwachsen.",
+            "q": [
+              "1.303",
+              "1.304",
+              "1.306",
+              "1.313"
+            ]
+          },
+          {
+            "label": "Pupillen, Flossen und Zähne",
+            "text": "Der Karpfen hat eine runde Pupille, die Äsche eine nach vorne zugespitzte. Bei der Güster reichen die Brustflossen nicht bis zum Bauchflossenansatz, und Aal sowie Rutte (Quappe, Trüsche) haben Hechel- oder Bürstenzähne.",
+            "q": [
+              "1.307",
+              "1.310",
+              "1.315",
+              "1.317"
+            ]
+          },
+          {
+            "label": "Stichling: Schuppenlos und Rückenstacheln",
+            "text": "Der Dreistachlige Stichling hat keine Schuppen und besitzt Rückenstacheln ohne Flossenhäute.",
+            "q": [
+              "1.308",
+              "1.319"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gewaesserkunde",
+    "kategorie": "2. Gewässerkunde",
+    "shortTitle": "Gewässerkunde",
+    "intro": "Physikalisch-chemische Wassereigenschaften, Sauerstoffhaushalt, Gewässertypen, Nahrungsnetze sowie Tierwelt und Gewässerschutz im Überblick.",
+    "topics": [
+      {
+        "id": "gewaesserkunde-wasserphysik-und-chemie",
+        "title": "Wasserphysik, pH-Wert & Kalkgehalt",
+        "facts": [
+          {
+            "label": "Wasserkreislauf und Dichteanomalie",
+            "text": "Der Wasserkreislauf umfasst Verdunstung, Niederschlag und Abfluss. Wasser besitzt bei +4 °C seine größte Dichte (höchstes spezifisches Gewicht), weshalb Eis wegen seines geringeren spezifischen Gewichts auf dem Wasser schwimmt.",
+            "q": [
+              "2.006",
+              "2.007",
+              "2.129"
+            ]
+          },
+          {
+            "label": "pH-Wert und Reaktionszustand",
+            "text": "Der pH-Wert gibt den Reaktionszustand des Wassers an: pH 6 ist sauer, pH 7 neutral, pH 7,5 schwach alkalisch und pH 9 alkalisch (basisch). Für die meisten heimischen Fischarten sind pH-Werte um 7 optimal.",
+            "q": [
+              "2.008",
+              "2.009",
+              "2.010",
+              "2.011",
+              "2.012",
+              "2.013"
+            ]
+          },
+          {
+            "label": "Kalkgehalt und Säurebindungsvermögen (SBV)",
+            "text": "Das Säurebindungsvermögen (SBV) misst den Kalkgehalt des Wassers und puffert es bei hohen Werten gut gegen starke pH-Schwankungen ab. Extrem niedriges SBV (unter 0,5) bedingt geringe Ertragsfähigkeit, während ertragreiche Fischgewässer meist einen hohen Kalkgehalt aufweisen.",
+            "q": [
+              "2.001",
+              "2.002",
+              "2.003",
+              "2.005"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gewaesserkunde-sauerstoff-und-selbstreinigung",
+        "title": "Sauerstoffhaushalt & Selbstreinigung",
+        "facts": [
+          {
+            "label": "Sauerstoffquellen und Sättigungswert",
+            "text": "Gelöster Sauerstoff gelangt aus der Luft sowie durch Unterwasserpflanzen und pflanzliches Plankton (Phytoplankton) ins Wasser. Der Sättigungswert ist die temperatur- und druckabhängige Obergrenze der Sauerstofflöslichkeit: Kaltes Wasser (z. B. bei +1 °C) löst mehr Sauerstoff als warmes.",
+            "q": [
+              "2.016",
+              "2.017",
+              "2.019",
+              "2.020",
+              "2.021",
+              "2.023",
+              "2.024"
+            ]
+          },
+          {
+            "label": "Lichtabhängigkeit und Sauerstoffzehrung",
+            "text": "Grüne Unterwasserpflanzen benötigen für die Sauerstoffproduktion Sonnenlicht, erhöhen den O2-Gehalt bei Tageslicht wesentlich und leben in Seen dauerhaft nur so tief, wie ausreichend Licht eindringt. In ausgewogener Dichte sind sie als O2-Produzenten erwünscht; bei Dunkelheit und Massenvorkommen von Algen oder Unterwasserpflanzen sowie nach dem Absterben starker Algenblüten droht jedoch gefährliche Sauerstoffzehrung.",
+            "q": [
+              "2.025",
+              "2.026",
+              "2.028",
+              "2.032",
+              "2.069",
+              "2.126"
+            ]
+          },
+          {
+            "label": "Sauerstoffangebot und Fischbedarf",
+            "text": "Schnell fließende Bäche weisen meist einen gleichbleibend hohen Sauerstoffgehalt auf, während Quellwasser meist sauerstoffarm ist. Unter den Fischen hat die Bachforelle den höchsten Sauerstoffbedarf, wohingegen der Schlammpeitzger mit vergleichsweise geringem Sauerstoffgehalt auskommt.",
+            "q": [
+              "2.018",
+              "2.022",
+              "2.035",
+              "2.036"
+            ]
+          },
+          {
+            "label": "Selbstreinigungskraft und Abwasserbelastung",
+            "text": "Unter der Selbstreinigungskraft versteht man den biologischen Abbau organischer Stoffe (z. B. von Abwässern), wofür Sauerstoff benötigt wird. Durch Abwassereinleitung kann der Sauerstoffgehalt in einem Bach daher rasch abnehmen.",
+            "q": [
+              "2.014",
+              "2.015",
+              "2.041"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gewaesserkunde-gewaesserguete-und-bioindikatoren",
+        "title": "Gewässergüte & Bioindikatoren",
+        "facts": [
+          {
+            "label": "Biologische Gewässeruntersuchung",
+            "text": "Die biologische Gewässergüte eines Fließgewässers wird anhand der Artenzusammensetzung der Kleintiere bestimmt. Eine lang anhaltende Belastung mit organischen Stoffen lässt sich durch deren regelmäßige Analyse nachweisen.",
+            "q": [
+              "2.033",
+              "2.034"
+            ]
+          },
+          {
+            "label": "Bioindikatoren der Güteklassen",
+            "text": "Steinfliegenlarven sind Bioindikatoren für unbelastete Fließgewässer (Güteklasse I). Wasserasseln treten vermehrt in organisch belasteten, verschmutzten Gewässern (Güteklasse III) auf, während Schlammröhrenwürmer stark mit fäulnisfähigen Stoffen belastete Gewässer der Güteklasse IV anzeigen.",
+            "q": [
+              "2.037",
+              "2.038",
+              "2.039",
+              "2.040"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gewaesserkunde-fliessgewaesser-und-fischregionen",
+        "title": "Fließgewässer & Fischregionen",
+        "facts": [
+          {
+            "label": "Strömungsgradient und Altwasser",
+            "text": "Die Strömungsgeschwindigkeit nimmt von der Forellen- bis zur Brachsenregion ab. Ein Altwasser ist eine natürlich oder künstlich vom Flusslauf abgetrennte ehemalige Flussstrecke.",
+            "q": [
+              "2.052",
+              "2.061"
+            ]
+          },
+          {
+            "label": "Forellenregion im Überblick",
+            "text": "Die Forellenregion besitzt die größte Strömungsgeschwindigkeit, die beste Sauerstoffversorgung und eine typische Durchschnittstemperatur von 10 °C. Charakteristisch ist unter anderem die Mühlkoppe, während der Waller (Wels) hier nicht vorkommt.",
+            "q": [
+              "2.042",
+              "2.043",
+              "2.044",
+              "2.045",
+              "2.046"
+            ]
+          },
+          {
+            "label": "Äschen- und Barbenregion",
+            "text": "Die Barbenregion kennzeichnen schnell fließendes Wasser und sandig-kiesiger Untergrund; neben dem Leitfisch ist die Nase prägend. In der Äschen- und Barbenregion leben typischerweise Nase, Schneider und Huchen.",
+            "q": [
+              "2.047",
+              "2.048",
+              "2.049",
+              "2.050"
+            ]
+          },
+          {
+            "label": "Brachsenregion und Laichausschlag",
+            "text": "Die Brachsenregion hat geringe Strömung, schlammigen Untergrund und in der Regel die meisten Fischarten, darunter Waller (Wels), Flussbarsch, Rotauge und Schleie. Weiße „Körnchen“ am Kopf einer Brachse im Mai sind mit großer Wahrscheinlichkeit Laichausschlag.",
+            "q": [
+              "2.051",
+              "2.053",
+              "2.054",
+              "2.055",
+              "2.056",
+              "2.125"
+            ]
+          },
+          {
+            "label": "Aal, Edelkrebs und Flussperlmuschel",
+            "text": "Der Europäische Aal laicht in der Sargasso-See. Der Edelkrebs bevorzugt langsam fließende, strukturreiche Fließgewässer mit Sommertemperaturen von 15–20 °C, während das Vorkommen der Flussperlmuschel auf kalkarme Gewässer beschränkt ist.",
+            "q": [
+              "2.057",
+              "2.058",
+              "2.059"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gewaesserkunde-stehende-gewaesser-und-seen",
+        "title": "Stehende Gewässer & Seenschichtung",
+        "facts": [
+          {
+            "label": "Temperaturschichtung und Vollzirkulation",
+            "text": "Bei der Sommerstagnation entsteht im See eine stabile Temperaturschichtung, bei der die Sprungschicht den Übergang zwischen warmem Oberflächen- und kaltem Tiefenbereich bildet. Die Vollzirkulation bezeichnet die vollständige Umwälzung des Wasserkörpers.",
+            "q": [
+              "2.064",
+              "2.065",
+              "2.066"
+            ]
+          },
+          {
+            "label": "Nährstoffhaushalt, Phosphor und Wasserblüte",
+            "text": "Phosphorverbindungen fördern besonders das Phytoplankton, das sich in nährstoffreichen Seen im Frühjahr und Sommer massenhaft entwickelt und als „Wasserblüte“ übermäßig vermehren kann. In nährstoffarmen Seen behält dagegen das Tiefenwasser einen hohen Sauerstoffgehalt.",
+            "q": [
+              "2.027",
+              "2.029",
+              "2.070",
+              "2.071"
+            ]
+          },
+          {
+            "label": "Seenzonen und Seetypen",
+            "text": "Die Uferzone ist der nahrungsreichste Bereich stehender Gewässer, während in der lichtlosen Tiefenzone Bakterien leben. Im Freiwasser von Seen lebt bevorzugt die Renke (Felchen), in Hochgebirgsseen die Elritze; ein Zandersee ist krautarm, unterschiedlich tief, hartgründig und trüb, und vorwiegend grundwassergespeiste, neu angelegte Baggerseen sind zunächst nahrungsarm.",
+            "q": [
+              "2.060",
+              "2.062",
+              "2.063",
+              "2.067",
+              "2.068",
+              "2.091",
+              "2.127"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gewaesserkunde-pflanzen-plankton-nahrungskette",
+        "title": "Wasserpflanzen, Plankton & Nahrungskette",
+        "facts": [
+          {
+            "label": "Überwasser- und Schwimmblattpflanzen",
+            "text": "Zu den Überwasserpflanzen gehören Pfeilkraut, Flatterbinse sowie Seggen und Simsen. Typische Schwimmblattpflanzen sind Wasserlinsen, Seerose, Gelbe Teichrose und Froschbiss.",
+            "q": [
+              "2.073",
+              "2.074",
+              "2.075",
+              "2.076",
+              "2.082"
+            ]
+          },
+          {
+            "label": "Unterwasserpflanzen und Quellmoos",
+            "text": "Zu den Unterwasserpflanzen zählen die sich stark vermehrende Wasserpest, Tausendblatt sowie durchwachsenes, kammförmiges und krauses Laichkraut; auf Unterwasserpflanzen laicht der Hecht ab. In der Forellenregion findet man überwiegend Quellmoos.",
+            "q": [
+              "2.077",
+              "2.078",
+              "2.079",
+              "2.080",
+              "2.081",
+              "2.083"
+            ]
+          },
+          {
+            "label": "Plankton und Aufwuchs",
+            "text": "Im Freiwasser von Seen und gestauten Fließgewässern schweben pflanzliches Plankton (Phytoplankton: mikroskopische Schwebalgen) und tierisches Plankton (Zooplankton: z. B. Hüpferlinge und Wasserflöhe). Aufwuchs bezeichnet die Ansiedelung von Algen auf lebendem (z. B. Wasserpflanzen) und totem Material (z. B. Steinen).",
+            "q": [
+              "2.030",
+              "2.031",
+              "2.072",
+              "2.089",
+              "2.090",
+              "2.094",
+              "2.098"
+            ]
+          },
+          {
+            "label": "Nahrungsketten und Nährstoffbasis",
+            "text": "Pflanzennährstoffe ermöglichen die Entwicklung der Wasserpflanzen als Grundlage der Tierernährung, und einzellige Algen stehen am Anfang der Gewässer-Nahrungskette. Typische Nahrungsketten sind „Algenaufwuchs – Nase – Huchen“ im Fließgewässer und „Insektenlarven – Rotauge – Hecht“ in der Brachsenregion.",
+            "q": [
+              "2.084",
+              "2.085",
+              "2.086",
+              "2.087"
+            ]
+          },
+          {
+            "label": "Fischnährtiere und räuberische Insektenlarven",
+            "text": "Wichtige Fischnahrung sind am Gewässergrund lebende Rote Zuckmückenlarven, im Boden lebende Schlammröhrenwürmer sowie Kriebelmückenlarven; im Forellenbach leben Bachflohkrebs sowie Stein- und Eintagsfliegenlarven (Eintagsfliegenlarven: Kiemenanhänge am Hinterleib, meist drei Schwanzborsten), in der Äschenregion Köcherfliegen(-larven). Die Gelbrandkäferlarve frisst auch kleine Fische.",
+            "q": [
+              "2.088",
+              "2.092",
+              "2.093",
+              "2.095",
+              "2.096",
+              "2.097",
+              "2.099",
+              "2.100",
+              "2.101",
+              "2.106"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gewaesserkunde-fischraeuber-und-saeugetiere",
+        "title": "Fischfressende Vögel & Wassersäuger",
+        "facts": [
+          {
+            "label": "Fischfressende Vögel und Jagdweisen",
+            "text": "Haubentaucher, Gänsesäger, Eisvogel, Graureiher, Fischadler und der ausschließlich fischfressende Kormoran ernähren sich von Fischen bzw. Kleinfischen (der Graureiher zudem von Fröschen und Mäusen). Gänsesäger und Kormoran jagen schwimmtauchend, der Graureiher stehend im Uferbereich und der Fischadler im Sturzflug.",
+            "q": [
+              "2.107",
+              "2.109",
+              "2.111",
+              "2.112",
+              "2.113",
+              "2.114",
+              "2.115",
+              "2.118"
+            ]
+          },
+          {
+            "label": "Fischereiliche Schäden durch Fischvögel",
+            "text": "Lokal dichte Bestände von Kormoran, Gänsesäger und Graureiher verursachen große fischereiliche Schäden, und der Kormoran kann Fischbestände in Äschen- und Forellenregionen nachhaltig reduzieren. Besonders gefährdet sind Bachforellen in strukturarmen Fließgewässern mit wenig Unterständen.",
+            "q": [
+              "2.108",
+              "2.110",
+              "2.116"
+            ]
+          },
+          {
+            "label": "Fischotter, Bisam und Biber",
+            "text": "Der Fischotter frisst vorwiegend Fische, Flusskrebse, Amphibien und kleine Wasservögel. Der Bisam ernährt sich von Wasser-/Uferpflanzen und Wurzeln (gelegentlich Kleintieren und Muscheln) und zerstört Dämme; der Biber frisst Pflanzen und Baumrinde, fällt Bäume für Dämme und fördert damit zwar Strukturvielfalt, kann aber wirtschaftliche und sicherheitsrelevante Schäden verursachen.",
+            "q": [
+              "2.102",
+              "2.103",
+              "2.104",
+              "2.105",
+              "2.117",
+              "2.119",
+              "2.120"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gewaesserkunde-gewaesserschutz-und-eingriffe",
+        "title": "Gewässerschutz & menschliche Eingriffe",
+        "facts": [
+          {
+            "label": "Gülleeintrag und Fischsterben",
+            "text": "Wird in unmittelbarer Nähe eines kleinen stehenden Gewässers intensiv mit Gülle gedüngt, kann diese leicht eingeschwemmt werden und ein Fischsterben auslösen.",
+            "q": [
+              "2.004"
+            ]
+          },
+          {
+            "label": "Feinsedimente, Maisfelder und Uferschutz",
+            "text": "Maisfelder nahe Fließgewässern begünstigen bei Starkregen den Eintrag von Bodensubstrat, und diese Feinsedimentbelastung schadet besonders Flussperlmuschel, Äsche und Nase. Uferschutzstreifen verringern den Eintrag, während Hochwasser positiv wirken kann, indem es Kiesbänke vom Schlamm befreit.",
+            "q": [
+              "2.121",
+              "2.122",
+              "2.124",
+              "2.128"
+            ]
+          },
+          {
+            "label": "Durchgängigkeit durch Fischpässe",
+            "text": "Fischpässe sind Einrichtungen, die Fischen das Überwinden von Staustufen im Gewässer ermöglichen.",
+            "q": [
+              "2.123"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "schutz-und-pflege-der-fischgewaesser-fischhege",
+    "kategorie": "3. Schutz und Pflege der Fischgewässer, Fischhege",
+    "shortTitle": "Gewässerschutz und Fischhege",
+    "intro": "Dieses Sachgebiet vermittelt die ökologischen Grundlagen der nachhaltigen Fischhege, des naturnahen Gewässerschutzes sowie der Vorbeugung und Bekämpfung von Fischkrankheiten und Gewässerschäden.",
+    "topics": [
+      {
+        "id": "schutz-und-pflege-der-fischgewaesser-fischhege-hegeziele-und-artenschutz",
+        "title": "Hegeziele, Nachhaltigkeit und Artenschutz",
+        "facts": [
+          {
+            "label": "Hegeauftrag und Nachhaltigkeit",
+            "text": "Die Hege verfolgt das öffentliche Interesse, einen artenreichen, gesunden und dem Gewässer angepassten Fischbestand zu erhalten, der sich bei nachhaltiger Nutzung und Bewirtschaftung natürlich reproduziert und nachwächst. Eine Fischfangstatistik dient dabei als wichtige Grundlage für die Gewässerbewirtschaftung.",
+            "q": [
+              "3.001",
+              "3.016",
+              "3.017",
+              "3.026"
+            ]
+          },
+          {
+            "label": "Zweck von Schonmaß und Schonzeit",
+            "text": "Das Schonmaß stellt sicher, dass Fische vor ihrer Entnahme eine Größe erreichen, mit der sie sich mindestens einmal fortpflanzen und ablaichen konnten. Die Schonzeit ermöglicht vorrangig eine ungestörte Laichablage.",
+            "q": [
+              "3.003",
+              "3.004",
+              "3.005"
+            ]
+          },
+          {
+            "label": "Naturschutz und Rote Liste",
+            "text": "Im Naturschutz stehen bei der Hege die Erhaltung und Wiederansiedlung bedrohter Arten im Vordergrund, über deren Gefährdung die Rote Liste informiert (z. B. der in Bayern vom Aussterben bedrohte Perlfisch). In sommerkalten Fließgewässern ist besonders der Steinkrebs zu hegen.",
+            "q": [
+              "3.002",
+              "3.049",
+              "3.050",
+              "3.094"
+            ]
+          },
+          {
+            "label": "Bitterlinge und heimische Muscheln",
+            "text": "Eine Wiederbesiedelung mit Bitterlingen ist nur bei intakten Teichmuschelbeständen sinnvoll. Umgekehrt sind Fische für viele heimische Muscheln unverzichtbar, da deren Larven einen Teil ihrer Entwicklung auf Fischkiemen oder -haut verbringen.",
+            "q": [
+              "3.047",
+              "3.048"
+            ]
+          },
+          {
+            "label": "Gebietsfremde Fischarten",
+            "text": "In nicht geschlossenen Gewässern dürfen keine gebietsfremden Fischarten ausgesetzt werden, da sie heimische Arten verdrängen können. Eine Ausnahme bildet die aus Amerika stammende Regenbogenforelle, deren Besatz nach AVBayFiG keiner Genehmigung bedarf.",
+            "q": [
+              "3.132",
+              "3.134"
+            ]
+          },
+          {
+            "label": "Prädatoren und Bestandsdruck",
+            "text": "Prädatoren sind fischfressende Vögel (Graureiher, Gänsesäger, Kormoran) und Säugetiere (besonders der zunehmende Fischotter sowie der Mink). In der Kulturlandschaft mit beeinträchtigten Lebensbedingungen und gestörtem Gleichgewicht können sie Fischbestände nachhaltig schädigen.",
+            "q": [
+              "3.031",
+              "3.135",
+              "3.136"
+            ]
+          },
+          {
+            "label": "Elektrofischerei zur Bestandserfassung",
+            "text": "Die Elektrofischerei dient vor allem in kleinen und mittleren Fließgewässern der Bestandserfassung und schädigt bei ordnungsgemäßer Anwendung den Fischbestand nicht. Sie erfordert eine Genehmigung der Kreisverwaltungsbehörde, einen Bedienungsschein und den staatlichen Fischereischein.",
+            "q": [
+              "3.089",
+              "3.090",
+              "3.091",
+              "3.092",
+              "3.093"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "schutz-und-pflege-der-fischgewaesser-fischhege-fischbesatz-und-transport",
+        "title": "Fischbesatz, Transport und Bestandsregulierung",
+        "facts": [
+          {
+            "label": "Notwendigkeit von Fischbesatz",
+            "text": "In intakten Gewässern mit begrenztem Fraßdruck vermehren sich Fische selbst, sodass kein regelmäßiger Besatz nötig ist. Berechtigt oder erforderlich ist Besatz jedoch nach größeren Fischsterben sowie bei fehlenden natürlichen Laich- und Aufwuchsplätzen.",
+            "q": [
+              "3.006",
+              "3.010",
+              "3.011"
+            ]
+          },
+          {
+            "label": "Leitlinien und Besatzmenge",
+            "text": "Besatzmaßnahmen folgen ökologischen und fischereibiologischen Kriterien: Es werden nur ein- oder zweisömmrige Jungfische aus möglichst demselben Einzugsgebiet in für sie geeignete Gewässer eingesetzt. Die Besatzmenge richtet sich nach der natürlichen Nahrungsgrundlage, da Überbesatz durch Nahrungskonkurrenz zu Minderwuchs führt.",
+            "q": [
+              "3.007",
+              "3.009",
+              "3.012",
+              "3.013",
+              "3.014",
+              "3.020"
+            ]
+          },
+          {
+            "label": "Gesundheit der Satzfische",
+            "text": "Satzfische müssen beim Erwerb gesund sowie frei von Parasiten und Krankheiten sein. Erkennbar kranke Fische – etwa Karpfen mit milchigen Schleimhautwucherungen („Fischpocken“) – dürfen nicht in ein Gewässer ausgesetzt werden.",
+            "q": [
+              "3.018",
+              "3.019",
+              "3.128",
+              "3.133"
+            ]
+          },
+          {
+            "label": "Schonender Transport und Besatzvorgang",
+            "text": "Lebende Fische brauchen beim Transport ausreichend Wasservolumen und Sauerstoff, getrennt nach Kamm- und Rundschuppen sowie ohne Kontakt zu rauen Gegenständen, da Hautverletzungen leicht zu Verpilzung führen. Vor dem Aussetzen muss die Wassertemperatur schrittweise angeglichen werden, um Stoffwechselprobleme zu vermeiden.",
+            "q": [
+              "3.021",
+              "3.022",
+              "3.023",
+              "3.024",
+              "3.025",
+              "3.060",
+              "3.127"
+            ]
+          },
+          {
+            "label": "Regulierung von Überbeständen",
+            "text": "Bei einem Überbestand an kleinwüchsigen Flussbarschen (z. B. mit Netzen und Reusen) oder an Wallern (Welsen) muss der jeweilige Bestand intensiv befischt werden.",
+            "q": [
+              "3.045",
+              "3.046"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "schutz-und-pflege-der-fischgewaesser-fischhege-ansprueche-einzelner-arten",
+        "title": "Lebensraum- und Besatzansprüche einzelner Arten",
+        "facts": [
+          {
+            "label": "Ansprüche von Bachforelle und Salmoniden",
+            "text": "Bachforelle und Äsche haben den höchsten Sauerstoffbedarf; Salmoniden benötigen mindestens 7 mg/l in fließendem, sommerkaltem Wasser (Bachforelle bevorzugt unter 20 °C, bei 25 °C kein Besatz). In naturnahen, strukturreichen Forellenbächen sind einsömmerige Bachforellen (bessere Nahrungsnutzung und Anpassung) den Regenbogenforellen und älteren Tieren vorzuziehen.",
+            "q": [
+              "3.033",
+              "3.034",
+              "3.035",
+              "3.036",
+              "3.037",
+              "3.038",
+              "3.053"
+            ]
+          },
+          {
+            "label": "Hechte und Forellen im Besatz",
+            "text": "Hechte und Forellen dürfen in Baggerseen und kleinen stehenden Gewässern nicht gemeinsam besetzt werden; ein Forellenbesatz in Baggerseen erfordert zudem passende Temperaturen und genügend Nahrung. Einsömmerige Hechte setzt man einzeln und verteilt aus, um Kannibalismus zu vermeiden.",
+            "q": [
+              "3.039",
+              "3.040",
+              "3.041",
+              "3.042",
+              "3.043"
+            ]
+          },
+          {
+            "label": "Weiherbesatz und Schutz von Krebsgewässern",
+            "text": "Für flache, weichgründige Weiher mit ausgeprägten Wasserpflanzenbeständen eignet sich die Besatzkombination Schleie, Karpfen und Hecht. In Krebsgewässer dürfen keine Aale eingesetzt werden, da sie frisch gehäutete Butterkrebse fressen.",
+            "q": [
+              "3.032",
+              "3.044"
+            ]
+          },
+          {
+            "label": "Laichhabitate wichtiger Fischarten",
+            "text": "Äsche und Nase benötigen zur Vermehrung und Jungfischentwicklung geeignete Laichplätze in Fließgewässern mit kiesigen Flachwasserufern und nahen tiefen Rinnen. Zander und Waller (Wels) brauchen sommerwarme, stehende bis langsam fließende Gewässer mit Wasserpflanzen oder Totholz.",
+            "q": [
+              "3.027",
+              "3.028",
+              "3.029"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "schutz-und-pflege-der-fischgewaesser-fischhege-gewaesserstruktur-und-renaturierung",
+        "title": "Gewässerstruktur, Durchgängigkeit und Renaturierung",
+        "facts": [
+          {
+            "label": "Strukturvielfalt natürlicher Fließgewässer",
+            "text": "Ein natürliches Fließgewässer kennzeichnet ein sich veränderndes Gewässerbett mit großer Strukturvielfalt, die vielen Fisch- und Kleintierarten hohe Individuendichten ermöglicht. Kolke und Gumpen dienen als bevorzugte Standplätze, während flache Ufer wichtige Lebens-, Laich- und Aufwuchsareale bilden.",
+            "q": [
+              "3.095",
+              "3.096",
+              "3.097",
+              "3.125"
+            ]
+          },
+          {
+            "label": "Folgen von Fluss- und Uferbegradigung",
+            "text": "Fluss- und Uferbegradigungen (Längsverbau) schaffen einen monotonen Lebensraum und führen meist zu einem Rückgang sowohl der Fischarten als auch der Individuenzahlen.",
+            "q": [
+              "3.098",
+              "3.099"
+            ]
+          },
+          {
+            "label": "Wehre, Stauhaltung und Wasserkraft",
+            "text": "Querbauwerke wie Stauwehre isolieren Fischbestände, blockieren Laichwanderungen, verlangsamen die Strömung und lassen Kieslaichplätze verschlammen; im Schwellbetrieb fallen zudem Laichgruben durch häufige Wasserstandsschwankungen trocken. An Wasserkraftwerken verhindern Schutzvorrichtungen vor dem Turbineneinlass das Einschwimmen von Fischen.",
+            "q": [
+              "3.100",
+              "3.101",
+              "3.102",
+              "3.103",
+              "3.105",
+              "3.110"
+            ]
+          },
+          {
+            "label": "Durchgängigkeit und Fischwanderhilfen",
+            "text": "Durchgängigkeit bedeutet freie Passierbarkeit flussauf- und flussabwärts zu den Laichgebieten, da sonst die Artenvielfalt verarmt; ihre Wiederherstellung verbessert die Lebensbedingungen deutlich. Bauliche Hilfen wie Fischtreppen (Fischpässe) und Umgehungsgerinne lassen Fische Stauwehre überwinden.",
+            "q": [
+              "3.106",
+              "3.107",
+              "3.108",
+              "3.109",
+              "3.111",
+              "3.113"
+            ]
+          },
+          {
+            "label": "Renaturierung, Totholz und Nebengewässer",
+            "text": "Renaturierung dient vorrangig dem Artenschutz: Totholz und Unterstände, vereinzelt eingebrachte große Steine (für Strömungs- und Substratvielfalt) sowie Laichhilfen bei Strukturarmut fördern Nährtiere und Artenreichtum. Die Anbindung von Altarmen, Nebengewässern und ufernahen Kiesgruben schafft zusätzliche Laich- und Aufwuchsareale.",
+            "q": [
+              "3.008",
+              "3.114",
+              "3.115",
+              "3.116",
+              "3.117",
+              "3.118",
+              "3.119",
+              "3.126",
+              "3.130"
+            ]
+          },
+          {
+            "label": "Uferschutz, Gehölzsaum und Grabenräumung",
+            "text": "Ein Gehölzsaum aus Weiden und Erlen befestigt das Ufer, bietet Unterstand und wirkt durch Beschattung gegen Erwärmung sowie übermäßigen Pflanzenwuchs; ein rund 10 m breiter ungenutzter Uferschutzstreifen hält zudem Agrarchemikalien und Dünger ab. Kleine Gräben dürfen nur abschnittsweise entlandet werden, damit Restinseln eine rasche Wiederbesiedlung ermöglichen.",
+            "q": [
+              "3.112",
+              "3.121",
+              "3.122",
+              "3.123",
+              "3.124"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "schutz-und-pflege-der-fischgewaesser-fischhege-wasserqualitaet-und-fischsterben",
+        "title": "Gewässerbelastung, Sauerstoffmangel und Fischsterben",
+        "facts": [
+          {
+            "label": "Eutrophierung und Nährstoffeintrag",
+            "text": "Phosphor und Stickstoff sind zentrale Pflanzennährstoffe im Gewässer; besonders Phosphateinträge fördern das Phytoplanktonwachstum im See stark. Auch übermäßiges Anfüttern begünstigt die Eutrophierung.",
+            "q": [
+              "3.030",
+              "3.051",
+              "3.077"
+            ]
+          },
+          {
+            "label": "Symptome von Sauerstoffmangel",
+            "text": "Bei Sauerstoffmangel steigen Fische wie Karpfen an die Wasseroberfläche und schnappen nach Luft. Durch Sauerstoffmangel verendete Fische erkennt man an ihren auffallend abstehenden Kiemendeckeln.",
+            "q": [
+              "3.052",
+              "3.054"
+            ]
+          },
+          {
+            "label": "Schadstoffe, Abwässer und Wärmeeinleitung",
+            "text": "Fischtoxische Stoffe töten Fische schlagartig, während sauerstoffzehrende Abwässer erst eine Strecke unterhalb der Einleitung am stärksten wirken und Kühlwasser kälteliebende Arten schädigt. Ätzende (z. B. stark alkalische Zement-/Betonabwässer) und schwebstoffhaltige Trübstoffe (Lehm, Ton) verletzen Haut und Kiemen; Pestizide und Schwermetalle reichern sich zudem im Fischkörper an.",
+            "q": [
+              "3.015",
+              "3.076",
+              "3.085",
+              "3.086",
+              "3.087",
+              "3.104",
+              "3.120"
+            ]
+          },
+          {
+            "label": "Ursachen und Merkmale von Fischsterben",
+            "text": "Die häufigsten Ursachen für Fischsterben sind Sauerstoffmangel, Vergiftungen und Krankheiten. Ein krankheitsbedingtes Fischsterben betrifft dabei meist nur eine einzige Fischart.",
+            "q": [
+              "3.074",
+              "3.075"
+            ]
+          },
+          {
+            "label": "Vorgehen und Probenahme bei Fischsterben",
+            "text": "Bei einem Fischsterben ist als Erstes Anzeige bei der nächstgelegenen Polizeidienststelle zu erstatten sowie die zuständige Kreisverwaltungsbehörde zu informieren. Rechtsverwertbare Wasserproben entnehmen nur Amtspersonen (oberhalb, direkt an und unterhalb der vermuteten Einleitungsstelle), weshalb Angler keine eigenen Probengefäße mitführen müssen.",
+            "q": [
+              "3.055",
+              "3.078",
+              "3.079",
+              "3.080"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "schutz-und-pflege-der-fischgewaesser-fischhege-fischkrankheiten-und-parasiten",
+        "title": "Fischkrankheiten, Parasiten und Hygiene",
+        "facts": [
+          {
+            "label": "Krankheitszeichen, Laichausschlag und Saisonalität",
+            "text": "Nach der Winterruhe und dem Laichstress im Frühjahr ist das Erkrankungsrisiko am größten, wobei mechanische Verletzungen als Eintrittspforte für Pilze, Bakterien und Viren dienen. Kranke Fische stehen apathisch und ohne Fluchtverhalten im Flachwasser; Laichausschlag bei Brachsen ist hingegen eine harmlose, entwicklungsbedingte Hautveränderung.",
+            "q": [
+              "3.056",
+              "3.058",
+              "3.061",
+              "3.131"
+            ]
+          },
+          {
+            "label": "Außenparasiten auf Haut und Kiemen",
+            "text": "Parasiten entziehen lebenden Wirten Nährstoffe; zu den Hautschmarotzern zählen die auf der gesamten Körperoberfläche sitzende Karpfenlaus und der blutsaugende Fischegel, während der Kiemenkrebs die Kiemen befällt. Die Grießkörnchenkrankheit äußert sich durch weiße Punkte auf Haut, Kiemen, Augen und Flossen.",
+            "q": [
+              "3.062",
+              "3.063",
+              "3.064",
+              "3.065",
+              "3.066",
+              "3.067",
+              "3.129"
+            ]
+          },
+          {
+            "label": "Innenparasiten, Zwischenwirte und Infektionswege",
+            "text": "Zu den Innenparasiten gehören Kratzer und Bandwürmer; der Hechtbandwurm nutzt Hüpferlinge als Zwischenwirt, während Wasserschnecken Zwischenwirte für andere gefährliche Parasiten sind. Das Verfüttern roher Fischeingeweide an Fische und Krebse verbreitet Parasiten besonders leicht.",
+            "q": [
+              "3.057",
+              "3.071",
+              "3.072",
+              "3.073"
+            ]
+          },
+          {
+            "label": "Pilzkrankheiten und Drehkrankheit",
+            "text": "Pilzkrankheiten sind die Kiemenfäule bei Karpfen (bei Eutrophierung, Hitze und dichtem Bestand) und die Krebspest, bei der ein herausgehobener Edelkrebs Beine und Scheren kraftlos hängen lässt. Eine Forelle mit stark verkürztem Oberkiefer (Mopskopf) kann den Erreger der Drehkrankheit tragen und muss entnommen werden.",
+            "q": [
+              "3.059",
+              "3.068",
+              "3.069",
+              "3.070"
+            ]
+          },
+          {
+            "label": "Meldepflicht, Untersuchung und Teichdesinfektion",
+            "text": "Beobachtete oder gefangene krankheitsverdächtige Fische (diese sind zu entnehmen) müssen sofort dem Fischereiberechtigten gemeldet und zur Untersuchung möglichst lebend an den Fischgesundheitsdienst überbracht werden. Abgelassene Fischteiche werden vorrangig zur Desinfektion mit Branntkalk behandelt.",
+            "q": [
+              "3.081",
+              "3.082",
+              "3.083",
+              "3.084",
+              "3.088"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fanggeraete-fischereiliche-praxis-behandlung-gefangener-fische",
+    "kategorie": "4. Fanggeräte, fischereiliche Praxis, Behandlung gefangener Fische",
+    "shortTitle": "Fanggeräte, Praxis & Fischbehandlung",
+    "intro": "Aufbau und Abstimmung von Angelgerät, waidgerechte Fangmethoden, Köderwahl sowie der schonende Umgang mit gefangenen Fischen.",
+    "topics": [
+      {
+        "id": "fanggeraete-fischereiliche-praxis-behandlung-gefangener-fische-ruten-und-rollen",
+        "title": "Angelruten und Angelrollen",
+        "facts": [
+          {
+            "label": "Rutenmaterial und Gewitterschutz",
+            "text": "Spinn- und Grundruten bestehen heute überwiegend aus Glas- oder besonders leichter Kohlefaser. Da Kohlefaser Strom leitet, muss die Rute von elektrischen Freileitungen ferngehalten und das Angeln bei Gewitter eingestellt werden.",
+            "q": [
+              "4.001",
+              "4.002",
+              "4.003"
+            ]
+          },
+          {
+            "label": "Schnurführungsringe und Endring",
+            "text": "Schadhafte Schnurführungsringe verletzen die Schnur und führen im Drill größerer Fische leichter zum Schnurbruch, weshalb sie zur Fischwaidgerechtigkeit regelmäßig kontrolliert werden müssen. Am stärksten wird durch Reibung der Endring beansprucht.",
+            "q": [
+              "4.004",
+              "4.005"
+            ]
+          },
+          {
+            "label": "Rutentypen, Aktion und Wurfgewicht",
+            "text": "Teleskopruten sind zusammenschiebbar, Steckruten bestehen aus zwei oder mehr verbundenen Teilen und Feederruten zeichnen sich durch unterschiedlich sensible, austauschbare Endspitzen aus. Die Aktion beschreibt Dynamik und Kraftverteilung über den Rutenkörper bei Wurf und Drill; leichte Spinnruten auf Salmoniden oder Barsche haben bis ca. 30 g Wurfgewicht.",
+            "q": [
+              "4.007",
+              "4.008",
+              "4.030",
+              "4.053",
+              "4.056"
+            ]
+          },
+          {
+            "label": "Fliegenrute vs. Spinnrute",
+            "text": "Im Unterschied zur Spinnrute sitzt die Rolle bei der einhändigen Fliegenrute hinter der Führungshand. Bei einer leichten Fliegengerte befindet sich die Rollenhalterung am unteren Ende des Griffteils.",
+            "q": [
+              "4.006",
+              "4.009"
+            ]
+          },
+          {
+            "label": "Stationärrolle, Übersetzung und Kapazität",
+            "text": "Typisch für die Stationärrolle ist der Schnurfangbügel, dessen Zurückspringen beim Auswerfen mit offener Rolle zu vermeiden ist; ihre Übersetzung bestimmt die Einholgeschwindigkeit. Kleine Stationärrollen sind für Hecht oder Wels ungeeignet, da sie zu wenig starke Schnur fassen.",
+            "q": [
+              "4.090",
+              "4.092",
+              "4.099",
+              "4.102"
+            ]
+          },
+          {
+            "label": "Schnurbremse richtig einstellen",
+            "text": "Die verstellbare Schnurbremse ist für die sichere Landung entscheidend, da sie beim Drill starker Fische einen Schnurriss verhindert. Ihre Einstellung richtet sich stets nach der Tragfähigkeit (Reißfestigkeit) der verwendeten Schnur.",
+            "q": [
+              "4.097",
+              "4.098",
+              "4.100",
+              "4.101"
+            ]
+          },
+          {
+            "label": "Multirolle und Fliegenrolle",
+            "text": "Bei der Multirolle dreht sich die Schnurtrommel mit Getriebeübersetzung beim Wurf – sie eignet sich besonders gut für das Schleppfischen. Multi- und Stationärrollen sind zum Fliegenfischen ungeeignet; hier hält die Fliegenrolle die Schnur als Magazin geordnet und abrufbar.",
+            "q": [
+              "4.091",
+              "4.093",
+              "4.094",
+              "4.095",
+              "4.096"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fanggeraete-fischereiliche-praxis-behandlung-gefangener-fische-schnuere-knoten-und-vorfaecher",
+        "title": "Schnüre, Knoten und Vorfächer",
+        "facts": [
+          {
+            "label": "Schnurarten, Kopfschnur und Verschleiß",
+            "text": "Monofile Polyamidschnüre sind empfindlich gegen UV-Strahlung, während geflochtene Schnüre hohe Tragkraft bei geringem Durchmesser bieten; beim Stippangeln ist die Kopfschnur so lang wie die Rute. Am stärksten nutzen sich die ersten paar Meter hinter dem Haken ab.",
+            "q": [
+              "4.011",
+              "4.013",
+              "4.016",
+              "4.021"
+            ]
+          },
+          {
+            "label": "Schnurreste am Gewässer entsorgen",
+            "text": "Lose oder verwickelte Angelschnüre (z. B. Perücken) dürfen nicht am Fischwasser liegen bleiben, da sie schlecht verrotten, Vögel sowie andere Tiere gefährden und Abfall ordnungsgemäß zu beseitigen ist.",
+            "q": [
+              "4.015"
+            ]
+          },
+          {
+            "label": "Knoteneigenschaften und Zugprobe",
+            "text": "Knoten setzen die Tragfähigkeit der Schnur herab, halten bei Kunstfaserschnüren aber durch mehr Windungen besser. Monofile Schnüre müssen vor dem Zusammenziehen angefeuchtet werden, und jeder Knoten muss einer Zugprobe standhalten, ohne sich aufzuziehen.",
+            "q": [
+              "4.023",
+              "4.024",
+              "4.025",
+              "4.026"
+            ]
+          },
+          {
+            "label": "Clinch- und Blutknoten",
+            "text": "Zum Anbinden von Öhrhaken und künstlichen Fliegen eignet sich der Clinch- oder Klammerknoten. Zwei Enden einer monofilen Angelschnur werden mit dem Blutknoten verbunden.",
+            "q": [
+              "4.027",
+              "4.028",
+              "4.029"
+            ]
+          },
+          {
+            "label": "Vorfächer gegen Hechtzähne",
+            "text": "Damit Hechte mit ihren spitzen Zähnen die Schnur nicht durchtrennen, wird ein beißsicheres Vorfach geeigneter Stärke (z. B. Stahlvorfach) zwischen Köder und Hauptschnur geschaltet. Fliegenvorfächer sind einseitig verjüngt.",
+            "q": [
+              "4.017",
+              "4.035"
+            ]
+          },
+          {
+            "label": "Wirbel gegen Schnurverdrehen",
+            "text": "Ein oder mehrere Wirbel zwischen Schnur und Vorfach verhindern beim Spinnfischen das Verdrehen der Schnur und müssen mindestens deren Bruchfestigkeit besitzen. Beim Fliegenfischen ist kein Wirbel nötig.",
+            "q": [
+              "4.031",
+              "4.032",
+              "4.033",
+              "4.034",
+              "4.112"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fanggeraete-fischereiliche-praxis-behandlung-gefangener-fische-haken-und-geraeteabstimmung",
+        "title": "Haken und Geräteabstimmung",
+        "facts": [
+          {
+            "label": "Größenordnung der Einfachhaken",
+            "text": "Bei Einfachhaken nimmt die Größe mit steigender Zahl ab: Größe 20 gehört zu den kleinsten, Größe 5 ist mittelgroß und 3/0 zählt zu den größten Haken.",
+            "q": [
+              "4.041",
+              "4.042",
+              "4.043"
+            ]
+          },
+          {
+            "label": "Hakenformen und Drillinge",
+            "text": "Fliegen werden auf Öhrhaken gebunden, Wurmhaken tragen Widerhaken am Schenkel und Schonhaken besitzen keinen Widerhaken. Ein aus drei Haken zusammengesetzter Drilling gilt als eine einzige Anbissstelle.",
+            "q": [
+              "4.047",
+              "4.048",
+              "4.049",
+              "4.052",
+              "4.082"
+            ]
+          },
+          {
+            "label": "Waidgerechte Haken auf Karpfenartige",
+            "text": "Auf Karpfenartige sollen Einfachhaken verwendet werden – für Barben und Karpfen in starkdrähtiger Ausführung und beim Karpfenfischen fischschonend in Größe 8 oder größer. Beim Grundangeln auf Karpfen mit Teig sind Drillingshaken nicht waidgerecht.",
+            "q": [
+              "4.045",
+              "4.050",
+              "4.051",
+              "4.111"
+            ]
+          },
+          {
+            "label": "Grundregeln der Gerätezusammenstellung",
+            "text": "Zur feinen Abstimmung gehören eine weiche Rutenspitze, dünne monofile Schnur und ein kleiner Haken. Grundsätzlich gilt die Regel: Schnur nicht dünner als nötig und Haken nicht kleiner als nötig.",
+            "q": [
+              "4.012",
+              "4.022"
+            ]
+          },
+          {
+            "label": "Feine Abstimmung auf Weißfische",
+            "text": "Für Weißfische eignen sich feine Kombinationen wie Hakengröße 13 an einem 0,12-mm-Vorfach oder einfache Haken der Größe 8–11 für Rotaugen. Eine 0,20-mm-Monofilschnur passt zu Hakengröße 12 und eignet sich für den Fang der Nase.",
+            "q": [
+              "4.014",
+              "4.019",
+              "4.037",
+              "4.046"
+            ]
+          },
+          {
+            "label": "Mittlere bis schwere Schnur-Haken-Wahl",
+            "text": "Eine 0,30-mm-Monofilschnur eignet sich gut für Forellen, Aitel (Döbel) und Karpfen (sachgerecht mit mittelstarker Rute und Hakengröße 3; Vorfachstärke 0,35 mm passt ebenfalls zu Hakengröße 3). Für den Huchenfang ist eine 0,50-mm-Monofilschnur geeignet.",
+            "q": [
+              "4.018",
+              "4.020",
+              "4.036",
+              "4.114"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fanggeraete-fischereiliche-praxis-behandlung-gefangener-fische-spinn-und-fliegenfischen",
+        "title": "Spinn- und Fliegenfischen",
+        "facts": [
+          {
+            "label": "Spinnköder: Blinker, Spinner, Wobbler, Twister",
+            "text": "Blinker taumeln als Reizköder aus Metall, Spinner haben ein rotierendes Metallblatt und Wobbler sind ein- oder mehrteilige Fischimitationen aus Holz oder Kunststoff mit Tauchschaufel zur Tiefenführung. Twister bestehen aus Weichplastik, während der künstliche Neunaugenzopf speziell für Huchen genutzt wird.",
+            "q": [
+              "4.054",
+              "4.055",
+              "4.060",
+              "4.063",
+              "4.064",
+              "4.065"
+            ]
+          },
+          {
+            "label": "Köderführung und Spinnfisch-Zielfische",
+            "text": "Beim Spinnfischen entscheidet in erster Linie die Köderführung über den Erfolg; beim leichten Spinnfischen kommen kleine Wobbler zum Einsatz, und auch der Schied (Rapfen) ist mit der Spinnangel fangbar. Spinner versprechen Erfolg auf Hecht und Flussbarsch, Blinker auf Bachforellen und waidgerecht auf Hechte.",
+            "q": [
+              "4.057",
+              "4.058",
+              "4.059",
+              "4.061",
+              "4.085",
+              "4.086"
+            ]
+          },
+          {
+            "label": "Fliegenfischen: AFTMA, Schnur und Leerwürfe",
+            "text": "AFTMA-Klassen normen Ruten und Schnüre beim Fliegenfischen, bei dem die Schnur selbst das werfende Gewicht ist – für weite Würfe empfiehlt sich eine Keulenschnur. Mit der Einhandrute dienen Leerwürfe (mehrere Wurfbewegungen ohne Wasserberührung) dem Ausbringen der Schnur.",
+            "q": [
+              "4.010",
+              "4.070",
+              "4.073",
+              "4.079",
+              "4.080"
+            ]
+          },
+          {
+            "label": "Arten künstlicher Fliegen und Springer",
+            "text": "Künstliche Fliegen unterteilen sich in Streamer (große Kunstfliegen), Nymphen, Trockenfliegen (schwimmen durch Hecheln auf dem Wasser) und Nassfliegen (unter der Wasseroberfläche geführt). Eine zusätzlich vor der Endfliege an einem Seiten-Vorfach angebundene Fliege heißt Springer.",
+            "q": [
+              "4.066",
+              "4.067",
+              "4.069",
+              "4.071",
+              "4.076",
+              "4.077"
+            ]
+          },
+          {
+            "label": "Zielfische und Schonung beim Fliegenfischen",
+            "text": "Fliegenfischen ist die schonendste Methode, da der Fisch meist vorn im Maul gehakt wird; Trockenfliegen fangen Äschen (waidgerecht mit Wathose, Fliegenrute und kleinsten Haken der Größe 18–20), Bachforellen und Aitel (Döbel). Nymphen dienen als Kunstköder für Renken (Felchen) oder Seesaiblinge.",
+            "q": [
+              "4.072",
+              "4.074",
+              "4.075",
+              "4.078",
+              "4.081",
+              "4.083",
+              "4.113"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fanggeraete-fischereiliche-praxis-behandlung-gefangener-fische-ansitz-koeder-und-fischschonung",
+        "title": "Ansitzangeln, Köder und Fischschonung",
+        "facts": [
+          {
+            "label": "Posen-, Stipp- und Paternosterangeln",
+            "text": "Beim leichten Stippfischen auf kleine Friedfische und beim Ansitz mit Naturködern über Grund bietet ein durch Beschwerung senkrecht stehender Schwimmer (Pose) den Köder in bestimmter Tiefe an und zeigt Bisse an, nachts ergänzt durch ein selbst leuchtendes Knicklicht. Die Paternosterangel ist eine Grundangel mit Endbeschwerung und Haken an beweglichen Seitenarmen.",
+            "q": [
+              "4.038",
+              "4.039",
+              "4.040",
+              "4.068",
+              "4.087",
+              "4.088",
+              "4.089"
+            ]
+          },
+          {
+            "label": "Schleppfischen vom Boot",
+            "text": "Bei der Schleppangelfischerei vom Boot bestimmen ausgegebene Schnurlänge, Beschwerung und Bootsgeschwindigkeit die Tiefenführung. Diese Methode ist auch zweckmäßig, um im Renkensee auf kapitale Seeforellen zu angeln.",
+            "q": [
+              "4.084",
+              "4.109"
+            ]
+          },
+          {
+            "label": "Natur- und Teigköder nach Zielfisch",
+            "text": "Beste Fangaussichten auf Aal bestehen in warmen Sommernächten mit bedecktem Himmel beim Grundfischen mit Tauwurm oder – für große Aale – totem Köderfisch. Karpfen beißen gut auf gekochte Kartoffeln sowie Boilies (spezielle Teigköder), Brachsen besonders gut auf gekochten Mais.",
+            "q": [
+              "4.103",
+              "4.104",
+              "4.105",
+              "4.107",
+              "4.108",
+              "4.115"
+            ]
+          },
+          {
+            "label": "Wurmfisch-Verbot und Anfütterungsgrenzen",
+            "text": "Wurmfischen auf Forellen ist in der Forellen- und Äschenregion wegen der hohen Verletzungsgefahr für untermaßige Fische abzulehnen. Übermäßiges Anfüttern verschlechtert die Wasserqualität durch erhöhte Nährstoffeinträge (Stickstoff und Phosphor) und ist daher ebenfalls abzulehnen.",
+            "q": [
+              "4.106",
+              "4.110"
+            ]
+          },
+          {
+            "label": "Kescher mit Gumminetz und Setzkescher",
+            "text": "Kescher mit Gumminetz schonen die Fischhaut und verhindern weitgehend das Eindringen von Haken. Setzkescher müssen hinreichend geräumig sowie aus knotenfreiem Textilmaterial gefertigt sein.",
+            "q": [
+              "4.044",
+              "4.062"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fanggeraete-fischereiliche-praxis-behandlung-gefangener-fische-schnuere-ruten-und-koeder",
+        "title": "Schnüre, Ruten und Köder",
+        "facts": [
+          {
+            "label": "Gerätekontrolle und Rutenbruchstelle",
+            "text": "Vor Angelbeginn ist die Zugprobe zur Prüfung der Festigkeit der gesamten Angelflucht der wichtigste Gerätetest. Angelruten können insbesondere im Bereich der Spitze leicht brechen.",
+            "q": [
+              "4.117",
+              "4.192"
+            ]
+          },
+          {
+            "label": "Eigenschaften geflochtener Schnüre",
+            "text": "Mehrfädige (multifile) Schnüre besitzen bei gleichem Durchmesser eine höhere Tragkraft sowie keine Dehnung beim Anschlag und ermöglichen eine bessere Köderführung. Sie eignen sich besonders zum Spinnfischen, etwa auf große Hechte in hindernisreichen Gewässern.",
+            "q": [
+              "4.159",
+              "4.166",
+              "4.167",
+              "4.181"
+            ]
+          },
+          {
+            "label": "Geflochtene Schnurstärken und Frost",
+            "text": "Richtwerte für geflochtene Schnüre sind 0,12 mm (7 kg) beim Vertikalangeln auf Zander und 0,50 mm (50 kg) beim Welsangeln. Bei Minustemperaturen und starkem Frost sind sie nicht empfehlenswert, da in die Zwischenräume eindringendes Wasser gefrieren und zum Schnurbruch führen kann.",
+            "q": [
+              "4.160",
+              "4.161",
+              "4.168",
+              "4.186"
+            ]
+          },
+          {
+            "label": "Monofile Schnur-Haken-Kombinationen",
+            "text": "Als aufeinander abgestimmte Einheit passen 0,30 mm monofile Schnur und Hakengröße 5 zusammen. Für das Karpfenfischen in einem mit Teichrosen bewachsenen Weiher ist eine 0,35 mm Hauptschnur mit 0,30 mm Vorfach und Einzelhaken Größe 4 fischwaidgerecht.",
+            "q": [
+              "4.116",
+              "4.127"
+            ]
+          },
+          {
+            "label": "Knotenlos-System und Fliegenschnur",
+            "text": "Das Knotenlos-System (No Knot System) reduziert den Tragkraftverlust einer Angelschnur stark. Bei einer Fliegenschnur kennzeichnet der Buchstabe „F“ eine auf der Wasseroberfläche schwimmende Trockenschnur.",
+            "q": [
+              "4.179",
+              "4.190"
+            ]
+          },
+          {
+            "label": "Stippfischen, Posen und Durchlaufschwimmer",
+            "text": "Beim Stippfischen wird keine Rolle benötigt; unter den Posenmaterialien besitzt Hartschaum den größten Auftrieb. Ein Durchlaufschwimmer (Gleitfloß) empfiehlt sich beim Grundfischen, wenn das befischte Gewässer tiefer ist als die Angelrute lang ist.",
+            "q": [
+              "4.162",
+              "4.169",
+              "4.184"
+            ]
+          },
+          {
+            "label": "Hakenwahl und Haarmontage",
+            "text": "Feindrähtige Goldhaken eignen sich für kleinere und mittlere Friedfische, während Haarmontagen mit Boilies oder Pellets den Fisch meist im vorderen Maulbereich haken. Ein Drilling Größe 7 darf beim Angeln mit Kartoffel und Teig nicht verwendet werden, da er bei untermaßigen Fischen tief im Rachen sitzt.",
+            "q": [
+              "4.185",
+              "4.187",
+              "4.191"
+            ]
+          },
+          {
+            "label": "Raubfischkunstköder und Wobbler-Tauchschaufel",
+            "text": "Jerkbaits, Popper und Twister sind moderne Kunstköder für Raubfische; im Herbst werden auf Hecht Gummifische von 15–20 cm bevorzugt. Beim Wobbler dient die Tauchschaufel zur Tiefenführung: Ist sie groß und fast waagerecht angebracht, erreicht der Köder sehr schnell große Tiefen und ist für flache, hindernisreiche Gewässer ungeeignet.",
+            "q": [
+              "4.165",
+              "4.170",
+              "4.171",
+              "4.172"
+            ]
+          },
+          {
+            "label": "Einzelhaken an Kunstködern",
+            "text": "Kunstköder mit Einzelhaken sind fischschonender als solche mit Drillingen. In Salmonidengewässern gilt insbesondere ein Spinner mit Einzelhaken als waidgerecht.",
+            "q": [
+              "4.182",
+              "4.188"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fanggeraete-fischereiliche-praxis-behandlung-gefangener-fische-biss-drill-und-landung",
+        "title": "Biss, Drill, Landung und Zurücksetzen",
+        "facts": [
+          {
+            "label": "Waidgerechte Pflicht- und Hilfsausrüstung",
+            "text": "Aus Gründen der Waidgerechtigkeit sind stets Längenmaß, Fischbetäuber, Messer und Hakenlöser mitzuführen (beim Forellenfischen insbesondere Lösezange, Schlagholz und Messer). Eine Rachensperre dient als Hilfsgerät beim Abködern von Raubfischen.",
+            "q": [
+              "4.118",
+              "4.163",
+              "4.183"
+            ]
+          },
+          {
+            "label": "Anhieb und Drillführung",
+            "text": "Beim Anhieb muss die Schnur gespannt und auf Fühlung mit dem Fisch geführt werden; beim Forellenfischen erfolgt der Anhieb unmittelbar nach dem Biss. Während des Drills ist die Schnur in stetiger Spannung zu halten.",
+            "q": [
+              "4.122",
+              "4.123",
+              "4.124"
+            ]
+          },
+          {
+            "label": "Landen mit Kescher und Fischgreifer",
+            "text": "Größere Fische sowie Karpfen werden nach dem Drill mit einem Unterfangkescher gelandet; ein guter Kescher hat einen tiefen, geräumigen Netzsack aus kräftigem, knotenfreiem Material. Ein Fischgreifer ist ebenfalls ein Gerät zum Landen großer Fische.",
+            "q": [
+              "4.119",
+              "4.120",
+              "4.121",
+              "4.125",
+              "4.157"
+            ]
+          },
+          {
+            "label": "Handlandung und Verletzungsgefahren",
+            "text": "Beim Welsgriff drückt der Daumen den Unterkiefer von der Maulinnenseite abwärts und die übrigen Finger bilden außen das Gegenlager; ein Hecht darf beim Landen nicht hinter dem Kopf gefasst werden, da man in die Kiemen greifen und Fisch sowie Mensch verletzen kann. Bei Fischarten mit Körperbedornung, spitzen Zähnen oder Stachelstrahlen (vor allem in der Rückenflosse) besteht erhöhte Gefahr schlecht heilender Verletzungen.",
+            "q": [
+              "4.126",
+              "4.131",
+              "4.132",
+              "4.173"
+            ]
+          },
+          {
+            "label": "Lebensfähigkeit und schonendes Zurücksetzen",
+            "text": "Ein Fisch ist lebensfähig, wenn er unverletzt erscheint und selbstständig in normaler Lage schwimmt. Untermaßige oder in der Schonzeit gefangene lebensfähige Fische werden im Wasser oder – zum Schutz der Fischhaut – ausschließlich mit nassen Händen schonend abgeködert und unverzüglich zurückgesetzt.",
+            "q": [
+              "4.128",
+              "4.129",
+              "4.130",
+              "4.158"
+            ]
+          },
+          {
+            "label": "Schwer verletzte untermaßige Fische",
+            "text": "Sitzt bei einem untermaßigen Fisch der Haken tief im Schlund mit massiven Blutungen und bleiben Agilität sowie Fluchtversuche aus, wird ihm aus Waidgerechtigkeit durch Betäubung und Kiemenschnitt weiteres Leid erspart. Das Vorfach verbleibt samt Haken als Nachweis im Schlund, und die Blutungen werden nicht ausgespült.",
+            "q": [
+              "4.189"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fanggeraete-fischereiliche-praxis-behandlung-gefangener-fische-betaeuben-toeten-und-schlachten",
+        "title": "Betäuben, Töten und Schlachten",
+        "facts": [
+          {
+            "label": "Betäuben und Töten per Kiemenrundschnitt",
+            "text": "Maßige Fische (wie Bachforelle oder Karpfen) werden nach dem Anlanden zuerst betäubt und getötet; dafür ist die Kenntnis der Gehirnlage für eine tierschutzgerechte Betäubung entscheidend. Eine einwandfreie Betäubung erkennt man am Ausbleiben des Augendrehreflexes, danach erfolgt das Entbluten durch Kiemenrundschnitt (außer bei Aalen und Plattfischen).",
+            "q": [
+              "4.133",
+              "4.134",
+              "4.136",
+              "4.137",
+              "4.178"
+            ]
+          },
+          {
+            "label": "Ausnehmen und Organentfernung",
+            "text": "Beim Schlachten von Salmoniden und Cypriniden wird die Leibeshöhle durch einen Bauchschnitt geöffnet und die Eingeweide werden entnommen, ohne die Gallenblase mit dem Messer zu verletzen. Kiemen und Nieren sind vor der weiteren Bearbeitung zu entfernen, da sie stark durchblutet sind, schneller verderben und Geschmack sowie Fleischqualität beeinträchtigen.",
+            "q": [
+              "4.138",
+              "4.139",
+              "4.164",
+              "4.176"
+            ]
+          },
+          {
+            "label": "Besonderheiten beim Aalschlachten",
+            "text": "Beim Schlachten eines Aals darf kein Aalblut in offene Wunden oder in die Augen gelangen. Zum vollständigen Ausnehmen muss die Bauchdecke über den After hinaus nach hinten aufgeschnitten werden, damit der hintere Nierenfortsatz entfernt werden kann.",
+            "q": [
+              "4.140",
+              "4.141"
+            ]
+          },
+          {
+            "label": "Messerformen und Filetierwerkzeuge",
+            "text": "Zum Aufschneiden der Leibeshöhle bei Weißfischen, Hechten und Forellenartigen eignet sich eine kurze, starre Klinge, zum Auslösen der Rippenbögen eine lange, flexible Klinge. Beim Filetieren dient eine Imkergabel als Hilfsinstrument, und bei großen Forellen, Saiblingen oder Lachsen wird die zweite Rippenreihe mit einer Pinzette gezogen.",
+            "q": [
+              "4.142",
+              "4.143",
+              "4.144",
+              "4.175"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fanggeraete-fischereiliche-praxis-behandlung-gefangener-fische-hygiene-lagerung-und-verwertung",
+        "title": "Hygiene, Lagerung und Verwertung",
+        "facts": [
+          {
+            "label": "Hygiene und Kühlung am Wasser",
+            "text": "Fische sind stets vor Schmutz, Krankheitserregern und Schädlingen zu schützen und nach dem Schlachten nicht im Angelgewässer, sondern mit mitgebrachtem Trinkwasser zu reinigen. Um einen frühmorgens im Sommer gefangenen, geschlachteten Fisch beim Weiterangeln frisch zu halten, wird er in einer Kühlbox mit Kühlakkus aufbewahrt.",
+            "q": [
+              "4.135",
+              "4.174",
+              "4.180"
+            ]
+          },
+          {
+            "label": "Frischemerkmale von Speisefischen",
+            "text": "Frische Speisefische erkennt man an frischem Geruch, glänzender feuchter Haut und leuchtend roten Kiemen. Zudem sind die Augen weder stark nach außen gewölbt noch stark eingesunken.",
+            "q": [
+              "4.146",
+              "4.147"
+            ]
+          },
+          {
+            "label": "Lagerdauer, Frosten und Botulismus",
+            "text": "Im Kühlschrank (4–6 °C) darf Fisch zwischen Schlachten und Zubereitung höchstens 2 Tage lagern, wobei fettärmere Fische länger haltbar sind; Fischfilets müssen bei möglichst niedrigen Temperaturen rasch gefrostet werden. Vakuumverpackter Fisch bei über 10 °C begünstigt die gefährliche Vermehrung von Botulismuserregern.",
+            "q": [
+              "4.148",
+              "4.149",
+              "4.150",
+              "4.151"
+            ]
+          },
+          {
+            "label": "Nährwert und Fleischfärbung",
+            "text": "Fische sind ein hochwertiges Lebensmittel mit gut verdaulichem Eiweiß und hohem Vitamingehalt. Die Rotfärbung der Muskulatur bei Bachforellen entsteht durch carotinhaltige Nahrung wie Bachflohkrebse.",
+            "q": [
+              "4.152",
+              "4.177"
+            ]
+          },
+          {
+            "label": "Zwischenmuskelgräten und Küchenbehandlung",
+            "text": "Karpfenartige (wie der Karpfen) haben zahlreiche Y-förmige Zwischenmuskelgräten (Fleischgräten) zwischen den Segmenten der Rumpfmuskulatur. Bei Weißfischen und grätenreichen Filets werden sie durch Einlegen in einen Essigsud oder durch Einschneiden der Muskulatur im Abstand von 2–3 mm bis auf die Haut mit anschließendem scharfem Braten oder Frittieren unschädlich gemacht.",
+            "q": [
+              "4.145",
+              "4.153",
+              "4.154",
+              "4.155",
+              "4.156"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "einschlaegige-rechtsvorschriften",
+    "kategorie": "5. Einschlägige Rechtsvorschriften",
+    "shortTitle": "Einschlägige Rechtsvorschriften",
+    "intro": "Rechtliche Grundlagen der bayerischen Fischerei zu Fischereirecht, Pacht, Scheinen, Schonzeiten und Schonmaßen.",
+    "topics": [
+      {
+        "id": "einschlaegige-rechtsvorschriften-fischereirecht-und-hege",
+        "title": "Fischereirecht, Eigentum & Hege",
+        "facts": [
+          {
+            "label": "Inhalt des Fischereirechts",
+            "text": "Das Fischereirecht verleiht die Befugnis, Fische, Neunaugen, Krebse sowie Fluss-, Teich- und Perlmuscheln (im BayFiG unter „Fische“ zusammengefasst) zu hegen, zu fangen und sich anzueignen. Es erstreckt sich in Bayern zudem auf Fischlaich aller Fische, sonstige Entwicklungsformen sowie Fischnährtiere.",
+            "q": [
+              "5.001",
+              "5.002",
+              "5.005",
+              "5.006",
+              "5.007",
+              "5.008",
+              "5.009",
+              "5.010"
+            ]
+          },
+          {
+            "label": "Entnahme von Fischnährtieren",
+            "text": "Der Fischereiausübungsberechtigte darf nicht bestandsgefährdete Fischnährtiere entnehmen und deren Entnahme anderen gestatten. Für die Entnahme besteht keine Fischereischeinpflicht, wohl aber das Erfordernis einer Erlaubnis des Fischereiberechtigten.",
+            "q": [
+              "5.011",
+              "5.012",
+              "5.013",
+              "5.014"
+            ]
+          },
+          {
+            "label": "Herrenlosigkeit und Fischwilderei",
+            "text": "Wildlebende Fische in nicht geschlossenen Gewässern sind herrenlos (Aneignung = Eigentumserwerb), und in Bayern gilt nirgends ein Recht des freien Fischfangs. Bereits das unbefugte Auswerfen einer fangfertigen Angel ist strafbar; die widerrechtliche Aneignung aus geschlossenen Gewässern gilt als Diebstahl.",
+            "q": [
+              "5.003",
+              "5.004",
+              "5.016",
+              "5.021",
+              "5.022"
+            ]
+          },
+          {
+            "label": "Gesetzliche Hege und Hegepflicht",
+            "text": "Mit dem Fischereirecht ist die gesetzliche Pflicht zur Hege verbunden. Ziel ist die Erhaltung und Förderung eines der Größe, Beschaffenheit und Ertragsfähigkeit des Gewässers angepassten artenreichen, gesunden Fischbestandes sowie die Pflege und Sicherung standortgerechter Lebensgemeinschaften.",
+            "q": [
+              "5.015",
+              "5.017",
+              "5.018",
+              "5.019"
+            ]
+          },
+          {
+            "label": "Gewässer, Berechtigung und Betriebsgröße",
+            "text": "Geschlossene Gewässer sind stets künstlich angelegte, ablassbare und gegen Fischwechsel ständig abgesperrte Teiche und Behälter; fischereiberechtigt ist der Gewässereigentümer, sofern kein fremdes selbstständiges Fischereirecht besteht. Ein selbstständiger Fischereibetrieb liegt im Fließgewässer in der Regel ab mindestens zwei Kilometern zusammenhängender Uferlänge über die ganze Gewässerbreite vor.",
+            "q": [
+              "5.020",
+              "5.023",
+              "5.024",
+              "5.028"
+            ]
+          },
+          {
+            "label": "Rechte bei Gewässerüberflutung",
+            "text": "Tritt ein Fischwasser über die Ufer, darf der Berechtigte unter Beachtung fremder Fischwassergrenzen auf dem überfluteten Grundstück fischen, jedoch keine Vorrichtungen gegen die Rückkehr von Wasser und Fischen anbringen. Nach Rückgang des Wassers darf er in abgetrennten Vertiefungen verbliebene Fische noch eine Woche lang aneignen.",
+            "q": [
+              "5.025",
+              "5.026",
+              "5.027"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "einschlaegige-rechtsvorschriften-pacht-und-erlaubnisscheine",
+        "title": "Fischereipacht & Erlaubnisscheine",
+        "facts": [
+          {
+            "label": "Form, Pachtdauer und Pächterzahl",
+            "text": "Ein Fischereipachtvertrag bedarf nach dem BayFiG zu seiner Gültigkeit zwingend der Schriftform. Er ist für mindestens 10 Jahre und mit höchstens drei Personen als Pächter abzuschließen.",
+            "q": [
+              "5.029",
+              "5.030",
+              "5.034"
+            ]
+          },
+          {
+            "label": "Pachtvoraussetzungen und Kündigung",
+            "text": "Die Verpachtung ist nur nach dem ganzen Inhalt des Fischereirechts zulässig; Fließgewässer-Pächter müssen einen gültigen Fischereischein besitzen, und Unterverpachtung erfordert die Genehmigung des Verpächters. Wird dem Pächter der Fischereischein entzogen, kann der Verpächter fristlos kündigen, sofern nicht Mitpächter dessen Verbindlichkeiten übernehmen.",
+            "q": [
+              "5.031",
+              "5.032",
+              "5.033",
+              "5.035",
+              "5.036"
+            ]
+          },
+          {
+            "label": "Ausstellung und Genehmigung Erlaubnisschein",
+            "text": "Erlaubnisscheine – auch als Sammelerlaubnisscheine für mehrere Gewässer – stellt der Fischereiberechtigte oder mit dessen Einwilligung der Pächter aus. Sie werden von der Kreisverwaltungsbehörde genehmigt, sofern keine Nachteile für das Fischwasser und zusammenhängende Fischwasser zu befürchten sind.",
+            "q": [
+              "5.038",
+              "5.039",
+              "5.040",
+              "5.044"
+            ]
+          },
+          {
+            "label": "Erlaubnisscheinpflicht und Ausnahmen",
+            "text": "Keinen Erlaubnisschein benötigen Rechtsinhaber, Pächter sowie maximal drei Fischereischeininhaber beim Handangeln in deren Begleitung. Inhaber eines Jugendfischereischeins brauchen zwar einen Erlaubnisschein, dieser muss jedoch nicht von der Kreisverwaltungsbehörde genehmigt oder bestätigt werden.",
+            "q": [
+              "5.041",
+              "5.042",
+              "5.043",
+              "5.045",
+              "5.046"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "einschlaegige-rechtsvorschriften-fischereischein-ufer-und-kontrolle",
+        "title": "Fischereischein, Uferrecht & Aufsicht",
+        "facts": [
+          {
+            "label": "Erteilung, Abgabe und Versagung",
+            "text": "In Bayern erteilt die Gemeindeverwaltung den Fischereischein, während die Fischereiabgabe der Förderung der Fischerei dient. Auch nach bestandener Fischerprüfung kann der Schein versagt werden, wenn Tatsachen auf die Ungeeignetheit zur ordnungsgemäßen Ausübung schließen lassen.",
+            "q": [
+              "5.037",
+              "5.047",
+              "5.048"
+            ]
+          },
+          {
+            "label": "Fischereischein- und Mitführpflicht",
+            "text": "Auch zum Handangeln an künstlich angelegten Fischteichen sowie für Helfer beim Köderfischfang mit der Handangel ist ein Fischereischein vorgeschrieben. Beim Angeln sind Fischereischein und – soweit keine Befreiung greift – der Erlaubnisschein mitzuführen.",
+            "q": [
+              "5.049",
+              "5.050",
+              "5.054"
+            ]
+          },
+          {
+            "label": "Regeln zum Jugendfischereischein",
+            "text": "Der Jugendfischereischein kann frühestens ab dem vollendeten 10. Lebensjahr ausgestellt werden und gilt bis zum vollendeten 18. Lebensjahr. Er berechtigt zum Fischfang ausschließlich in verantwortlicher Begleitung eines volljährigen Fischereischeininhabers.",
+            "q": [
+              "5.051",
+              "5.052",
+              "5.053"
+            ]
+          },
+          {
+            "label": "Uferbetretung, Zufahrt und Schilfschutz",
+            "text": "Das Uferbetretungsrecht gilt für Berechtigte sowie deren Hilfs- und Aufsichtspersonal, allerdings erfordern eingefriedete Grundstücke (etwa mit stabilem Holzlattenzaun außer der Uferseite) die Genehmigung des Besitzers. Beim Befahren von Wegen gelten die StVO-Verkehrszeichen, und das Freischneiden einer Schilfschneise im Frühjahr (z. B. April) ist verboten.",
+            "q": [
+              "5.055",
+              "5.056",
+              "5.057",
+              "5.058"
+            ]
+          },
+          {
+            "label": "Fisch-, Laichschonbezirke und Winterlager",
+            "text": "Die Kreisverwaltungsbehörde kann in nicht geschlossenen sowie erheblichen naturnahen geschlossenen Gewässern per Rechtsverordnung Fisch- und Laichschonbezirke sowie Winterlager ausweisen. In diesen Bezirken können Handlungen beschränkt oder verboten werden, die Wechsel, Fortpflanzung oder Bestand der Fische gefährden.",
+            "q": [
+              "5.059",
+              "5.060",
+              "5.061"
+            ]
+          },
+          {
+            "label": "Bestellte Fischereiaufseher und Kontrollen",
+            "text": "Volljährige, zuverlässige Fischereischeininhaber mit bestandenem Eignungstest werden als Fischereiaufseher bestellt und erhalten von der Kreisverwaltungsbehörde Dienstabzeichen und -ausweis. Auf Verlangen ist der Fischereischein ihnen sowie Polizei, Berechtigten und Pächtern auszuhändigen; Aufseher dürfen gefangene Fische besichtigen und verbotswidrige Fänge herausverlangen.",
+            "q": [
+              "5.062",
+              "5.063",
+              "5.064",
+              "5.065",
+              "5.066"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "einschlaegige-rechtsvorschriften-schonzeiten-und-artenschutz",
+        "title": "Schonzeiten, Artenschutz & Besatz",
+        "facts": [
+          {
+            "label": "Zeitliche Schonzeiten nach AVBayFiG",
+            "text": "Nach der AVBayFiG gelten folgende Schonzeiten: Seeforelle 1. Oktober bis 15. März, Renken (Felchen) 15. Oktober bis 31. Dezember und Äsche 1. Januar bis 30. April. Hecht und Zander sind vom 15. Februar bis 30. April geschont, Barbe und Mairenke (Seelaube) vom 1. Mai bis 30. Juni.",
+            "q": [
+              "5.075",
+              "5.076",
+              "5.077",
+              "5.089",
+              "5.090",
+              "5.091",
+              "5.092"
+            ]
+          },
+          {
+            "label": "Ohne Schonzeit und Aussetzen",
+            "text": "Brachse und männlicher Edelkrebs haben keine gesetzliche Schonzeit; weiblicher Edelkrebs, Laube (Ukelei), Hasel und Giebel sind nicht ganzjährig geschont, und der Edelkrebs darf in nicht geschlossenen Gewässern ausgesetzt werden. Für Arten ohne Schonmaß und -zeit kann die Kreisverwaltungsbehörde per befristeter Anordnung vorübergehende Schonmaße und -zeiten festsetzen.",
+            "q": [
+              "5.067",
+              "5.078",
+              "5.079",
+              "5.080",
+              "5.081",
+              "5.082",
+              "5.088",
+              "5.097"
+            ]
+          },
+          {
+            "label": "Ganzjährig geschonte Cypriniden und Kleinfische",
+            "text": "Ganzjährig geschont sind nach der AVBayFiG unter anderem die Kleinfisch- und Cyprinidenarten Steingressling, Bitterling, Schlammpeitzger und Steinbeißer (Dorngrundel). Ebenso unterliegen Frauennerfling, Zope sowie die Cypriniden Strömer und Schneider einer ganzjährigen Schonzeit.",
+            "q": [
+              "5.069",
+              "5.070",
+              "5.071",
+              "5.072",
+              "5.073",
+              "5.086",
+              "5.093",
+              "5.095",
+              "5.096"
+            ]
+          },
+          {
+            "label": "Ganzjährig geschonte Wanderfische, Barsche, Muscheln",
+            "text": "Weitere ganzjährige Schonzeit gilt für Maifisch, Atlantischen Lachs sowie die Barscharten Zingel, Streber und Schrätzer. Auch Große Flussmuschel und Malermuschel sind ganzjährig geschont, weshalb die Malermuschel nicht als Karpfenköder verwendet werden darf.",
+            "q": [
+              "5.074",
+              "5.083",
+              "5.084",
+              "5.085",
+              "5.087",
+              "5.094"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "einschlaegige-rechtsvorschriften-schonmasse-und-fangbehandlung",
+        "title": "Schonmaße & Fangbehandlung",
+        "facts": [
+          {
+            "label": "Messweise des gesetzlichen Schonmaßes",
+            "text": "Das Schonmaß wird bei Fischen von der Kopfspitze bis zum Ende des Körpers einschließlich der zusammengelegten Schwanzflosse gemessen. Bei Krebsen misst man von der Kopfspitze bis zum Körperende einschließlich des Schwanzfächers.",
+            "q": [
+              "5.098",
+              "5.099"
+            ]
+          },
+          {
+            "label": "Schonmaße Krebse, Karpfen und Weißfische",
+            "text": "Nach der AVBayFiG beträgt das Schonmaß 12 cm beim Edelkrebs sowie 30 cm bei Nase und Nerfling (Aland). Für den Karpfen gilt ein Schonmaß von 35 cm und für den Schied (Rapfen) von 40 cm.",
+            "q": [
+              "5.100",
+              "5.101",
+              "5.109",
+              "5.112",
+              "5.114",
+              "5.115"
+            ]
+          },
+          {
+            "label": "Schonmaße Raub- und Salmonidenfische",
+            "text": "Es gelten 30 cm für den Seesaibling, 50 cm für Hecht und Zander sowie 60 cm für die Seeforelle. Bach- und Regenbogenforelle haben dasselbe Schonmaß, während Huchen, Zander und Rutte (Quappe, Trüsche) in den jeweiligen Prüfungsgegenüberstellungen das höchste Schonmaß besitzen.",
+            "q": [
+              "5.102",
+              "5.103",
+              "5.104",
+              "5.105",
+              "5.106",
+              "5.107",
+              "5.108",
+              "5.110",
+              "5.113"
+            ]
+          },
+          {
+            "label": "Zurücksetzen und Eigenverbrauch geschonter Fänge",
+            "text": "Lebensfähige Fische, die außerhalb eines Fischnotstandes untermaßig oder während der Schonzeit gefangen werden, sind unverzüglich in dieselbe Gewässerstrecke zurückzusetzen. Ist ein unbeabsichtigt gefangener geschonter Fisch nicht mehr lebensfähig, darf er dem Eigenverbrauch zugeführt werden.",
+            "q": [
+              "5.068",
+              "5.111"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "einschlaegige-rechtsvorschriften-schonzeiten-und-schonmasse",
+        "title": "Schonzeiten, Schonmaße & Rücksetzpflichten",
+        "facts": [
+          {
+            "label": "Regelung in der AVBayFiG",
+            "text": "Schonmaße und Schonzeiten für Fische, Krebse und Muscheln sind in der AVBayFiG geregelt und gelten nicht in teichwirtschaftlich genutzten Gewässern. Enthält ein Erlaubnisschein keine Angaben zu Schonbestimmungen, gelten für alle Fische die gesetzlichen Schonzeiten und Schonmaße.",
+            "q": [
+              "5.118",
+              "5.119",
+              "5.211"
+            ]
+          },
+          {
+            "label": "Wichtige Schonmaße und Schonzeiten",
+            "text": "Nach AVBayFiG gelten für die Bachforelle 26 cm (1. Oktober bis 15. März), die Äsche 35 cm (1. Januar bis 30. April), den Huchen 90 cm (15. Februar bis 30. Juni), die Barbe 40 cm (1. Mai bis 30. Juni) sowie für Seesaibling und Nerfling (Aland) je 30 cm Schonmaß. Für die Schleie bestehen ebenfalls Schonmaß und Schonzeit, und für den weiblichen Edelkrebs gelten 12 cm Schonmaß sowie eine Schonzeit vom 1. Oktober bis 31. Juli.",
+            "q": [
+              "5.116",
+              "5.117",
+              "5.120",
+              "5.121",
+              "5.122",
+              "5.123",
+              "5.124",
+              "5.217"
+            ]
+          },
+          {
+            "label": "Ganzjährig geschonte Arten",
+            "text": "Bachneunauge, Karausche und Zobel sind nach der AVBayFiG ganzjährig geschont. Auch der Steinbeißer (Dorngrundel) darf Ende April nicht aus einem Forellenbach als Köderfisch gefangen werden.",
+            "q": [
+              "5.173",
+              "5.197",
+              "5.219",
+              "5.222"
+            ]
+          },
+          {
+            "label": "Arten ohne Schonbestimmung",
+            "text": "Gründling, Dreistachliger Stichling und Moderlieschen unterliegen nach der AVBayFiG keiner Fangbeschränkung durch Schonzeit oder Schonmaß. In Fließgewässern der Forellenregion gelten zudem für Hechte und Aale keine Schonbestimmungen nach Zeit und Maß.",
+            "q": [
+              "5.125",
+              "5.126",
+              "5.128",
+              "5.129",
+              "5.208"
+            ]
+          },
+          {
+            "label": "Zurücksetzen und Entnahmepflichten",
+            "text": "Zu schonende, überlebensfähige Fische (z. B. eine am 15. Oktober gefangene 35-cm-Bachforelle, eine am 1. Januar gefangene 35-cm-Äsche oder ein Anfang April gefangener 95-cm-Huchen) sowie der Schneider in der Forellen- oder Äschenregion sind schonend vom Haken zu lösen und unverzüglich zurückzusetzen. Dagegen dürfen der Hecht in der Forellenregion und der Sumpfkrebs in Bayern keinesfalls zurückgesetzt werden; ein 50 cm großer Waller muss entnommen und sinnvoll verwertet werden.",
+            "q": [
+              "5.127",
+              "5.151",
+              "5.171",
+              "5.172",
+              "5.174",
+              "5.175",
+              "5.202",
+              "5.205"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "einschlaegige-rechtsvorschriften-fangmethoden-und-ausuebung",
+        "title": "Fanggeräte, Methoden & Fischereiausübung",
+        "facts": [
+          {
+            "label": "Handangel und Anbissstellen",
+            "text": "Ein Fischer darf höchstens zwei Handangeln gleichzeitig einsetzen und muss diese ständig beaufsichtigen. Die AVBayFiG begrenzt die Zahl der Anbissstellen auf maximal fünf je Handangel und höchstens sechs beim Fischen mit zwei Handangeln, wobei ein Wobbler mit zwei Drillingen zwei Anbissstellen zählt.",
+            "q": [
+              "5.138",
+              "5.139",
+              "5.140",
+              "5.141",
+              "5.142",
+              "5.143"
+            ]
+          },
+          {
+            "label": "Erlaubte und verbotene Fangmittel",
+            "text": "Erlaubt sind unter anderem Blinker, der künstliche Neunaugenzopf sowie das Einbringen toter Fische als Köder (nicht aber Fischeingeweide). Verboten sind lebende Köderfische, die Verwendung der Handangel als Reißangel, Abzugseisen, Schlingen, Harpunen sowie elektrische Köder und Drohnen.",
+            "q": [
+              "5.133",
+              "5.134",
+              "5.135",
+              "5.136",
+              "5.137",
+              "5.194",
+              "5.195",
+              "5.204",
+              "5.218"
+            ]
+          },
+          {
+            "label": "Fangverbote, Hälterung und Fischpässe",
+            "text": "In Fischpässen ist der Fischfang verboten, und nach dem Besatz fangfähiger Fische in nicht geschlossenen Gewässern gilt für die eingesetzte Fischart ein zweiwöchiges Fangverbot. Im Setzkescher gehälterte Fische dürfen nicht ins Fanggewässer zurückgesetzt werden; in Bundesschifffahrtsstraßen (z. B. Europakanal) ist die Hälterung erlaubt, sofern keine Schädigung zu erwarten ist.",
+            "q": [
+              "5.132",
+              "5.144",
+              "5.198",
+              "5.214"
+            ]
+          },
+          {
+            "label": "Zulässigkeit von Gemeinschaftsfischen",
+            "text": "Gemeinschaftsfischen sind nach der AVBayFiG nur im Rahmen traditioneller Veranstaltungen und zur Erfüllung der Hegepflicht im Fanggewässer zulässig. Innerhalb von vier Wochen nach einer Besatzmaßnahme sind sie unzulässig, sofern der Fang neu eingesetzter Fische nicht auszuschließen ist.",
+            "q": [
+              "5.130",
+              "5.131"
+            ]
+          },
+          {
+            "label": "Fischereischein und Jugendfischereischein",
+            "text": "Ohne Fischereischein darf niemand – weder als Helfer in Begleitung noch im eigenen Gartenteich – mit der Handangel fischen. Ein Jugendfischereischein kann ab vollendetem 10. Lebensjahr ausgestellt werden; der verantwortliche Begleiter muss volljährig sein (ein 17-jähriger Fischereischeininhaber darf nicht begleiten), benötigt aber keinen eigenen Erlaubnisschein, wenn er nicht selbst angelt.",
+            "q": [
+              "5.158",
+              "5.199",
+              "5.203",
+              "5.212",
+              "5.213"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "einschlaegige-rechtsvorschriften-fischbesatz-und-hege",
+        "title": "Fischbesatz & Hegevorschriften",
+        "facts": [
+          {
+            "label": "Berechtigung, Grundsätze und Dokumentation",
+            "text": "Selbstständige Besatzmaßnahmen darf nur der unbeschränkt Fischereiausübungsberechtigte vornehmen, und zwar nur, wenn das Leitbild der Nachhaltigkeit sowie das Hegeziel (insbesondere Artenreichtum und Fischgesundheit) nicht beeinträchtigt werden. Über durchgeführte Besatzmaßnahmen muss der Fischereiberechtigte Aufzeichnungen führen und mindestens drei Jahre aufbewahren.",
+            "q": [
+              "5.149",
+              "5.159",
+              "5.209"
+            ]
+          },
+          {
+            "label": "Zulässige und geschützte Besatzarten",
+            "text": "Sofern Nachhaltigkeit und Hegeziel nicht beeinträchtigt werden, dürfen Flussbarsch, Nase, Nerfling (Aland), Schleie und Steinkrebs in nicht geschlossenen Gewässern, Elritzen in Fließgewässern mit sich selbst erhaltendem Bachforellen- oder Äschenbestand sowie der Edelkrebs in Baggerseen ausgesetzt werden. Besatz mit Coregonenarten, Seesaiblingen, Seeforellen und Bachforellen muss aus Beständen oder Nachzuchten stammen, die dem Besatzgewässer ökologisch nahe zugeordnet werden können.",
+            "q": [
+              "5.145",
+              "5.152",
+              "5.153",
+              "5.154",
+              "5.155",
+              "5.156",
+              "5.157",
+              "5.160"
+            ]
+          },
+          {
+            "label": "Besatzverbote und Gebietsbeschränkungen",
+            "text": "Nicht einheimische Fischarten (etwa Grasfisch sowie Fische aus Aquarien oder Gartenteichen) und künstlich genetisch veränderte Fische dürfen wegen drohender Vermischung oder Verdrängung nicht in nicht geschlossene Gewässer ausgesetzt werden. Verboten ist zudem der Besatz von Aalen in der Forellen- oder Äschenregion und von Hechten in Seen mit überwiegendem Seeforellen- und Seesaiblingsbestand; Frauennerfling, Schrätzer, Streber und Zingel dürfen nur im Einzugsgebiet der Donau besetzt werden.",
+            "q": [
+              "5.146",
+              "5.147",
+              "5.148",
+              "5.150",
+              "5.161",
+              "5.162"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "einschlaegige-rechtsvorschriften-tierschutz-bei-fisch-und-krebs",
+        "title": "Tierschutz beim Fang & Schlachten",
+        "facts": [
+          {
+            "label": "Grundsatz und Sachkunde beim Töten",
+            "text": "Das Tierschutzgesetz gilt auch für Angelfischer: Niemand darf einem Tier ohne vernünftigen Grund Schmerzen, Leiden oder Schäden zufügen oder einen Fisch ohne vernünftigen Grund töten. Ein Wirbeltier – und damit auch einen Fisch – darf nur töten, wer über die dazu notwendigen Kenntnisse und Fähigkeiten verfügt.",
+            "q": [
+              "5.163",
+              "5.164",
+              "5.166",
+              "5.167",
+              "5.168"
+            ]
+          },
+          {
+            "label": "Betäuben und Schlachten von Fischen",
+            "text": "Fische (wie Forellen, jedoch mit Ausnahme von Aalen und Plattfischen) sind unmittelbar vor dem Schlachten durch einen wuchtigen, ausreichend kräftigen Kopfschlag oberhalb der Augen mit einem genügend schweren, geeigneten Gegenstand zu betäuben. Geangelte Aale können ohne Betäubung geschlachtet werden, indem die Wirbelsäule dicht hinter dem Kopf durch Stich oder Schnitt durchtrennt wird und sofort die Eingeweide einschließlich des Herzens herausgenommen werden.",
+            "q": [
+              "5.165",
+              "5.169",
+              "5.170"
+            ]
+          },
+          {
+            "label": "Aufbewahren und Töten von Krebsen",
+            "text": "Lebende Krustentiere dürfen vorübergehend nur auf einer feuchten Unterlage aufbewahrt werden. Speisekrebse sind tierschutzgerecht zu töten, indem sie in stark kochendes Wasser gegeben werden, das sie vollständig bedeckt und auch nach der Zugabe weiter stark kocht.",
+            "q": [
+              "5.176",
+              "5.177"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "einschlaegige-rechtsvorschriften-naturschutz-wasserrecht-und-aufsicht",
+        "title": "Naturschutz, Wasserrecht & Fischereiaufsicht",
+        "facts": [
+          {
+            "label": "Geschützte Wasser- und Uferpflanzen",
+            "text": "Vollkommen oder besonders geschützte Pflanzen wie Seerosen in Altwässern und die Wasserschwertlilie dürfen nicht gepflückt, ausgerissen, ausgegraben oder beschädigt werden. Hecken und Feldgehölze in der freien Natur dürfen nur vom 1. Oktober bis 28. Februar zurückgeschnitten werden.",
+            "q": [
+              "5.178",
+              "5.179",
+              "5.180"
+            ]
+          },
+          {
+            "label": "Geschützte Tiere und Prädatoren",
+            "text": "Molche, Frösche, Kröten, Unken, Ringelnatter, Wasserspitzmaus, Biber sowie nicht jagdbare einheimische Vogelarten (Rohrsänger, Wasseramsel, Eisvogel, Fischadler) sind naturschutzrechtlich geschützt; auch Haubentaucher beim Nestbau oder Reiherkolonien dürfen nicht gestört, vertrieben, gefangen oder getötet werden. Zur Abwehr von Fischereischäden durch Wild oder Prädatoren (Reiher, Kormoran, Mink) darf der Fischer dem Wild nicht selbst nachstellen, sondern sollte den Jagdberechtigten zur rechtmäßigen Schadensabwehr hinzuziehen.",
+            "q": [
+              "5.181",
+              "5.182",
+              "5.183",
+              "5.184",
+              "5.185",
+              "5.186",
+              "5.187",
+              "5.188",
+              "5.189",
+              "5.216"
+            ]
+          },
+          {
+            "label": "Wasserrecht, Gemeingebrauch und Gewässerschutz",
+            "text": "Der wasserrechtliche Gemeingebrauch erlaubt jedermann ohne besondere Erlaubnis etwa das Baden, das Befahren mit kleinen Fahrzeugen ohne Triebkraft, das Schöpfen mit Handgefäßen und das direkte Tränken von Vieh, nicht aber das Bewässern per Motorpumpe. Der Eintrag von Silagesickersaft muss verhindert werden; bei unerlaubter Abwassereinleitung kann der Fischereiberechtigte ein Einschreiten der Verwaltungsbehörde sowie Schadensersatz verlangen, während Feuer am Gewässer die Zustimmung des Grundstücksberechtigten und die Beachtung öffentlich-rechtlicher Vorschriften voraussetzt.",
+            "q": [
+              "5.190",
+              "5.191",
+              "5.206",
+              "5.207",
+              "5.215"
+            ]
+          },
+          {
+            "label": "Fischsterben und Überflutungsfische",
+            "text": "Fischereiberechtigte, Fischereiausübende (Erlaubnisscheininhaber), Fischereiaufseher und mit der Aufsicht beauftragte Personen müssen ein Fischsterben nach dem BayFiG unverzüglich der Kreisverwaltungsbehörde oder – bei Nichterreichbarkeit bzw. Gefahr im Verzug – der Polizei anzeigen. Fische, die nach Rückgang einer Überflutung in Vertiefungen ohne Verbindung zum Fischwasser zurückbleiben, darf sich der Grundstückseigentümer erst nach Ablauf einer Woche aneignen.",
+            "q": [
+              "5.192",
+              "5.193",
+              "5.196"
+            ]
+          },
+          {
+            "label": "Fischereiaufsicht, Störungen und Straftaten",
+            "text": "Fischereiaufseher schützen Gewässer und Lebensgemeinschaften, überwachen die Rechtsvorschriften und dürfen bei Kontrollen gefangene Fische in Behältern (auch im Kraftfahrzeug) besichtigen. Wer trotz Abmahnung die Fischereiausübung stört, begeht eine Ordnungswidrigkeit, das Überschreiten der erlaubten Fangmenge durch einen Berechtigten ist eine Straftat (Fischwilderei oder Diebstahl), und auch ein Erlaubnisscheininhaber kann Schwarzfischer bei der Polizei anzeigen.",
+            "q": [
+              "5.200",
+              "5.201",
+              "5.210",
+              "5.220",
+              "5.221"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bildfragen-fischkunde-fischarten",
+    "kategorie": "B2. Bildfragen – Fischkunde / Fischarten",
+    "shortTitle": "Bildfragen Fischarten",
+    "intro": "Typische äußere Erkennungs- und Unterscheidungsmerkmale heimischer Fischarten für die bayerischen Bildfragen.",
+    "topics": [
+      {
+        "id": "bildfragen-fischkunde-fischarten-salmoniden-und-aesche",
+        "title": "Salmoniden und Äsche (Fettflossenträger)",
+        "facts": [
+          {
+            "label": "Bachforelle (ohne weiße Säume)",
+            "text": "Die Bachforelle besitzt eine Fettflosse sowie schwarze und meist hell umrandete rote Punkte auf den Flanken. Im Gegensatz zu den Saiblingen fehlen ihr weiße Vorderränder an den unteren Flossen.",
+            "q": [
+              "B2.5"
+            ]
+          },
+          {
+            "label": "Seesaibling (weiße Flossenvorderränder)",
+            "text": "Der Seesaibling ist ein Fettflossenträger mit weißen Vorderrändern an Brust-, Bauch- und Afterflosse sowie hellen Punkten auf den Flanken. Ihm fehlt die dunkle Wurmlinien-Marmorierung des Bachsaiblings.",
+            "q": [
+              "B2.1"
+            ]
+          },
+          {
+            "label": "Bachsaibling (dunkle Wurmlinien)",
+            "text": "Der Bachsaibling zeigt neben der Fettflosse auffällige weiße, schwarz abgesetzte Vorderränder an den unteren Flossen. Sicheres Erkennungsmerkmal ist die dunkle, wurmlinienartige Marmorierung auf Rücken, Rücken- und Schwanzflosse.",
+            "q": [
+              "B2.6"
+            ]
+          },
+          {
+            "label": "Äsche (große Fahnenflosse)",
+            "text": "Die schlanke Äsche gehört zu den Fettflossenträgern und fällt sofort durch ihre extrem große, bunte und fahnenartige Rückenflosse auf. Weitere Merkmale sind das kleine Maul, großschuppige Flanken und das birnenförmige Auge.",
+            "q": [
+              "B2.4"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bildfragen-fischkunde-fischarten-barschartige-fische",
+        "title": "Barschartige (Rückenflossen und Zeichnung)",
+        "facts": [
+          {
+            "label": "Flussbarsch (Querbinden und Rückenfleck)",
+            "text": "Der hochrückige Flussbarsch hat zwei getrennte Rückenflossen, fünf bis neun dunkle Querbinden und einen schwarzen Fleck am Ende der ersten Rückenflosse. Bauch-, After- und Schwanzflosse sind deutlich rötlich gefärbt.",
+            "q": [
+              "B2.8"
+            ]
+          },
+          {
+            "label": "Zander (Hundszähne und Querbinden)",
+            "text": "Der langgestreckte Zander besitzt zwei getrennte Rückenflossen, eine spitze Schnauze mit Fangzähnen und verwaschene dunkle Querstreifen. Im Unterschied zum Flussbarsch fehlt der schwarze Fleck in der ersten Rückenflosse.",
+            "q": [
+              "B2.17"
+            ]
+          },
+          {
+            "label": "Kaulbarsch (verwachsene Rückenflosse)",
+            "text": "Der gedrungene Kaulbarsch trägt eine zusammengewachsene Rückenflosse, deren vorderer Stachelteil dunkel gefleckt ist. Typisch sind außerdem die schleimigen Kopfgruben und das Fehlen ausgeprägter Querstreifen.",
+            "q": [
+              "B2.10"
+            ]
+          },
+          {
+            "label": "Schrätzer (drei dunkle Längsstreifen)",
+            "text": "Der Schrätzer ist ein gestreckter Barschartiger mit verwachsener Rückenflosse und lang ausgezogener, spitzer Schnauze. Auf seinen gelblichen Flanken verlaufen drei bis vier durchgehende dunkle Längsstreifen.",
+            "q": [
+              "B2.15"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bildfragen-fischkunde-fischarten-hochrueckige-karpfenartige",
+        "title": "Hochrückige Karpfenartige",
+        "facts": [
+          {
+            "label": "Spiegelkarpfen (große Spiegelschuppen)",
+            "text": "Der hochrückige Spiegelkarpfen besitzt vier Barteln am vorstülpbaren Maul und eine lange Rückenflosse. Typisch sind die wenigen, sehr großen Spiegelschuppen auf der sonst nackten Haut.",
+            "q": [
+              "B2.19"
+            ]
+          },
+          {
+            "label": "Karausche (konvexe Rückenflosse)",
+            "text": "Die hochrückige Karausche hat keine Barteln und trägt meist einen dunklen Fleck vor der Schwanzflossenwurzel. Ihr Rückenflossenrand ist deutlich nach außen gewölbt (konvex) und die Färbung wirkt messing- bis goldglänzend.",
+            "q": [
+              "B2.22"
+            ]
+          },
+          {
+            "label": "Giebel (konkave Rückenflosse)",
+            "text": "Der silbrig glänzende Giebel ist der Karausche ähnlich und besitzt ebenfalls keine Barteln. Im Unterschied zur Karausche verläuft sein Rückenflossenrand gerade bis leicht nach innen eingebuchtet (konkav) und der Schwanzwurzelfleck fehlt.",
+            "q": [
+              "B2.21"
+            ]
+          },
+          {
+            "label": "Brachse (lange graue Afterflosse)",
+            "text": "Die stark seitlich abgeflachte, hochrückige Brachse besitzt ein vorstülpbares unterständiges Maul und eine sehr lange Afterflosse mit 23 bis 29 Strahlen. Alle Flossen sind einheitlich grau bis schwärzlich gefärbt.",
+            "q": [
+              "B2.2"
+            ]
+          },
+          {
+            "label": "Güster (rötliche Flossenansätze)",
+            "text": "Die Güster ähnelt einer kleinen Brachse, hat aber größere Schuppen, ein größeres Auge und eine kürzere Afterflosse mit 19 bis 23 Strahlen. Sicheres Merkmal sind die rötlich gefärbten Ansätze der Brust- und Bauchflossen.",
+            "q": [
+              "B2.9"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bildfragen-fischkunde-fischarten-gestreckte-karpfenartige",
+        "title": "Gestreckte Karpfenartige und Weißfische",
+        "facts": [
+          {
+            "label": "Schleie (schleimig, rote Augen)",
+            "text": "Die olivgrüne Schleie ist sehr schleimig, besitzt winzige tief sitzende Schuppen und je eine kleine Bartel in den Mundwinkeln. Charakteristisch sind ihre abgerundeten Flossenränder und die auffallend orangerote Iris.",
+            "q": [
+              "B2.23"
+            ]
+          },
+          {
+            "label": "Barbe (vier kräftige Barteln)",
+            "text": "Die spindelförmige Barbe lebt am Gewässergrund und hat ein weit unterständiges Maul mit fleischigen Lippen und vier langen Barteln. Ihre unteren Flossen sind rötlich gefärbt und der erste Rückenflossenstrahl ist stark gesägt.",
+            "q": [
+              "B2.7"
+            ]
+          },
+          {
+            "label": "Nase (unterständiges Quermaul)",
+            "text": "Die gestreckte Nase verdankt ihren Namen der weit vorstehenden Schnauze über dem unterständigen, scharfkantigen Quermaul. Brust-, Bauch- und Afterflosse zeigen eine deutliche Rotfärbung.",
+            "q": [
+              "B2.11"
+            ]
+          },
+          {
+            "label": "Aitel (Döbel, Netzmuster)",
+            "text": "Der drehrunde Aitel besitzt ein breites, großes endständiges Maul und große, dunkel umrandete Schuppen, die ein Netzmuster bilden. Seine Afterflosse ist am Rand leicht nach außen gewölbt (konvex).",
+            "q": [
+              "B2.3"
+            ]
+          },
+          {
+            "label": "Nerfling (Aland, konkave Afterflosse)",
+            "text": "Der Nerfling ähnelt dem Aitel, ist aber seitlich etwas stärker abgeflacht und besitzt kleinere Schuppen sowie ein kleineres Maul. Seine rötliche Afterflosse ist nach innen eingebuchtet (konkav).",
+            "q": [
+              "B2.24"
+            ]
+          },
+          {
+            "label": "Schneider (doppelt gesäumte Seitenlinie)",
+            "text": "Der kleine, seitlich stark abgeflachte Schneider fällt durch seine tief herabgebogene, doppelt dunkel gesäumte Seitenlinie auf, die wie genäht wirkt. Direkt darüber verläuft ein dunkles Längsband bis zur Schwanzflosse.",
+            "q": [
+              "B2.14"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bildfragen-fischkunde-fischarten-raubfische-und-sonderformen",
+        "title": "Raubfische, Grundbewohner und Sonderformen",
+        "facts": [
+          {
+            "label": "Hecht (Entenschnabel und Rückenflossenstand)",
+            "text": "Der pfeilförmige Hecht hat ein langes, abgeflachtes Entenschnabel-Maul voller spitzer Zähne und grünlich-gelb marmorierte Flanken. Seine Rückenflosse sitzt extrem weit hinten direkt über der Afterflosse.",
+            "q": [
+              "B2.18"
+            ]
+          },
+          {
+            "label": "Waller (Wels, sechs Barteln)",
+            "text": "Der schuppenlose Waller hat einen breiten, flachen Kopf mit zwei langen Oberkiefer- und vier kurzen Unterkieferbarteln. Neben der winzigen Rückenflosse kennzeichnet ihn die extrem lange Afterflosse bis zur Schwanzflosse.",
+            "q": [
+              "B2.16"
+            ]
+          },
+          {
+            "label": "Rutte (Quappe, eine Kinnbartel)",
+            "text": "Die Rutte trägt als einziger heimischer Süßwasserdorsch genau eine unpaare Bartel mitten am Unterkiefer. Auffällig sind ihre marmorierte Färbung sowie die kurze erste und sehr lange zweite Rückenflosse.",
+            "q": [
+              "B2.12"
+            ]
+          },
+          {
+            "label": "Schlammpeitzger (zehn Barteln, Längsstreifen)",
+            "text": "Der aalartige, schleimige Schlammpeitzger trägt zehn Barteln rund um sein unterständiges Maul. Auf den gelbbraunen Flanken verlaufen markante dunkle Längsstreifen von Kopf bis Schwanz.",
+            "q": [
+              "B2.13"
+            ]
+          },
+          {
+            "label": "Dreistachliger Stichling (freie Rückenstacheln)",
+            "text": "Der Dreistachlige Stichling ist ein Kleinfisch ohne Schuppen, dessen Flanken stattdessen mit knöchernen Schildplatten besetzt sind. Vor der eigentlichen Rückenflosse stehen meist drei freie, aufrichtbare Stacheln.",
+            "q": [
+              "B2.20"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bildfragen-gewaesserkunde-insektenlarven",
+    "kategorie": "B1. Bildfragen – Gewässerkunde / Insektenlarven",
+    "shortTitle": "Gewässerkunde – Insektenlarven",
+    "intro": "Kompakte Übersicht über die äußeren Erkennungsmerkmale der sechs prüfungsrelevanten Wasserinsektenlarven für die Bildfragen der bayerischen Fischerprüfung.",
+    "topics": [
+      {
+        "id": "bildfragen-gewaesserkunde-insektenlarven-eintagsfliegenlarve",
+        "title": "Eintagsfliegenlarve",
+        "facts": [
+          {
+            "label": "Drei Schwanzfäden am Hinterleib",
+            "text": "Die Eintagsfliegenlarve trägt am Hinterleibsende typischerweise drei lange, dünne Schwanzanhänge. Seitlich am Hinterleib sitzen deutlich sichtbare, blättchen- oder büschelförmige Tracheenkiemen.",
+            "q": [
+              "B1.1"
+            ]
+          },
+          {
+            "label": "Körperbau und Beinmerkmale",
+            "text": "Sie besitzt einen schlanken bis leicht abgeflachten Körper mit sechs gegliederten Beinen, die jeweils in einer einzelnen Fußklaue enden.",
+            "q": [
+              "B1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bildfragen-gewaesserkunde-insektenlarven-steinfliegenlarve",
+        "title": "Steinfliegenlarve",
+        "facts": [
+          {
+            "label": "Zwei lange Schwanzfäden",
+            "text": "Die Steinfliegenlarve unterscheidet sich von der Eintagsfliegenlarve durch genau zwei lange Schwanzanhänge und lange Fühler am Kopf. Am Hinterleib fehlen seitliche Kiemenblättchen vollständig.",
+            "q": [
+              "B1.3"
+            ]
+          },
+          {
+            "label": "Abgeflachter Körper und Beine",
+            "text": "Ihr Körper ist deutlich abgeflacht und kräftig gebaut, mit jeweils zwei Fußklauen an den sechs Beinen zum Festklammern in starker Strömung.",
+            "q": [
+              "B1.3"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bildfragen-gewaesserkunde-insektenlarven-koecherfliegenlarven",
+        "title": "Köcherfliegenlarven",
+        "facts": [
+          {
+            "label": "Larve mit schützendem Köcher",
+            "text": "Die Köcherfliegenlarve mit Köcher baut eine charakteristische Wohnröhre aus Sandkörnern, Steinchen oder Pflanzenteilen. Auf Abbildungen ragen meist nur der dunkle Kopf und die drei Beinpaare aus dem Köcher hervor.",
+            "q": [
+              "B1.5"
+            ]
+          },
+          {
+            "label": "Freilebende Larve ohne Köcher",
+            "text": "Die Köcherfliegenlarve ohne Köcher besitzt einen raupenähnlichen, weichhäutigen und deutlich segmentierten Hinterleib ohne Hülle. Typisch sind der dunkel verhärtete Kopf mit drei Beinpaaren sowie zwei hakenförmige Nachschieber am Hinterleibsende.",
+            "q": [
+              "B1.4"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bildfragen-gewaesserkunde-insektenlarven-libellenlarven",
+        "title": "Libellenlarven",
+        "facts": [
+          {
+            "label": "Schlanke Kleinlibellenlarve mit Schwanzkiemen",
+            "text": "Die Kleinlibellenlarve hat einen schlanken, gestreckten Körperbau und trägt am Hinterleibsende drei auffällige, blattförmige Schwanzkiemen. Wie alle Libellenlarven besitzt sie eine unter dem Kopf eingeklappte Fangmaske.",
+            "q": [
+              "B1.2"
+            ]
+          },
+          {
+            "label": "Gedrungene Großlibellenlarve ohne Kiemenblätter",
+            "text": "Die Großlibellenlarve fällt durch ihren breiten, gedrungenen Körper ohne äußere Kiemenblättchen auf. Am Hinterleibsende sitzt stattdessen eine spitze Analpyramide, da sie über innere Darmkiemen atmet.",
+            "q": [
+              "B1.6"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bildfragen-gewaesserkunde-insektenlarven-schnelluebersicht-bildbestimmung",
+        "title": "Schnellübersicht zur Bildbestimmung",
+        "facts": [
+          {
+            "label": "Vergleich der Hinterleibsanhänge",
+            "text": "Drei dünne Schwanzfäden kennzeichnen die Eintagsfliegenlarve, zwei Fäden die Steinfliegenlarve und drei breite Kiemenblätter die Kleinlibellenlarve. Breite Körper ohne Schwanzanhänge verweisen auf die Großlibellenlarve, während raupenförmige Larven mit oder ohne Wohnröhre Köcherfliegenlarven sind.",
+            "q": [
+              "B1.1",
+              "B1.2",
+              "B1.3",
+              "B1.4",
+              "B1.5",
+              "B1.6"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bildfragen-fanggeraete",
+    "kategorie": "B3. Bildfragen – Fanggeräte",
+    "shortTitle": "Bildfragen – Fanggeräte",
+    "intro": "Kompakte Übersicht zur Erkennung und Zuordnung von Angelrollen, Ködern, Haken, Montagen und Landehilfen für die bayerischen Bildfragen.",
+    "topics": [
+      {
+        "id": "bildfragen-fanggeraete-angelrollen",
+        "title": "Angelrollen",
+        "facts": [
+          {
+            "label": "Stationärrolle mit Schnurfangbügel",
+            "text": "Charakteristisch für die Stationärrolle ist der Schnurfangbügel für die Schnurführung.",
+            "q": [
+              "B3.2"
+            ]
+          },
+          {
+            "label": "Fliegenrolle beim Fliegenfischen",
+            "text": "Der klassische Rollentyp ohne Schnurfangbügel (Fliegenrolle) wird beim Fliegenfischen eingesetzt.",
+            "q": [
+              "B3.1"
+            ]
+          },
+          {
+            "label": "Rolle beim Spinnfischen",
+            "text": "Der abgebildete Rollentyp (Multirolle bzw. Baitcaster) wird vorwiegend beim Spinnfischen eingesetzt.",
+            "q": [
+              "B3.3"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bildfragen-fanggeraete-kunstkoeder-und-fliegen",
+        "title": "Kunstköder & Fliegen",
+        "facts": [
+          {
+            "label": "Spinner und Blinker unterscheiden",
+            "text": "Ein Spinner besitzt als Erkennungsmerkmal ein rotierendes Metallblatt, während ein Blinker ein taumelnder Reizköder aus Metall ist.",
+            "q": [
+              "B3.13",
+              "B3.16"
+            ]
+          },
+          {
+            "label": "Dropshot-Köder für Zander",
+            "text": "Mit dem künstlichen Dropshot-Köder („dropshot“) fischt man gezielt auf Zander.",
+            "q": [
+              "B3.4"
+            ]
+          },
+          {
+            "label": "Kunstköder beim Spinnfischen",
+            "text": "Der abgebildete Kunstköder wird meist beim Spinnfischen eingesetzt.",
+            "q": [
+              "B3.17"
+            ]
+          },
+          {
+            "label": "Trockenfliege erkennen",
+            "text": "Bei der abgebildeten künstlichen Fliege handelt es sich um eine Trockenfliege.",
+            "q": [
+              "B3.10"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bildfragen-fanggeraete-haken-und-montagen",
+        "title": "Haken & Montagen",
+        "facts": [
+          {
+            "label": "Schonhaken ohne Widerhaken",
+            "text": "Ein Schonhaken besitzt keinen Widerhaken; in der zugehörigen Bildfrage der Fischerprüfung ist dies der Haken c).",
+            "q": [
+              "B3.7"
+            ]
+          },
+          {
+            "label": "Haken für die Haarmontage",
+            "text": "Der abgebildete Angelhaken wird bei der Haarmontage eingesetzt.",
+            "q": [
+              "B3.9"
+            ]
+          },
+          {
+            "label": "Spinn- und Unterwasserposen-Montage",
+            "text": "Die gezeigte Spinnmontage gehört zur Ausrüstung beim Spinnfischen, während die Unterwasserposen-Montage zum Fang von Welsen dient.",
+            "q": [
+              "B3.6",
+              "B3.11"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bildfragen-fanggeraete-futterkorb-und-bissanzeige",
+        "title": "Futterkorb & Bissanzeige",
+        "facts": [
+          {
+            "label": "Futterkorb erkennen",
+            "text": "Bei dem abgebildeten Gerät zum Ausbringen von Lockfutter handelt es sich um einen Futterkorb.",
+            "q": [
+              "B3.5"
+            ]
+          },
+          {
+            "label": "Elektronischer Bissanzeiger",
+            "text": "Das abgebildete Zubehörgerät zur Bisserkennung ist ein elektronischer Bissanzeiger.",
+            "q": [
+              "B3.8"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bildfragen-fanggeraete-kescher-und-landehilfen",
+        "title": "Kescher & Landehilfen",
+        "facts": [
+          {
+            "label": "Spezialkescher für Steilufer",
+            "text": "Der abgebildete Spezialkescher (Spundwandkescher) wird überwiegend zum waidgerechten Anlanden von Fischen an Steilufern und Spundwänden eingesetzt.",
+            "q": [
+              "B3.14"
+            ]
+          },
+          {
+            "label": "Unterfangkescher beim Fliegenfischen",
+            "text": "Der abgebildete Unterfangkescher wird hauptsächlich beim Fliegenfischen eingesetzt.",
+            "q": [
+              "B3.15"
+            ]
+          },
+          {
+            "label": "Landehilfe bei Raubfischen",
+            "text": "Das abgebildete Gerät dient als spezielle Landehilfe bei Raubfischen.",
+            "q": [
+              "B3.12"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bildfragen-angelknoten",
+    "kategorie": "B4. Bildfragen – Angelknoten",
+    "shortTitle": "Angelknoten",
+    "intro": "Überblick über die sieben prüfungsrelevanten Angelknoten für Schnurverbindungen, Rollenspule, Haken, Wirbel und Kunstköder anhand ihrer Bauweise und Erkennungsmerkmale.",
+    "topics": [
+      {
+        "id": "bildfragen-angelknoten-schnurverbindungen",
+        "title": "Schnur-zu-Schnur-Verbindungen",
+        "facts": [
+          {
+            "label": "Blutknoten zur Schnurverbindung",
+            "text": "Der Blutknoten verbindet zwei gleich starke Schnurenden, indem beide Enden gegengleich um die jeweils andere Schnur gewickelt und mittig gegenläufig durchgesteckt werden. Typisch im Bild ist die symmetrische Wickelrolle mit den beiden in der Mitte austretenden Schnurenden.",
+            "q": [
+              "B4.1"
+            ]
+          },
+          {
+            "label": "Chirurgenknoten für Vorfachverbindungen",
+            "text": "Der Chirurgenknoten verbindet zwei Schnüre auch unterschiedlicher Stärke, indem beide Schnüre parallel zur Schlaufe gelegt und die Enden gemeinsam mehrfach hindurchgeführt werden. Erkennbar ist er an einer kompakten, ineinander verschlungenen Kreuzung ohne lange Wickelrolle.",
+            "q": [
+              "B4.6"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bildfragen-angelknoten-schlaufen-und-spulenbefestigung",
+        "title": "Schlaufen- und Spulenbefestigung",
+        "facts": [
+          {
+            "label": "Schlaufenverbindungsknoten (Schlaufe in Schlaufe)",
+            "text": "Der Schlaufenverbindungsknoten koppelt zwei vorgebundene Schlaufen lösbar miteinander, indem eine Schlaufe durch die andere gesteckt und über die eigene Schlinge zurückgezogen wird. Charakteristisch sind die beiden ineinander greifenden Schlaufenbögen in der Mitte.",
+            "q": [
+              "B4.4"
+            ]
+          },
+          {
+            "label": "Spulenachsenknoten für die Rollenspule",
+            "text": "Der Spulenachsenknoten befestigt die Angelschnur rutschfest auf dem Spulenkern, indem ein Überhand- bzw. Stopperknoten am Schnurende eine zuziehende Schlinge um die Achse blockiert. Im Bild ist er an der einzelnen Schlinge um den Spulenkern mit seitlich verlaufendem Stopperknoten zu erkennen.",
+            "q": [
+              "B4.5"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bildfragen-angelknoten-hakenbefestigung",
+        "title": "Hakenbefestigung",
+        "facts": [
+          {
+            "label": "Hakenschaftknoten für Plättchenhaken",
+            "text": "Der Hakenschaftknoten bindet ösenlose Plättchenhaken an das Vorfach, indem die Schnur in mehreren engen Windungen sauber um den Hakenschaft gewickelt und unter den Wicklungen festgezogen wird. Die parallelen Schnurwindungen liegen direkt unterhalb des Hakenplättchens am Schaft.",
+            "q": [
+              "B4.2"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bildfragen-angelknoten-wirbel-und-koederbefestigung",
+        "title": "Wirbel- und Köderbefestigung",
+        "facts": [
+          {
+            "label": "Clinch- oder Klammerknoten",
+            "text": "Der Clinch- oder Klammerknoten befestigt Wirbel oder Ösenhaken fest an der Schnur, indem das Ende mehrfach um die stehende Schnur gewickelt und durch die Schlaufe direkt über der Öse zurückgeführt wird. Typisch ist die feste Anbindung unmittelbar an der Öse ohne offene Bewegungsschlaufe.",
+            "q": [
+              "B4.7"
+            ]
+          },
+          {
+            "label": "Rapalaknoten mit offener Schlaufe",
+            "text": "Der Rapalaknoten bildet mithilfe eines vorgelegten Überhandknotens und mehrfacher Wicklungen um die Hauptschnur eine stehende, offene Schlaufe vor der Köderöse. Dadurch können Kunstköder wie Wobbler frei spielen, was im Bild an der weiten Ösenschlaufe unterhalb der Wicklungen erkennbar ist.",
+            "q": [
+              "B4.3"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

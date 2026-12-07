@@ -1,0 +1,2259 @@
+{
+  "Allgemeine Fischkunde (AFk)::1": {
+    "richtige_antwort": "c",
+    "erklaerung": "Bei der Äsche besitzen die Männchen (Milchner) eine deutlich größere, segelartig nach hinten verlängerte und farbenprächtigere Rückenflosse – die sogenannte Äschenfahne – als die Weibchen. Schuppenfärbung und Schuppenreihen erlauben keine sichere Geschlechtsbestimmung."
+  },
+  "Allgemeine Fischkunde (AFk)::2": {
+    "richtige_antwort": "c",
+    "erklaerung": "Warmes Wasser speichert physikalisch weniger Sauerstoff, und in nährstoffreichen (eutrophen), flachen Stillgewässern zehren nachts lebende Pflanzen sowie der bakterielle Abbau abgestorbener Algen den Sauerstoff schnell auf. Tiefe mesotrophe Seen und turbulente, nährstoffarme Fließgewässer sind dagegen deutlich besser mit Sauerstoff versorgt."
+  },
+  "Allgemeine Fischkunde (AFk)::3": {
+    "richtige_antwort": "b",
+    "erklaerung": "Im Jungfischstadium fließt der größte Teil der aufgenommenen Energie direkt in den Körperaufbau, sodass die relative Gewichtszunahme dort am höchsten ist. Mit zunehmendem Alter verlangsamt sich das Wachstum, da mehr Energie für Erhaltung und Fortpflanzung verbraucht wird."
+  },
+  "Allgemeine Fischkunde (AFk)::4": {
+    "richtige_antwort": "a",
+    "erklaerung": "Die dunkle Oberseite verschmilzt von oben gesehen mit dem Gewässergrund, während die helle Unterseite von unten kaum gegen den hellen Himmel auffällt (Konterschattierung). Diese Tarnung schützt vor Fressfeinden und hilft Räubern beim Anschleichen; der Wärmeaufnahme dient sie nicht."
+  },
+  "Allgemeine Fischkunde (AFk)::5": {
+    "richtige_antwort": "a",
+    "erklaerung": "Zement-, Beton- und Baukalkwässer sind stark alkalisch (erhöhen den pH-Wert massiv) und verätzen dadurch das empfindliche Kiemengewebe sowie die schützende Schleimhaut der Fische. Die Gefahr liegt also in der chemischen Ätzwirkung und nicht im Aushärten oder einer reinen Wassertrübung."
+  },
+  "Allgemeine Fischkunde (AFk)::6": {
+    "richtige_antwort": "c",
+    "erklaerung": "Als wechselwarme (poikilotherme) Tiere können Fische ihre Körpertemperatur nicht selbst regulieren, sondern gleichen sie der jeweiligen Wassertemperatur an. Steigt oder fällt diese, verändern sich auch Stoffwechselaktivität und Sauerstoffbedarf entsprechend."
+  },
+  "Allgemeine Fischkunde (AFk)::7": {
+    "richtige_antwort": "c",
+    "erklaerung": "Verliert ein Fisch Schuppen, bildet die Lederhaut an diesen Stellen neue sogenannte Ersatzschuppen nach. Diese regenerierten Schuppen besitzen allerdings keine Jahresringe mehr und eignen sich daher nicht zur Altersbestimmung."
+  },
+  "Allgemeine Fischkunde (AFk)::8": {
+    "richtige_antwort": "a",
+    "erklaerung": "Der Erreger der Krebspest verläuft für einheimische Großkrebse wie Edel- oder Steinkrebs fast immer tödlich, während eingeschleppte nordamerikanische Arten dagegen immun sind. Daher deutet ein Massen- bzw. Totalsterben gezielt der heimischen Krebse auf diese Seuche hin."
+  },
+  "Allgemeine Fischkunde (AFk)::9": {
+    "richtige_antwort": "a",
+    "erklaerung": "Eine schlanke Spindelform verrät etwa starke Strömung oder Ausdauerschwimmen, eine hochrückige Form ruhigere Gewässer, und die Leibesfülle zeigt den Ernährungszustand an. Das genaue Alter, das bevorzugte Futter oder immer auch das Geschlecht lassen sich allein daraus nicht ableiten."
+  },
+  "Allgemeine Fischkunde (AFk)::11": {
+    "richtige_antwort": "b",
+    "erklaerung": "Nach ihrem Aufstieg ins Süßwasser verbringen Aale mehrere Jahre fressend und wachsend als sogenannte Gelbaale, benannt nach ihrer gelblichen Bauchfärbung. Glasaale sind die an der Küste ankommenden Jungtiere, während abwandernde Laichaale als Blankaale bezeichnet werden."
+  },
+  "Allgemeine Fischkunde (AFk)::12": {
+    "richtige_antwort": "c",
+    "erklaerung": "Wenn die jungen Aale nach ihrer Drift über den Atlantik die europäischen Küsten erreichen, verwandeln sie sich in schlanke, noch unpigmentierte und daher durchsichtige Glasaale. Erst im Süßwasser färben sie sich dunkel und werden zu Gelbaalen."
+  },
+  "Allgemeine Fischkunde (AFk)::13": {
+    "richtige_antwort": "a",
+    "erklaerung": "Beim Gründeln durchsuchen bodenorientierte Fische wie Karpfen, Brassen oder Gründlinge das Sediment am Gewässergrund nach fressbaren Kleintieren. Mit dem Ablaichen oder einer Schwarmbildung zum Schutz hat dieser Begriff nichts zu tun."
+  },
+  "Allgemeine Fischkunde (AFk)::14": {
+    "richtige_antwort": "b",
+    "erklaerung": "Die frisch in der Sargassosee geschlüpften Aallarven (Leptocephalus) sind flach und blattförmig geformt und driften über Jahre mit dem Golfstrom Richtung Europa. Erst vor den Küsten wandeln sie sich in durchsichtige Glasaale um."
+  },
+  "Allgemeine Fischkunde (AFk)::15": {
+    "richtige_antwort": "a",
+    "erklaerung": "Der Laichausschlag ist eine hormonell bedingte, vorübergehende Verhornung der Oberhaut (vor allem bei Milchnern vieler Karpfenartiger), die beim Laichakt als Reiz- und Reibungshilfe dient. Es handelt sich weder um eine Krankheit noch um befallenen Rogen."
+  },
+  "Allgemeine Fischkunde (AFk)::16": {
+    "richtige_antwort": "b",
+    "erklaerung": "Kieslaicher wie Forellen oder Lachse schlagen mit der Schwanzflosse aktiv eine Vertiefung in das kiesige Bachbett, legen dort ihre Eier ab und decken sie wieder zu. Bloße natürliche Senken oder gemeinsame Laichplätze anderer Arten bezeichnet man nicht als Laichgrube."
+  },
+  "Allgemeine Fischkunde (AFk)::17": {
+    "richtige_antwort": "b",
+    "erklaerung": "Während der Laichzeit entwickeln männliche Salmoniden (wie Lachs oder Forelle) eine knorpelige, hakenförmige Verlängerung des Unterkiefers, die bei Rivalenkämpfen eingesetzt wird. Bei Karpfenartigen tritt dieses Merkmal nicht auf."
+  },
+  "Allgemeine Fischkunde (AFk)::18": {
+    "richtige_antwort": "a",
+    "erklaerung": "Unter Laichnestern versteht man sowohl von Fischen selbst gebaute Nester (z. B. beim Stichling) als auch vom Menschen ausgebrachte Laichhilfen (etwa für Zander). Rein natürliche Laichplätze ohne Nestbau fallen nicht unter diesen Begriff."
+  },
+  "Allgemeine Fischkunde (AFk)::19": {
+    "richtige_antwort": "b",
+    "erklaerung": "In der Fischereikunde heißt das geschlechtsreife männliche Tier Milchner – abgeleitet von seiner weißlichen Samenflüssigkeit („Milch“). Das geschlechtsreife Weibchen nennt man Rogner."
+  },
+  "Allgemeine Fischkunde (AFk)::20": {
+    "richtige_antwort": "c",
+    "erklaerung": "Als Rogen bezeichnet man die Eier bzw. die reifen Eierstöcke des weiblichen Fisches (Rogner). Die männlichen Geschlechtsprodukte heißen dagegen Milch."
+  },
+  "Allgemeine Fischkunde (AFk)::22": {
+    "richtige_antwort": "a",
+    "erklaerung": "Wanderfischarten legen gezielt lange Strecken zwischen ihren Fress- und Laichgebieten zurück (z. B. Lachs vom Meer ins Süßwasser oder Aal umgekehrt). Normale Ortswechsel bei der täglichen Nahrungssuche machen noch keine Wanderfischart aus."
+  },
+  "Allgemeine Fischkunde (AFk)::23": {
+    "richtige_antwort": "b",
+    "erklaerung": "Bei gesunden Fischen ist die Leber fest und rötlich-braun, während die entlang der Wirbelsäule liegende Niere eine dunkelrote Färbung aufweist. Abweichende helle oder gelbliche Verfärbungen deuten oft auf Erkrankungen oder Organschäden hin (mit wenigen Ausnahmen wie der hellen Leber bei Hecht, Quappe und Dorsch)."
+  },
+  "Allgemeine Fischkunde (AFk)::24": {
+    "richtige_antwort": "b",
+    "erklaerung": "Da die Produktion von Spermien deutlich weniger Körpermasse und Energie erfordert als die Bildung von dotterreichem Rogen, erreichen Milchner bei den meisten Fischarten die Geschlechtsreife früher als Rogner."
+  },
+  "Allgemeine Fischkunde (AFk)::25": {
+    "richtige_antwort": "c",
+    "erklaerung": "Fische nehmen Helligkeit und Farbe ihrer Umgebung über die Augen wahr und passen ihre Hautpigmente über Gehirn und Nerven gezielt dem Gewässergrund an. Eine Verringerung von Flossen- oder Atembewegungen erzeugt keine farbliche Tarnung."
+  },
+  "Allgemeine Fischkunde (AFk)::26": {
+    "richtige_antwort": "c",
+    "erklaerung": "Die Stützelemente der Fischflossen teilt man anatomisch in harte, ungeteilte Stachelstrahlen (Hartstrahlen) und biegsame, gegliederte Weichstrahlen (Gliederstrahlen) ein. Diese Unterscheidung ist ein wichtiges Bestimmungsmerkmal, etwa zur Abgrenzung von Barsch- und Karpfenartigen."
+  },
+  "Allgemeine Fischkunde (AFk)::27": {
+    "richtige_antwort": "a",
+    "erklaerung": "Die paarigen Brustflossen sitzen hinter den Kiemendeckeln und dienen in erster Linie dem Steuern, Bremsen und Halten des Gleichgewichts. Für die Beschleunigung sorgt vor allem die Schwanzflosse, für die Kippsicherheit die Rückenflosse."
+  },
+  "Allgemeine Fischkunde (AFk)::28": {
+    "richtige_antwort": "c",
+    "erklaerung": "Die unpaarige Rückenflosse wirkt wie ein Schiffskiel und stabilisiert die aufrechte Körperhaltung gegen seitliches Rollen. Steuerung und Vortrieb übernehmen vorrangig die Brust- bzw. Schwanzflosse."
+  },
+  "Allgemeine Fischkunde (AFk)::29": {
+    "richtige_antwort": "a",
+    "erklaerung": "Durch kräftige Seitwärtsschläge liefert die Schwanzflosse gemeinsam mit der Schwanzmuskulatur den Hauptantrieb für die Vorwärtsbewegung. Brust- und Rückenflosse sind dagegen vor allem für Steuerung und Stabilisierung zuständig."
+  },
+  "Allgemeine Fischkunde (AFk)::30": {
+    "richtige_antwort": "b",
+    "erklaerung": "Sinkt beim schnellen Aufstieg der äußere Wasserdruck, dehnt sich das Gas in der Schwimmblase entsprechend aus. Besonders Barschartige ohne Verbindungsgang zum Darm können diesen Überdruck nicht rasch abbauen, sodass die Schwimmblase stark anschwillt oder sogar hervortreten kann."
+  },
+  "Allgemeine Fischkunde (AFk)::31": {
+    "richtige_antwort": "a",
+    "erklaerung": "Der Wels besitzt auf den Kiefern breite Bänder aus zahlreichen kleinen, nach hinten gerichteten Hechelzähnen (Bürstenzähnen), um schlüpfrige Beute festzuhalten. Hundszähne sind typisch für Zander oder Hecht, Schlundzähne für Karpfenartige."
+  },
+  "Allgemeine Fischkunde (AFk)::32": {
+    "richtige_antwort": "b",
+    "erklaerung": "Typisch für den Zander sind ausgeprägte, spitze Fang- bzw. Hundszähne im Kiefer, mit denen er Beutefische packt. Hechelzähne besitzt dagegen der Wels, Schlundzähne haben die Karpfenartigen."
+  },
+  "Allgemeine Fischkunde (AFk)::33": {
+    "richtige_antwort": "b",
+    "erklaerung": "Karpfenartige (Cypriniden) haben ein völlig zahnloses Maul und zerkleinern ihre Nahrung erst im Rachen mithilfe spezieller Schlundzähne gegen eine harte Kauplatte. Kiefer mit Hunde- oder Hechelzähnen fehlen ihnen."
+  },
+  "Allgemeine Fischkunde (AFk)::34": {
+    "richtige_antwort": "a",
+    "erklaerung": "Der aus Nordamerika eingeschleppte Kamber- und der Signalkrebs sind selbst weitgehend immun gegen die Krebspest, tragen den Erreger aber weiter und vernichten dadurch heimische Bestände. Edel- und Steinkrebs sind die einheimischen, gefährdeten Arten."
+  },
+  "Allgemeine Fischkunde (AFk)::35": {
+    "richtige_antwort": "b",
+    "erklaerung": "Die Larven (Glochidien) der heimischen Großmuscheln – Bach-, Fluss- und Teichmuschel – heften sich vorübergehend an Kiemen oder Flossen von Wirtsfischen, um sich zu entwickeln und im Gewässer auszubreiten. Die übrigen genannten Muschelarten benötigen diesen Zwischenwirt nicht."
+  },
+  "Allgemeine Fischkunde (AFk)::36": {
+    "richtige_antwort": "c",
+    "erklaerung": "Im Gegensatz zu Säugetieren wachsen Fische prinzipiell ihr ganzes Leben lang weiter, allerdings nimmt die Wachstumsgeschwindigkeit im höheren Alter deutlich ab. Eine feste jährliche Rate von fünf Prozent oder schnelleres Wachstum alter Fische trifft nicht zu."
+  },
+  "Allgemeine Fischkunde (AFk)::37": {
+    "richtige_antwort": "b",
+    "erklaerung": "Die aus Ostasien eingeschleppte Wollhandkrabbe unternimmt ausgeprägte Massenwanderungen zwischen den Flüssen, in denen sie heranwächst, und den Küsten- bzw. Brackwasserbereichen zur Fortpflanzung. Kamberkrebs und Asiatische Strandkrabbe zeigen keine derartigen Massenwanderungen in Fließgewässern."
+  },
+  "Allgemeine Fischkunde (AFk)::39": {
+    "richtige_antwort": "c",
+    "erklaerung": "Eine starke organische Belastung (z. B. durch Abwässer oder Überdüngung) erhöht die Keimdichte im Wasser und schwächt die Fische durch Sauerstoffzehrung, was bakterielle Infektionen fördert. Viel Sauerstoff wirkt dagegen vorbeugend, und starker Lichteinfall ist kein typischer Infektionsauslöser."
+  },
+  "Allgemeine Fischkunde (AFk)::40": {
+    "richtige_antwort": "a",
+    "erklaerung": "Der Rogen der Barbe enthält zur Laichzeit Giftstoffe, die beim Menschen nach dem Verzehr schwere Magen-Darm-Beschwerden („Barbencholera“) auslösen können. Bei Hasel und Nase ist der Rogen nicht giftig."
+  },
+  "Allgemeine Fischkunde (AFk)::41": {
+    "richtige_antwort": "a",
+    "erklaerung": "Der Wels (Waller) besitzt eine völlig nackte, schleimige Haut ohne Schuppen. Aal und Quappe haben dagegen winzige, tief in der Haut sitzende Rundschuppen, die mit bloßem Auge kaum auffallen."
+  },
+  "Allgemeine Fischkunde (AFk)::43": {
+    "richtige_antwort": "b",
+    "erklaerung": "Alle in Deutschland heimischen Forellenartigen (Salmoniden) besitzen zwischen Rücken- und Schwanzflosse eine kleine, strahlenlose Fettflosse. Karpfenartige und Barschartige weisen dieses Erkennungsmerkmal nicht auf."
+  },
+  "Allgemeine Fischkunde (AFk)::44": {
+    "richtige_antwort": "a",
+    "erklaerung": "Die heimischen Barschartigen (wie Flussbarsch, Zander und Kaulbarsch) sind leicht an den spitzen Hart- bzw. Stachelstrahlen im vorderen Teil ihrer Rückenflosse zu erkennen. Karpfen- und Forellenartige haben ausschließlich weiche Flossenstrahlen."
+  },
+  "Allgemeine Fischkunde (AFk)::45": {
+    "richtige_antwort": "c",
+    "erklaerung": "Karpfenartige besitzen keinen echten Magen mit Säureverdauung; die von den Schlundzähnen zerkleinerte Nahrung wandert direkt über die Speiseröhre in den Darm. Barsch- und Forellenartige verfügen als überwiegende Räuber über einen ausgeprägten Magen."
+  },
+  "Allgemeine Fischkunde (AFk)::46": {
+    "richtige_antwort": "a",
+    "erklaerung": "Bei Zander, Wels und Dreistachligem Stichling betreiben die Männchen Brutpflege, indem sie das Gelege bewachen und fächeln. Die übrigen genannten Arten wie Karpfen, Hecht oder Rotauge überlassen ihre Eier ohne Schutz sich selbst."
+  },
+  "Allgemeine Fischkunde (AFk)::47": {
+    "richtige_antwort": "c",
+    "erklaerung": "Abweichend von der üblichen rotbraunen Leberfärbung haben Hecht, Quappe und Dorsch durch einen hohen Fettgehalt eine auffällig helle, weißlich-gelbe bis cremefarbene Leber. Bei den anderen genannten Arten ist die Leber normal rötlich-braun."
+  },
+  "Allgemeine Fischkunde (AFk)::48": {
+    "richtige_antwort": "b",
+    "erklaerung": "Zur Familie der Dorschartigen (Gadidae) zählt neben den Meeresfischen Köhler und Wittling auch die Quappe als einziger reiner Süßwasservertreter. Die anderen Gruppen gehören zu den Barsch- bzw. Schmerlenartigen."
+  },
+  "Allgemeine Fischkunde (AFk)::49": {
+    "richtige_antwort": "b",
+    "erklaerung": "Auch Kleinfischarten wie Strömer, Moderlieschen und Bitterling gehören biologisch zur Familie der Karpfenartigen (Cypriniden), erkennbar an Schlundzähnen und fehlendem Magen. Hecht, Wels, Aal und die Barschartigen zählen zu anderen Fischfamilien."
+  },
+  "Allgemeine Fischkunde (AFk)::50": {
+    "richtige_antwort": "b",
+    "erklaerung": "Schlammpeitzger und Steinbeißer gehören neben der Bachschmerle zur Familie der Schmerlenartigen (Cobitiden), die bodennah leben und mehrere Barteln tragen. Strömer, Moderlieschen und Bitterling sind Karpfenartige; Zander, Fluss- und Kaulbarsch sind Barschartige."
+  },
+  "Allgemeine Fischkunde (AFk)::51": {
+    "richtige_antwort": "b",
+    "erklaerung": "Plattfische wie Flunder, Scholle oder Steinbutt haben einen stark abgeflachten Körper und liegen am Gewässergrund auf einer Körperseite. Barsch- und Forellenartige besitzen einen spindel- bzw. seitlich leicht zusammengedrückten Körper."
+  },
+  "Allgemeine Fischkunde (AFk)::52": {
+    "richtige_antwort": "b",
+    "erklaerung": "Hochrückige, seitlich abgeflachte Körper (z. B. bei Brasse oder Karpfen) ermöglichen in stehenden oder langsam fließenden Gewässern hohe Wendigkeit zwischen Pflanzen. Fische in starker Strömung brauchen dagegen einen strömungsgünstigen, schlanken Körper."
+  },
+  "Allgemeine Fischkunde (AFk)::53": {
+    "richtige_antwort": "c",
+    "erklaerung": "Ein spindel- oder torpedoförmiger Körper (z. B. bei Forelle, Lachs oder Barbe) minimiert den Wasserwiderstand und ist ideal für starke Strömungen oder weite Wanderungen. Reine Stillwasserarten sind häufiger hochrückig gebaut."
+  },
+  "Allgemeine Fischkunde (AFk)::54": {
+    "richtige_antwort": "a",
+    "erklaerung": "Barschartige wie Flussbarsch, Kaulbarsch und Zander besitzen Kammschuppen mit feinen Zähnchen am Hinterrand, wodurch sich ihre Haut rau anfühlt. Hecht, Rapfen, Nase, Barbe und Hasel haben glatte Rundschuppen."
+  },
+  "Allgemeine Fischkunde (AFk)::55": {
+    "richtige_antwort": "c",
+    "erklaerung": "Rundschuppen mit glattem Hinterrand sind typisch für Karpfenartige wie Rotauge und Brasse sowie für den Hecht. Barschartige besitzen raue Kammschuppen, während der Wels völlig schuppenlos ist."
+  },
+  "Allgemeine Fischkunde (AFk)::56": {
+    "richtige_antwort": "a",
+    "erklaerung": "Störartige zählen zu den urtümlichen Knochenfischen und tragen dicke, schmelzüberzogene Knochenplatten – sogenannte Schmelz- oder Ganoidschuppen. Karpfen- und Barschartige besitzen dagegen dünne Rund- bzw. Kammschuppen."
+  },
+  "Allgemeine Fischkunde (AFk)::57": {
+    "richtige_antwort": "b",
+    "erklaerung": "Maränenartige (Felchen) sind typische Freiwasserbewohner (Pelagialfische) tiefer Seen, die dort im offenen Wasser Plankton fressen. Karpfenartige und Aale halten sich dagegen überwiegend in Ufernähe oder am Gewässergrund auf."
+  },
+  "Allgemeine Fischkunde (AFk)::58": {
+    "richtige_antwort": "b",
+    "erklaerung": "Felchen, Hering und Dorsch geben ihre Geschlechtsprodukte ins freie Wasser ab, wo die Eier schweben oder absinken. Hecht, Karpfen und Rotfeder kleben den Laich an Pflanzen, während Lachs, Bachforelle und Neunauge in Kiesgruben ablaichen."
+  },
+  "Allgemeine Fischkunde (AFk)::60": {
+    "richtige_antwort": "a",
+    "erklaerung": "Krautlaicher wie Hecht, Karpfen und Rotfeder heften ihre klebrigen Eier an untergetauchte Wasserpflanzen in flachen, pflanzenreichen Zonen. Barbe, Nase, Lachs und Forelle sind Kieslaicher; der Aal laicht im Meer."
+  },
+  "Allgemeine Fischkunde (AFk)::61": {
+    "richtige_antwort": "a",
+    "erklaerung": "Steinbeißer und Schlammpeitzger können bei Sauerstoffmangel Luft an der Oberfläche schlucken und den Sauerstoff über ihre stark durchblutete Darmwand aufnehmen. Hecht, Rapfen, Wels und Aal beherrschen diese Darmatmung nicht."
+  },
+  "Allgemeine Fischkunde (AFk)::62": {
+    "richtige_antwort": "b",
+    "erklaerung": "Bei frisch geschlüpfter Fischbrut sind die Kiemen noch nicht voll funktionsfähig, weshalb der Gasaustausch über die dünne Haut erfolgt; auch der Aal nutzt bei feuchten Landgängen zeitweise die Hautatmung. Erwachsene Fische der meisten Arten atmen fast ausschließlich über Kiemen."
+  },
+  "Allgemeine Fischkunde (AFk)::63": {
+    "richtige_antwort": "c",
+    "erklaerung": "Anadrome Wanderfische wie Lachs, Maifisch und Flussneunauge wachsen im Meer heran und wandern zur Fortpflanzung flussaufwärts ins Süßwasser. Der Aal wandert umgekehrt (katadrom) zum Laichen ins Meer; Barbe, Nase und Quappe bleiben im Süßwasser."
+  },
+  "Allgemeine Fischkunde (AFk)::64": {
+    "richtige_antwort": "b",
+    "erklaerung": "Potamodrome Arten wie Barbe, Nase und Quappe legen ihre weiten Laichwanderungen vollständig innerhalb von Flusssystemen im Süßwasser zurück. Lachs, Maifisch und Flussneunauge wandern dagegen vom Meer ins Süßwasser (anadrom), der Aal umgekehrt."
+  },
+  "Allgemeine Fischkunde (AFk)::65": {
+    "richtige_antwort": "a",
+    "erklaerung": "Die meisten heimischen Karpfenartigen (Cypriniden) benötigen höhere Wassertemperaturen für die Eiablage und laichen daher im späten Frühjahr bis Sommer. Lachsartige laichen meist im Herbst/Winter, Barschartige überwiegend im Frühjahr."
+  },
+  "Allgemeine Fischkunde (AFk)::66": {
+    "richtige_antwort": "c",
+    "erklaerung": "Lachsartige (Salmoniden) bevorzugen für die Eientwicklung kaltes, besonders sauerstoffreiches Wasser und laichen deshalb überwiegend im Herbst und Winter (mit Ausnahme von Äsche und Regenbogenforelle im Frühjahr). Karpfen- und Barschartige benötigen wärmeres Wasser."
+  },
+  "Allgemeine Fischkunde (AFk)::67": {
+    "richtige_antwort": "b",
+    "erklaerung": "Anatomisch unterscheidet man bei Fischen paarige Flossen (Brust- und Bauchflossen) von den unpaarigen Flossen in der Körpermittelebene (Rücken-, Fett-, Schwanz- und Afterflosse). Die anderen genannten Einteilungen sind fachlich nicht gebräuchlich."
+  },
+  "Allgemeine Fischkunde (AFk)::68": {
+    "richtige_antwort": "b",
+    "erklaerung": "Feine Lehm- und Tonpartikel können sich auf den feinen Kiemenblättchen ablagern, sie verschleimen und so die lebenswichtige Sauerstoffaufnahme stark behindern. Eine Beeinträchtigung von Sicht oder Geruchssinn ist dagegen nicht die unmittelbare Hauptgefahr."
+  },
+  "Allgemeine Fischkunde (AFk)::69": {
+    "richtige_antwort": "c",
+    "erklaerung": "Barteln tragen zahlreiche Geschmacks- und Tastknospen und helfen vor allem grundnahen oder dämmerungsaktiven Fischen beim Aufspüren von Nahrung. Strömungs- und Druckreize werden nicht über die Barteln, sondern über das Seitenlinienorgan wahrgenommen."
+  },
+  "Allgemeine Fischkunde (AFk)::70": {
+    "richtige_antwort": "b",
+    "erklaerung": "Die stark durchbluteten Kiemenblättchen sind das Atmungsorgan des Fisches, über das Sauerstoff aus dem Wasser ins Blut aufgenommen und Kohlendioxid abgegeben wird. Nahrungsaufnahme und Geruchssinn erfolgen über Maul bzw. Riechgruben."
+  },
+  "Allgemeine Fischkunde (AFk)::71": {
+    "richtige_antwort": "b",
+    "erklaerung": "Das Blut des Fisches transportiert vor allem Atemgase (Sauerstoff von den Kiemen ins Gewebe und Kohlendioxid zurück) sowie Nährstoffe. Da Fische wechselwarm sind, dient es nicht einer körpereigenen Wärmeverteilung."
+  },
+  "Allgemeine Fischkunde (AFk)::72": {
+    "richtige_antwort": "a",
+    "erklaerung": "Entlang der Körperseiten liegen in einem Hautkanal Sinneszellen, die feinste Wasserbewegungen, Strömungen und Druckwellen registrieren („Ferntastsinn“). Schmecken und Hören erfolgen über Maul/Barteln bzw. das Innenohr."
+  },
+  "Allgemeine Fischkunde (AFk)::73": {
+    "richtige_antwort": "a",
+    "erklaerung": "Nach dem Schlupf besitzt die Fischlarve noch keinen voll funktionsfähigen Verdauungstrakt und ernährt sich in den ersten Tagen bis Wochen von den Reserven im Dottersack. Dieser erfüllt somit eine lebenswichtige Versorgungsfunktion und ist kein nutzloses Rudiment."
+  },
+  "Allgemeine Fischkunde (AFk)::74": {
+    "richtige_antwort": "a",
+    "erklaerung": "Bei starkem Sauerstoffmangel oder vorübergehendem Austrocknen schlucken Spezialisten wie der Schlammpeitzger Luft und nehmen Sauerstoff über die Darmwand auf, um zu überleben. Mit der Schwimmblase oder der Verdauung von Nahrung hat dies nichts zu tun."
+  },
+  "Allgemeine Fischkunde (AFk)::75": {
+    "richtige_antwort": "b",
+    "erklaerung": "Die Schleimhaut bildet eine Schutzbarriere gegen Bakterien, Pilze sowie Parasiten und verringert gleichzeitig den Reibungswiderstand beim Schwimmen. Sie ist lebenswichtig und sondert bei heimischen Fischen kein Abwehrgift gegen Fressfeinde ab."
+  },
+  "Allgemeine Fischkunde (AFk)::76": {
+    "richtige_antwort": "a",
+    "erklaerung": "Im Maul des Hechtes sitzen nicht nur spitze Fangzähne am Unterkiefer, sondern auch zahlreiche scharfe, nach hinten gerichtete Zähne an Gaumen und Kiemenbögen, die leicht zu Rissverletzungen führen. Giftiges Blut besitzt der Hecht nicht."
+  },
+  "Allgemeine Fischkunde (AFk)::78": {
+    "richtige_antwort": "c",
+    "erklaerung": "Obwohl Rapfen und Döbel zur Familie der Karpfenartigen zählen, stellen sie sich mit zunehmender Größe stark auf Fischnahrung um und leben räuberisch. Nase und Schleie bleiben Friedfische; Hecht und Zander gehören nicht zu den Karpfenartigen."
+  },
+  "Allgemeine Fischkunde (AFk)::79": {
+    "richtige_antwort": "a",
+    "erklaerung": "Bei der Schwarzfleckenkrankheit kapselt der Fisch eingedrungene Saugwurmlarven in der Haut und den Flossen ein und umgibt sie mit dunklen Pigmenten, was als schwarze Punkte sichtbar wird. Lose weiße Pünktchen deuten hingegen auf die Weißpünktchenkrankheit (Ichthyo) hin."
+  },
+  "Allgemeine Fischkunde (AFk)::80": {
+    "richtige_antwort": "b",
+    "erklaerung": "Die bakterielle Furunkulose verursacht typische, oft blutige Beulen und Geschwüre unter der Haut und in der Muskulatur. Weiße pelzige Beläge sprechen für Verpilzungen, ein aufgedunsener Bauch eher für Bauchwassersucht."
+  },
+  "Allgemeine Fischkunde (AFk)::81": {
+    "richtige_antwort": "b",
+    "erklaerung": "Bei einer KHV-Infektion zeigen Karpfen typischerweise eingesunkene Augen sowie rötlich-gelbliche bis weißliche Flecken (Nekrosen) auf den Kiemen. Ein aufgedunsener Bauch weist eher auf Bauchwassersucht hin, Drehbewegungen auf die Drehkrankheit der Salmoniden."
+  },
+  "Allgemeine Fischkunde (AFk)::82": {
+    "richtige_antwort": "b",
+    "erklaerung": "Fische, die ihre Nahrung im freien Wasser erbeuten (z. B. Forelle, Rotauge, Hecht), haben ein gerade nach vorn gerichtetes, endständiges Maul. Ober- und unterständige Mäuler sind Spezialisierungen für die Oberfläche bzw. den Grund."
+  },
+  "Allgemeine Fischkunde (AFk)::83": {
+    "richtige_antwort": "a",
+    "erklaerung": "Ein nach unten gerichtetes, unterständiges Maul erleichtert es Bodenfressern wie Barbe, Nase oder Brasse, Nahrung und Aufwuchs direkt vom Gewässergrund aufzunehmen. Für das Fressen an der Oberfläche oder im Freiwasser wäre es ungeeignet."
+  },
+  "Allgemeine Fischkunde (AFk)::84": {
+    "richtige_antwort": "a",
+    "erklaerung": "Arten wie Ukelei oder Rapfen besitzen ein nach oben gerichtetes, oberständiges Maul, um Anflugnahrung oder Beute unmittelbar unter der Wasseroberfläche aufzunehmen. Grundfresser haben dagegen ein unterständiges Maul."
+  },
+  "Allgemeine Fischkunde (AFk)::85": {
+    "richtige_antwort": "a",
+    "erklaerung": "Körbchen-, Zebra- (Dreikant-) und Quaggamuschel sind gebietsfremde, eingeschleppte Arten (Neozoen), die heimische Bestände verdrängen können. Bach-, Fluss- und Teichmuschel sind heimische Süßwassermuscheln, die übrigen sind heimische Meeresmuscheln."
+  },
+  "Allgemeine Fischkunde (AFk)::86": {
+    "richtige_antwort": "b",
+    "erklaerung": "Beim Durchwühlen des Gewässerbodens fressen Fische bodenbewohnende wirbellose Kleintiere wie Muscheln, Schnecken, Krebse und Insektenlarven. Fische oder anfliegende Insekten von der Oberfläche werden beim Gründeln nicht aufgenommen."
+  },
+  "Allgemeine Fischkunde (AFk)::87": {
+    "richtige_antwort": "c",
+    "erklaerung": "Bei akutem Sauerstoffmangel ringen Fische bis zuletzt nach Atemwasser, weshalb sie häufig mit weit aufstehendem Maul und abgespreizten Kiemendeckeln verenden. Pilzinfektionen oder Hunger verursachen diese typische Erstickungshaltung nicht."
+  },
+  "Allgemeine Fischkunde (AFk)::88": {
+    "richtige_antwort": "c",
+    "erklaerung": "Muscheln filtern große Mengen Wasser, um Schwebstoffe und Plankton als Nahrung aufzunehmen, und reinigen das Gewässer dadurch biologisch. Eine Durchlüftung des Substrats oder Entkalkung ist nicht ihre primäre ökologische Leistung."
+  },
+  "Allgemeine Fischkunde (AFk)::89": {
+    "richtige_antwort": "b",
+    "erklaerung": "In warmen, windstillen Nächten fehlt der Sauerstoffeintrag durch Windbewegung, während üppige Wasserpflanzen im Dunkeln keinen Sauerstoff produzieren, sondern selbst viel davon veratmen. Kälte und Wind erhöhen dagegen Sauerstoffgehalt und Durchmischung."
+  },
+  "Allgemeine Fischkunde (AFk)::90": {
+    "richtige_antwort": "a",
+    "erklaerung": "Der Hecht ist ein typischer Lauerjäger, der regungslos in Deckung (z. B. im Kraut) steht und vorbeischwimmende Beute blitzschnell überfällt. Er gründelt nicht am Boden und frisst nicht ausschließlich an der Oberfläche."
+  },
+  "Allgemeine Fischkunde (AFk)::91": {
+    "richtige_antwort": "a",
+    "erklaerung": "Karpfen tragen am Maul deutlich sichtbare vier Barteln, während die ansonsten recht ähnliche Karausche keinerlei Barteln besitzt. Färbung und Schuppenreihen sind zur Unterscheidung deutlich weniger eindeutig bzw. variabler."
+  },
+  "Allgemeine Fischkunde (AFk)::92": {
+    "richtige_antwort": "a",
+    "erklaerung": "Eingeschleppte Schwarzmeergrundeln lassen sich sicher an ihren zu einer trichterförmigen Saugscheibe verwachsenen Bauchflossen erkennen; bei der heimischen Koppe sind die Bauchflossen getrennt. Färbung und Größe variieren je nach Standort und Alter zu stark."
+  },
+  "Allgemeine Fischkunde (AFk)::93": {
+    "richtige_antwort": "a",
+    "erklaerung": "Durch wechselndes Sommer- und Winterwachstum entstehen auf Fischschuppen (sowie Otolithen und Kiemendeckeln) konzentrische Jahresringe, anhand derer sich das Alter ablesen lässt. Die Zahl der Flossenstrahlen oder Seitenlinienschuppen dient der Artbestimmung."
+  },
+  "Allgemeine Fischkunde (AFk)::94": {
+    "richtige_antwort": "c",
+    "erklaerung": "Ein gesunder Fisch reagiert auf Störungen mit sofortiger Flucht; Apathie, Stehen im Flachwasser oder fehlender Fluchtreflex weisen deutlich auf eine Erkrankung oder starke Schwächung hin. Sofortige Flucht ist dagegen ein normales Gesundheitszeichen."
+  },
+  "Allgemeine Fischkunde (AFk)::95": {
+    "richtige_antwort": "b",
+    "erklaerung": "Bei akutem Sauerstoffmangel suchen Fische die oberste, noch etwas sauerstoffreichere Wasserschicht auf und schnappen dort direkt an der Oberfläche nach Luft (Notatmung). Ein Rückzug an den meist noch sauerstoffärmeren Grund erfolgt dabei nicht."
+  },
+  "Allgemeine Fischkunde (AFk)::96": {
+    "richtige_antwort": "c",
+    "erklaerung": "Da sich die Körpertemperatur wechselwarmer Fische dem Wasser angleicht, kurbelt Wärme den Stoffwechsel an und lässt den Sauerstoffbedarf steigen – während warmes Wasser gleichzeitig weniger Sauerstoff lösen kann."
+  },
+  "Allgemeine Fischkunde (AFk)::97": {
+    "richtige_antwort": "b",
+    "erklaerung": "Über die Augen nimmt der Fisch Farbe und Helligkeit seines Standorts wahr; Gehirn und Nerven steuern daraufhin die Pigmentverteilung in den Farbzellen der Haut. Seitenlinie, Kiemen oder Schwimmblase sind an der Farbanpassung nicht beteiligt."
+  },
+  "Allgemeine Fischkunde (AFk)::98": {
+    "richtige_antwort": "c",
+    "erklaerung": "Durch die Lichtbrechung an der Wasseroberfläche können Fische durch das sogenannte Fischfenster auch ruhende wie bewegte Objekte außerhalb des Wassers am Ufer wahrnehmen. Deshalb sollten sich Angler am Ufer unauffällig verhalten."
+  },
+  "Allgemeine Fischkunde (AFk)::99": {
+    "richtige_antwort": "c",
+    "erklaerung": "Krankheitserreger überdauern in Transportwasser, an (auch symptomlos infizierten) Köderfischen sowie an feuchten Keschern, Stiefeln oder Angeln und können so leicht in andere Gewässer verschleppt werden. Müll oder das Zurücksetzen erschöpfter Fische überträgt keine Erreger aus fremden Beständen."
+  },
+  "Allgemeine Fischkunde (AFk)::100": {
+    "richtige_antwort": "a",
+    "erklaerung": "Da gegen die Krebspest im Gewässer keine Heilung möglich ist, schützen nur die Eindämmung invasiver Krebsarten sowie das konsequente Trocknen und Desinfizieren von Angelgerät und Stiefeln vor einer Verschleppung. Antibiotikaeinsatz oder ständiger Besatz sind unwirksam bzw. unzulässig."
+  },
+  "Allgemeine Fischkunde (AFk)::101": {
+    "richtige_antwort": "a",
+    "erklaerung": "Je nachdem, in welcher Wassertiefe ein Fisch bevorzugt frisst, unterscheidet man fachlich oberständiges (Oberfläche), endständiges (Freiwasser) und unterständiges (Gewässergrund) Maul. Die anderen Wortpaare sind keine fischereikundlichen Fachbegriffe."
+  },
+  "Allgemeine Fischkunde (AFk)::102": {
+    "richtige_antwort": "a",
+    "erklaerung": "Abwandernde Jungfische von Lachs und Meerforelle durchlaufen vor dem Übergang ins Meer eine physiologische Anpassung ans Salzwasser und färben sich silbrig – dieses Stadium heißt Smolt. Parrs sind hingegen das frühere Jugendstadium im Süßwasser mit typischer Querstreifung, während Cypriniden Karpfenfische bezeichnen."
+  },
+  "Allgemeine Fischkunde (AFk)::103": {
+    "richtige_antwort": "b",
+    "erklaerung": "Die Fischniere liegt als langgestrecktes, dunkelbraunes Organ direkt unter der Wirbelsäule entlang fast der gesamten Leibeshöhle. Im Gegensatz zu den paarigen, bohnenförmigen Nieren der Säugetiere befindet sie sich also nicht in der Kehlgegend oder direkt unter der Bauchdecke."
+  },
+  "Allgemeine Fischkunde (AFk)::104": {
+    "richtige_antwort": "b",
+    "erklaerung": "Das Fischherz sitzt weit vorn im Kehlbereich direkt unterhalb der Kiemenhöhlen. Durch diese Lage kann es das sauerstoffarme Blut auf kürzestem Weg direkt in die Kiemen zum Gasaustausch pumpen."
+  },
+  "Allgemeine Fischkunde (AFk)::105": {
+    "richtige_antwort": "a",
+    "erklaerung": "Die Gallenblase speichert die in der Leber gebildete Gallenflüssigkeit für die Fettverdauung und sitzt daher unmittelbar an der Leber. Mit der Niere oder der Schwimmblase steht sie anatomisch nicht in Verbindung."
+  },
+  "Allgemeine Fischkunde (AFk)::106": {
+    "richtige_antwort": "c",
+    "erklaerung": "Das Seitenlinienorgan dient dem Ferntastsinn und verläuft meist als deutlich sichtbare Porenreihe an beiden Körperflanken sowie in verzweigten Kanälen am Kopf. Über darin liegende Sinneszellen nehmen Fische feinste Druckwellen, Strömungen und Hindernisse wahr."
+  },
+  "Allgemeine Fischkunde (AFk)::108": {
+    "richtige_antwort": "a",
+    "erklaerung": "Als typischer Krautlaicher sucht der Hecht im zeitigen Frühjahr flache, pflanzenreiche Uferzonen oder überschwemmte Wiesen auf. Dort erwärmt sich das Wasser schneller und die klebrigen Eier haften geschützt an den Pflanzen."
+  },
+  "Allgemeine Fischkunde (AFk)::109": {
+    "richtige_antwort": "c",
+    "erklaerung": "Der Karpfen ist ein sommerlaichender Krautlaicher, der zur Eiablage Wassertemperaturen ab etwa 18–20 °C benötigt. Diese Bedingungen findet er vor allem in flachen, stark verkrauteten Uferbereichen stehender Gewässer."
+  },
+  "Allgemeine Fischkunde (AFk)::110": {
+    "richtige_antwort": "c",
+    "erklaerung": "Die Bachforelle gehört zu den Kieslaichern und schlägt ihre Laichgruben im Herbst/Winter in gut durchströmten Kiesbetten der Oberläufe. Nur dort werden die Eier während der langen Entwicklungszeit dauerhaft mit ausreichend Sauerstoff versorgt."
+  },
+  "Allgemeine Fischkunde (AFk)::111": {
+    "richtige_antwort": "a",
+    "erklaerung": "Die Barbe zählt zu den strömungsliebenden Kieslaichern der Fließgewässer. Sie legt ihre Eier auf sauberem, stark überströmtem Kiesgrund ab, während strömungsarme oder schlammige Bereiche für ihre Brut zu sauerstoffarm wären."
+  },
+  "Allgemeine Fischkunde (AFk)::112": {
+    "richtige_antwort": "a",
+    "erklaerung": "Als anadromer Wanderfisch steigt die Meerforelle aus dem Meer weit in Fließgewässer auf und laicht dort genau wie die Bachforelle auf sauberem Kiesgrund der Oberläufe. Schlammige Unterläufe oder sandige Mittelläufe bieten nicht die nötige Sauerstoffversorgung im Kieslückensystem."
+  },
+  "Allgemeine Fischkunde (AFk)::113": {
+    "richtige_antwort": "c",
+    "erklaerung": "Wie bei allen Wirbeltieren verläuft der Hauptnervenstrang (das Rückenmark) auch bei Fischen geschützt oberhalb der Wirbelkörper entlang der Wirbelsäule. Das Seitenlinienorgan bildet dagegen nur ein peripheres Sinnessystem an den Flanken."
+  },
+  "Allgemeine Fischkunde (AFk)::114": {
+    "richtige_antwort": "c",
+    "erklaerung": "Die intakte Schleimhaut bildet eine wichtige Schutzbarriere gegen Krankheitserreger im Wasser. Wird sie – etwa durch trockene Hände oder unsachgemäße Landung – verletzt, können Pilzsporen (z. B. Saprolegnia) eindringen und zu Verpilzungen führen."
+  },
+  "Allgemeine Fischkunde (AFk)::115": {
+    "richtige_antwort": "c",
+    "erklaerung": "Schadstoffeinleitungen oder natürliche Ereignisse wie akuter Sauerstoffmangel wirken unspezifisch auf das gesamte Gewässer. Daher verenden dabei meist gleichzeitig Fische unterschiedlichster Arten und Altersklassen, anders als bei artspezifischen Infektionskrankheiten."
+  },
+  "Allgemeine Fischkunde (AFk)::116": {
+    "richtige_antwort": "b",
+    "erklaerung": "Die meisten Krankheitserreger und Parasiten bei Fischen sind stark wirtsspezifisch. Bei einem krankheitsbedingten Fischsterben sind daher in der Regel nahezu ausschließlich Tiere einer einzigen Fischart betroffen."
+  },
+  "Allgemeine Fischkunde (AFk)::117": {
+    "richtige_antwort": "a",
+    "erklaerung": "Nach dem Aufzehren des Dottersacks benötigt winzige Fischbrut besonders kleine, leicht verdauliche und eiweißreiche Nahrung. Sie frisst daher zunächst vorwiegend tierisches Plankton wie Rädertierchen und Wasserflöhe, bevor sie auf größere Bodentiere wechselt."
+  },
+  "Allgemeine Fischkunde (AFk)::118": {
+    "richtige_antwort": "b",
+    "erklaerung": "Die Äsche ernährt sich als Friedfisch der Fließgewässer überwiegend von wirbellosen Tieren wie Insektenlarven und Bachflohkrebsen am Grund sowie von Anflugnahrung an der Oberfläche. Kleine Fische oder pflanzliches Plankton spielen keine wesentliche Rolle."
+  },
+  "Allgemeine Fischkunde (AFk)::119": {
+    "richtige_antwort": "c",
+    "erklaerung": "Jüngere Bachforellen fressen vorwiegend wirbellose Wasser- und Anflugnahrung wie Insektenlarven und Flohkrebse. Größere Exemplare gehen zunehmend zusätzlich auf kleinere Fische wie Koppen oder Elritzen."
+  },
+  "Allgemeine Fischkunde (AFk)::120": {
+    "richtige_antwort": "c",
+    "erklaerung": "Die Kleine Maräne lebt im Freiwasser tiefer, klarer Seen und seiht mit ihren dichten Kiemenreusendornen gezielt Kleinkrebse und anderes Zooplankton aus dem Wasser. Weder Fische noch pflanzliches Plankton bilden ihre Hauptnahrung."
+  },
+  "Allgemeine Fischkunde (AFk)::121": {
+    "richtige_antwort": "b",
+    "erklaerung": "Mit ihrer scharfkantigen, verhornten Unterlippe schabt die Nase Algen- und Kieselalgenbewuchs von Steinen am Gewässergrund ab. Kleintiere oder Fische gehören nicht zu ihrer typischen Hauptnahrung."
+  },
+  "Allgemeine Fischkunde (AFk)::122": {
+    "richtige_antwort": "c",
+    "erklaerung": "Der Dorsch ist ein gefräßiger Meeresraubfisch des Boden- und Freiwasserbereichs mit sehr breitem Beutespektrum. Je nach Körpergröße frisst er Würmer, Muscheln und Krebstiere sowie zunehmend auch Fische."
+  },
+  "Allgemeine Fischkunde (AFk)::123": {
+    "richtige_antwort": "c",
+    "erklaerung": "Als Schwarmfisch des offenen Meeres ernährt sich der Hering vorwiegend von tierischem Plankton wie Ruderfußkrebsen. Pflanzliches Plankton oder größere Fische nutzt er nicht als Hauptnahrung."
+  },
+  "Allgemeine Fischkunde (AFk)::124": {
+    "richtige_antwort": "b",
+    "erklaerung": "Mit seinem vorstülpbaren Maul gründelt der Karpfen im weichen Gewässerboden nach tierischer Kleinnahrung wie Zuckmückenlarven, Würmern und Schnecken. Als Fischräuber tritt er in der Regel nicht auf."
+  },
+  "Allgemeine Fischkunde (AFk)::125": {
+    "richtige_antwort": "a",
+    "erklaerung": "Der oberflächennah lebende Ukelei (Laube) ernährt sich hauptsächlich von frei schwebendem Zooplankton sowie kleinen wirbellosen Tieren wie Anfluginsekten und deren Larven. Für die Jagd auf Fische ist er zu klein und maulstrukturell nicht angepasst."
+  },
+  "Allgemeine Fischkunde (AFk)::126": {
+    "richtige_antwort": "b",
+    "erklaerung": "Nach einer kurzen Planktonphase als Jungfisch stellt der Zander rasch auf reine Fischnahrung um. Mit seinen Fangzähnen und dem schlanken Körper ist er ein typischer Raubfisch des Freiwassers."
+  },
+  "Allgemeine Fischkunde (AFk)::127": {
+    "richtige_antwort": "b",
+    "erklaerung": "Flusskrebse übernehmen im Ökosystem eine wichtige Rolle als Allesfresser und Resteverwerter. Sie fressen sowohl abgestorbene organische Substanz (Detritus) und Pflanzen als auch Kleintiere und Aas und sind weder reine Räuber noch Planktonfiltrierer."
+  },
+  "Spezielle Fischkunde (SFk)::1": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::2": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::3": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::4": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::5": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::6": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::7": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::8": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::9": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::10": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::11": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::12": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::13": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::14": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::15": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::16": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::17": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::18": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::19": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::20": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::21": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::22": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::23": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::24": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::25": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::26": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::27": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::28": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::29": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::30": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::31": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::32": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::33": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::34": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::35": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::36": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::37": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::38": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::39": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::40": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::41": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::42": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::43": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::44": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::45": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::46": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::47": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::48": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::49": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::50": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::51": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::52": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::53": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::54": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::55": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::56": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::57": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::58": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::59": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::60": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::61": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::62": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::63": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::64": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Spezielle Fischkunde (SFk)::65": {
+    "richtige_antwort": null,
+    "bildfrage_ohne_abbildung": true,
+    "erklaerung": "Reine Bildfrage – ohne die urheberrechtlich geschützte Abbildung aus dem Originaldokument nicht per Text bestimmbar."
+  },
+  "Gewässerökologie (GeÖ)::2": {
+    "richtige_antwort": "b",
+    "erklaerung": "Nach dem Bundesnaturschutzgesetz (BNatSchG) ist das Ausbringen gentechnisch veränderter Tiere in die freie Natur grundsätzlich verboten. Dadurch sollen unvorhersehbare Eingriffe in heimische Ökosysteme und eine Verdrängung natürlicher Populationen verhindert werden."
+  },
+  "Gewässerökologie (GeÖ)::3": {
+    "richtige_antwort": "b",
+    "erklaerung": "Vom flachen Ufer zur Seemitte hin nehmen Wassertiefe und Lichtabnahme zu, wodurch sich eine feste Abfolge ausbildet: Auf die im Flachwasser ragende Gelegezone (Röhricht) folgen Schwimmblattpflanzen, danach untergetauchte Laichkräuter und schließlich die Unterwasserwiesen der Armleuchteralgen."
+  },
+  "Gewässerökologie (GeÖ)::4": {
+    "richtige_antwort": "a",
+    "erklaerung": "Armleuchteralgen wachsen vollständig untergetaucht in den tieferen, noch ausreichend durchlichteten Bereichen sauberer Seen. Dort bilden sie am Gewässergrund dichte Bestände, die als Zone der unterseeischen Wiesen bezeichnet werden."
+  },
+  "Gewässerökologie (GeÖ)::5": {
+    "richtige_antwort": "b",
+    "erklaerung": "See- und Teichrosen wurzeln im Gewässergrund und bilden lange Stiele, deren Blätter an der Wasseroberfläche schwimmen. Sie prägen damit die auf das Röhricht folgende Schwimmblattzone."
+  },
+  "Gewässerökologie (GeÖ)::6": {
+    "richtige_antwort": "c",
+    "erklaerung": "Schilf wurzelt im flachen Uferwasser und ragt mit seinen hohen Halmen weit über die Wasseroberfläche hinaus. Damit bildet es zusammen mit Rohrkolben und Binsen die charakteristische Gelegezone (Röhricht)."
+  },
+  "Gewässerökologie (GeÖ)::7": {
+    "richtige_antwort": "c",
+    "erklaerung": "Die Wasserpest wächst vollständig untergetaucht (submers) und benötigt daher Bereiche jenseits des Röhrichts und der Schwimmblattpflanzen. Sie kommt in der Laichkrautzone sowie in der Zone der unterseeischen Wiesen vor."
+  },
+  "Gewässerökologie (GeÖ)::8": {
+    "richtige_antwort": "b",
+    "erklaerung": "Physikalisch kann warmes Wasser weniger Gase lösen als kaltes Wasser, sodass der maximal mögliche Sauerstoffgehalt bei steigender Temperatur sinkt. Gleichzeitig erhöht sich bei Wärme der Sauerstoffbedarf wechselwarmer Fische, was die Situation im Sommer verschärft."
+  },
+  "Gewässerökologie (GeÖ)::9": {
+    "richtige_antwort": "b",
+    "erklaerung": "Bei den meisten Seen unserer Breiten stellt sich im Frühjahr und Herbst an der Oberfläche eine Temperatur von etwa 4 °C ein, bei der Wasser seine größte Dichte hat. Dieses schwere Wasser sinkt ab und führt mit Unterstützung des Windes zur vollständigen Durchmischung (Vollzirkulation)."
+  },
+  "Gewässerökologie (GeÖ)::10": {
+    "richtige_antwort": "c",
+    "erklaerung": "Wasserpflanzen und Algen können nur bei ausreichendem Lichteinfall Photosynthese betreiben. Tagsüber produzieren sie dabei deutlich mehr Sauerstoff, als sie gleichzeitig durch ihre eigene Atmung verbrauchen."
+  },
+  "Gewässerökologie (GeÖ)::11": {
+    "richtige_antwort": "b",
+    "erklaerung": "In der Dunkelheit kommt die Photosynthese vollständig zum Erliegen, während die Zellatmung der Pflanzen weiterläuft. Besonders in stark verkrauteten oder algenreichen Gewässern kann der Sauerstoffgehalt dadurch in den frühen Morgenstunden kritisch abfallen."
+  },
+  "Gewässerökologie (GeÖ)::12": {
+    "richtige_antwort": "a",
+    "erklaerung": "Röhrichte und Schilfbestände sind gesetzlich geschützte Biotope, die als Laich-, Brut- und Rückzugsraum für Fische, Amphibien und Wasservögel unverzichtbar sind. Deshalb dürfen sie beim Angeln weder betreten noch mit Booten befahren werden."
+  },
+  "Gewässerökologie (GeÖ)::13": {
+    "richtige_antwort": "a",
+    "erklaerung": "Verbuttete Bestände leiden durch Überpopulation an starkem Nahrungsmangel, sodass die Fische trotz Geschlechtsreife kleinwüchsig bleiben. Eine gezielte Bestandsreduktion schafft wieder ausreichend Nahrung, damit die verbleibenden Fische normal abwachsen und eine gesunde Altersstruktur entsteht."
+  },
+  "Gewässerökologie (GeÖ)::14": {
+    "richtige_antwort": "c",
+    "erklaerung": "Viele Fischarten müssen zur Fortpflanzung oder zum Ausgleich von Hochwasser-Verdriftung zwischen verschiedenen Flussabschnitten wandern. Nur durchgängige Fließgewässer ohne unüberwindbare Querbauwerke ermöglichen das Erreichen der Laichhabitate."
+  },
+  "Gewässerökologie (GeÖ)::15": {
+    "richtige_antwort": "a",
+    "erklaerung": "In den Lückensystemen von Kiesbänken entwickeln sich im Frühjahr Eier und Dottersackbrut vieler kieslaichender Fischarten. Durch das Betreten beim Waten werden Laich und Jungfische unmittelbar zerdrückt oder aufgewühlt."
+  },
+  "Gewässerökologie (GeÖ)::16": {
+    "richtige_antwort": "b",
+    "erklaerung": "Wiederansiedlungsprojekte erfordern umfassende Kenntnisse zu Gewässerqualität, Durchgängigkeit, Genetik und Besatzdichte und erstrecken sich meist über lange Zeiträume. Sie gehören daher ausschließlich in die Hände von Fachleuten."
+  },
+  "Gewässerökologie (GeÖ)::17": {
+    "richtige_antwort": "b",
+    "erklaerung": "Eine Fischabstiegshilfe (z. B. Bypass mit Schutzrechen) leitet flussabwärts wandernde Fische sicher um Wasserkraftturbinen herum ins Unterwasser. Bauwerke für die Wanderung stromaufwärts werden dagegen als Fischaufstiegshilfe bezeichnet."
+  },
+  "Gewässerökologie (GeÖ)::18": {
+    "richtige_antwort": "a",
+    "erklaerung": "Fischaufstiegshilfen wie Fischtreppen, Umgehungsgerinne oder Raugerinne ermöglichen es Fischen, Wehre und Staustufen gegen die Strömung zu überwinden. Sie stellen damit die Durchgängigkeit für stromaufwärts gerichtete Laich- und Ausgleichswanderungen her."
+  },
+  "Gewässerökologie (GeÖ)::19": {
+    "richtige_antwort": "a",
+    "erklaerung": "Bei hohen Wassertemperaturen ist weniger Sauerstoff im Wasser gelöst, während der Stoffwechsel der Fische auf Hochtouren läuft. Fische, die nach dem Drill zurückgesetzt werden, erholen sich unter diesem doppelten Stress deutlich schlechter."
+  },
+  "Gewässerökologie (GeÖ)::20": {
+    "richtige_antwort": "c",
+    "erklaerung": "Bei der Photosynthese wandeln grüne Pflanzen mithilfe von Lichtenergie Kohlendioxid und Wasser in energiereiche Kohlenhydrate (Zucker) um. Als Nebenprodukt wird dabei lebenswichtiger Sauerstoff an das Wasser abgegeben."
+  },
+  "Gewässerökologie (GeÖ)::21": {
+    "richtige_antwort": "b",
+    "erklaerung": "Der Fachbegriff Makrozoobenthos bezeichnet mit bloßem Auge sichtbare („makro“) wirbellose Tiere („zoo“), die am Gewässerboden („benthos“) leben. Dazu gehören etwa Insektenlarven, Flohkrebse, Schnecken, Muscheln und Würmer, nicht aber Pflanzen oder Mikroorganismen."
+  },
+  "Gewässerökologie (GeÖ)::22": {
+    "richtige_antwort": "b",
+    "erklaerung": "Phytoplankton umfasst mikroskopisch kleine, im freien Wasser schwebende Algen und Cyanobakterien („phyto“ = pflanzlich). Sie bilden als Primärproduzenten die Nahrungsgrundlage für das Zooplankton."
+  },
+  "Gewässerökologie (GeÖ)::23": {
+    "richtige_antwort": "c",
+    "erklaerung": "Als Plankton bezeichnet man alle im Freiwasser lebenden Organismen, die sich nicht gegen Strömungen durchsetzen können und daher mit dem Wasser treiben. Aktiv schwimmende Fische zählen hingegen zum Nekton und Bodenbewohner zum Benthos."
+  },
+  "Gewässerökologie (GeÖ)::24": {
+    "richtige_antwort": "a",
+    "erklaerung": "Zooplankton umfasst frei in der Wassersäule treibende tierische Kleinstlebewesen wie Wasserflöhe, Ruderfußkrebse und Rädertierchen („zoo“ = tierisch). Sie ernähren sich meist von Phytoplankton und sind selbst die Hauptnahrung der Fischbrut."
+  },
+  "Gewässerökologie (GeÖ)::25": {
+    "richtige_antwort": "a",
+    "erklaerung": "Unter einer Algenblüte versteht man die plötzliche Massenvermehrung von Schwebealgen und Cyanobakterien, meist ausgelöst durch hohe Nährstoffeinträge und Wärme. Das Wasser trübt sich stark ein, und beim anschließenden Absterben der Algen droht Sauerstoffmangel."
+  },
+  "Gewässerökologie (GeÖ)::26": {
+    "richtige_antwort": "b",
+    "erklaerung": "Bioindikatoren sind Zeigerorganismen mit spezifischen Umweltansprüchen, deren Anwesenheit oder Fehlen Auskunft über Wasserqualität und Gewässerzustand gibt. So weisen etwa bestimmte Steinfliegenlarven auf saubere, sauerstoffreiche Fließgewässer hin."
+  },
+  "Gewässerökologie (GeÖ)::27": {
+    "richtige_antwort": "a",
+    "erklaerung": "Brackwasser entsteht im Übergangsbereich zwischen Flussmündung und Meer durch die Vermischung von Süß- und Salzwasser. Sein Salzgehalt ist geringer und schwankender als der des offenen Meeres."
+  },
+  "Gewässerökologie (GeÖ)::28": {
+    "richtige_antwort": "b",
+    "erklaerung": "Fischereiliche Hege umfasst alle rechtlich vorgeschriebenen Maßnahmen zur Erhaltung und Pflege eines artenreichen, gesunden und dem Gewässer angepassten Fischbestandes. Dazu gehört ausdrücklich nicht das künstliche Einbringen gewässerfremder Arten zur bloßen Erhöhung der Artenzahl."
+  },
+  "Gewässerökologie (GeÖ)::29": {
+    "richtige_antwort": "b",
+    "erklaerung": "Invasive Arten sind gebietsfremde Tiere oder Pflanzen, die durch den Menschen eingeführt wurden, sich stark vermehren und heimische Arten verdrängen. Im Gewässer sind das etwa der Signalkrebs oder die Schwarzmundgrundel."
+  },
+  "Gewässerökologie (GeÖ)::30": {
+    "richtige_antwort": "a",
+    "erklaerung": "Fehlen in begradigten oder strukturarmen Gewässern natürliche Laichplätze, werden Laichhilfen wie Kiesbänke, Tannenbündel oder Weidenfaschinen eingebracht. Sie bieten bestimmten Fischarten geeignete Strukturen zur Eiablage."
+  },
+  "Gewässerökologie (GeÖ)::31": {
+    "richtige_antwort": "c",
+    "erklaerung": "Als Neophyten („neue Pflanzen“) bezeichnet man Pflanzenarten, die durch menschlichen Einfluss in Gebiete gelangt sind, in denen sie ursprünglich nicht heimisch waren, wie das Drüsige Springkraut am Gewässerufer. Gebietsfremde Tierarten heißen dagegen Neozoen."
+  },
+  "Gewässerökologie (GeÖ)::32": {
+    "richtige_antwort": "a",
+    "erklaerung": "Als Neozoen („neue Tiere“) bezeichnet man nicht heimische Tierarten, die durch menschliches Zutun außerhalb ihres natürlichen Verbreitungsgebiets vorkommen, etwa Kamberkrebs oder Sonnenbarsch. Nicht heimische Pflanzen werden dagegen Neophyten genannt."
+  },
+  "Gewässerökologie (GeÖ)::33": {
+    "richtige_antwort": "a",
+    "erklaerung": "Verbuttung tritt auf, wenn sich eine Fischart bei fehlenden Fressfeinden massenhaft vermehrt und starker Nahrungsmangel entsteht. Die Fische werden zwar geschlechtsreif, bleiben aber dauerhaft kleinwüchsig."
+  },
+  "Gewässerökologie (GeÖ)::34": {
+    "richtige_antwort": "a",
+    "erklaerung": "Verlandung ist der natürliche Prozess, bei dem ein Stillgewässer durch abgestorbene Wasserpflanzen, Laub und eingeschwemmte Sedimente allmählich aufgefüllt wird und verflacht. Langfristig entwickelt sich das Gewässer so über ein Moor oder Röhricht zum Festland."
+  },
+  "Gewässerökologie (GeÖ)::35": {
+    "richtige_antwort": "b",
+    "erklaerung": "Das fischereiliche Ertragspotenzial beschreibt die Fischmenge, die einem Gewässer dauerhaft und nachhaltig entnommen werden kann, ohne die natürliche Fortpflanzung und das Bestandsgleichgewicht zu schädigen. Es unterscheidet sich damit von der gesamten biologischen Produktion oder einem einmaligen Maximalfang."
+  },
+  "Gewässerökologie (GeÖ)::36": {
+    "richtige_antwort": "c",
+    "erklaerung": "Beim Abbau abgestorbener Biomasse (z. B. nach Algenblüten) verbrauchen Bakterien mehr Sauerstoff, als Wasserpflanzen durch Photosynthese nachliefern, sodass akuter Sauerstoffmangel bis zum Fischsterben entsteht. Eine bloße windbedingte Umwälzung ist dagegen eine normale Zirkulation."
+  },
+  "Gewässerökologie (GeÖ)::37": {
+    "richtige_antwort": "b",
+    "erklaerung": "Durch strudelnde Strömung hinter Hindernissen oder in Kurven ausgewaschene Tiefenbereiche bieten Fischen strömungsberuhigte Unterstände. Flache, schnell überströmte Bereiche nennt man dagegen Riffel oder Furten."
+  },
+  "Gewässerökologie (GeÖ)::38": {
+    "richtige_antwort": "c",
+    "erklaerung": "Weil warmes Wasser eine geringere Dichte als kälteres Tiefenwasser (am dichtesten bei 4 °C) hat, bleibt die erwärmte Oberflächenschicht im Sommer stabil oben liegen und verhindert eine windbedingte Durchmischung."
+  },
+  "Gewässerökologie (GeÖ)::39": {
+    "richtige_antwort": "b",
+    "erklaerung": "Zwischen dem im Sommer erwärmten Oberflächenwasser (Epilimnion) und dem etwa 4 °C kühlen Tiefenwasser (Hypolimnion) liegt die Sprungschicht (Metalimnion) als Zone mit raschem Temperaturabfall. Im Winter ist die Schichtung genau umgekehrt."
+  },
+  "Gewässerökologie (GeÖ)::40": {
+    "richtige_antwort": "c",
+    "erklaerung": "Gleichen sich im Frühjahr und Herbst die Temperaturen von Oberflächen- und Tiefenwasser bei rund 4 °C an, verschwinden die Dichteunterschiede, sodass der Wind den gesamten See vollständig durchmischen und auch die Tiefe wieder mit Sauerstoff versorgen kann."
+  },
+  "Gewässerökologie (GeÖ)::41": {
+    "richtige_antwort": "b",
+    "erklaerung": "Kühlt das Oberflächenwasser im Winter unter 4 °C ab, wird es leichter als das rund 4 °C warme Tiefenwasser und bleibt oben geschichtet – diese stabile Temperaturschichtung entsteht unabhängig davon, ob der See bereits zufriert."
+  },
+  "Gewässerökologie (GeÖ)::43": {
+    "richtige_antwort": "a",
+    "erklaerung": "Nachhaltige Bewirtschaftung entnimmt nur so viel Fisch, wie natürlich nachwachsen kann, und sichert durch angepasste Hege langfristig Artenvielfalt und Altersstruktur. Intensives Befischen oder bloßer Besatz allein würden den Bestand dagegen schädigen oder verfälschen."
+  },
+  "Gewässerökologie (GeÖ)::44": {
+    "richtige_antwort": "c",
+    "erklaerung": "Der pH-Wert misst die Konzentration der Wasserstoffionen (Skala 0–14): Werte unter 7 stehen für saures, 7 für neutrales und über 7 für basisches Wasser. Nährstoffgehalt oder Wasserhärte werden über andere Parameter bestimmt."
+  },
+  "Gewässerökologie (GeÖ)::45": {
+    "richtige_antwort": "c",
+    "erklaerung": "Bei Starkregen fallen in kurzer Zeit große Wassermengen, die vom Boden nicht mehr versickert werden können und schnell oberflächlich abfließen, sodass Pegel rasant steigen und häufiger Hochwasser entsteht."
+  },
+  "Gewässerökologie (GeÖ)::46": {
+    "richtige_antwort": "a",
+    "erklaerung": "Steigende Wassertemperaturen und geringerer Sauerstoffgehalt begünstigen wärmeliebende Arten, wodurch sich die Lebensräume kälteliebender Fische (z. B. Forellen) flussaufwärts verschieben und sich die Fischregionen verändern."
+  },
+  "Gewässerökologie (GeÖ)::47": {
+    "richtige_antwort": "b",
+    "erklaerung": "Durch stärkere Sommererwärmung dauert die stabile Schichtung stehender Gewässer länger an, sodass das Tiefenwasser über einen größeren Zeitraum von der Sauerstoffzufuhr abgeschnitten bleibt und dort Sauerstoffmangel droht."
+  },
+  "Gewässerökologie (GeÖ)::48": {
+    "richtige_antwort": "a",
+    "erklaerung": "Längere Hitze- und Trockenperioden erwärmen Fließgewässer (was zudem den Sauerstoffgehalt senkt) und verringern den Abfluss, sodass kleinere Bäche und Oberläufe zeitweise sogar trockenfallen können."
+  },
+  "Gewässerökologie (GeÖ)::49": {
+    "richtige_antwort": "c",
+    "erklaerung": "Totholz im Wasser bricht die Strömung, schafft geschützte Unterstände für Fische und bietet zugleich vielen Wirbellosen wie Insektenlarven Lebensraum und Nahrung – es sollte daher möglichst im Gewässer belassen werden."
+  },
+  "Gewässerökologie (GeÖ)::50": {
+    "richtige_antwort": "b",
+    "erklaerung": "Flache, strömungsberuhigte Uferbereiche erwärmen sich schneller, sind reich an Kleintiernahrung und schützen Jungfische vor großen Räubern, während Flachwasser- oder Krautlaicher sie zur Eiablage nutzen."
+  },
+  "Gewässerökologie (GeÖ)::51": {
+    "richtige_antwort": "c",
+    "erklaerung": "Kieslaichende Fischarten wie Forelle, Äsche oder Barbe legen ihre Eier in lockeres Kieslückensystem, damit das fließende Wasser den Laich bis zum Schlupf zuverlässig mit Sauerstoff umspült."
+  },
+  "Gewässerökologie (GeÖ)::52": {
+    "richtige_antwort": "a",
+    "erklaerung": "Im Übergangsbereich zwischen Land und Wasser dringt viel Licht bis zum Grund, sodass Wasserpflanzen gedeihen und reichlich Verstecke, Laichplätze sowie Nahrung für Fische und Nährtiere entstehen."
+  },
+  "Gewässerökologie (GeÖ)::53": {
+    "richtige_antwort": "c",
+    "erklaerung": "Ufergehölze spenden Schatten gegen starke Erwärmung, festigen mit ihrem Wurzelwerk das Ufer gegen Erosion und bilden mit unterspülten Wurzeln sowie einfallenden Ästen wichtige Unterstände für Fische."
+  },
+  "Gewässerökologie (GeÖ)::54": {
+    "richtige_antwort": "b",
+    "erklaerung": "Der Hecht ist ein gefräßiger Raubfisch, der besetzte Forellen (Salmoniden) als Beute fressen würde. Rotauge und Rotfeder teilen sich dagegen ähnliche Lebensräume, und der Bitterling benötigt Großmuscheln sogar zwingend als Laichwirt."
+  },
+  "Gewässerökologie (GeÖ)::55": {
+    "richtige_antwort": "a",
+    "erklaerung": "Große räuberische Wasserinsekten wie Libellenlarven, Gelbrandkäfer und Rückenschwimmer erbeuten aktiv Fischbrut und Kleinfische, während etwa Eintagsfliegenlarven, Kriebelmückenlarven oder Bachneunaugen keine Fischräuber sind."
+  },
+  "Gewässerökologie (GeÖ)::56": {
+    "richtige_antwort": "c",
+    "erklaerung": "In nährstoffarmen (oligotrophen) Seen begrenzt der Mangel an Nährstoffen wie Phosphor und Stickstoff das Algen- und Pflanzenwachstum, wodurch das Wasser sehr klar bleibt und eine große Sichttiefe besitzt."
+  },
+  "Gewässerökologie (GeÖ)::57": {
+    "richtige_antwort": "b",
+    "erklaerung": "Bei hohem Nährstoffangebot und zunehmender Licht- sowie Wärmeeinstrahlung im Frühjahr und Sommer vermehren sich Algen und Wasserpflanzen besonders stark, oft bis hin zu dichten Algenblüten."
+  },
+  "Gewässerökologie (GeÖ)::58": {
+    "richtige_antwort": "c",
+    "erklaerung": "Frisch entstandene Baggerseen sind anfangs meist tief, steilwandig sowie nährstoff- und pflanzenarm, weshalb sich erst über Jahre hinweg Ufervegetation und ein ausreichendes Nahrungsangebot für Fische entwickeln."
+  },
+  "Gewässerökologie (GeÖ)::59": {
+    "richtige_antwort": "c",
+    "erklaerung": "Die Äschenregion schließt unterhalb der Forellenregion an und zeichnet sich durch geringeres Gefälle mit kiesigem Grund sowie schnell fließendes, sommerkühles und sauerstoffreiches Wasser aus – die Namen der Regionen beschreiben ökologische Lebensräume, keine Fangbeschränkungen."
+  },
+  "Gewässerökologie (GeÖ)::60": {
+    "richtige_antwort": "c",
+    "erklaerung": "Im Mittellauf größerer Flüsse lässt die Strömung etwas nach, sodass sich neben Kies auch Sand absetzt; das Wasser fließt aber weiterhin zügig und bleibt gut mit Sauerstoff versorgt."
+  },
+  "Gewässerökologie (GeÖ)::61": {
+    "richtige_antwort": "b",
+    "erklaerung": "Im langsam strömenden Unterlauf setzen sich feine Schwebstoffe wie Sand und Schlamm am Boden ab, wo durch geringe Durchmischung und Abbauprozesse zeitweise Sauerstoffmangel auftreten kann."
+  },
+  "Gewässerökologie (GeÖ)::62": {
+    "richtige_antwort": "a",
+    "erklaerung": "Im steilen Oberlauf strömt das Wasser schnell und turbulent über Kies und Steine, nimmt dabei viel Sauerstoff auf und bleibt durch Quellnähe und Uferbeschattung auch im Sommer kalt."
+  },
+  "Gewässerökologie (GeÖ)::63": {
+    "richtige_antwort": "a",
+    "erklaerung": "Im Unterlauf kurz vor der Mündung ins Meer fließt das Wasser sehr träge über feinsandigen bis schlickigen Grund und unterliegt oft dem wechselnden Wasserstand von Ebbe und Flut."
+  },
+  "Gewässerökologie (GeÖ)::64": {
+    "richtige_antwort": "c",
+    "erklaerung": "Sinnvoller Besatz orientiert sich an der natürlichen Tragfähigkeit des Gewässers sowie an Bestand, Struktur, Größe und äußeren Einflüssen wie Fraßdruck – bloße Fangwünsche sind kein fachgerechter Maßstab."
+  },
+  "Gewässerökologie (GeÖ)::65": {
+    "richtige_antwort": "b",
+    "erklaerung": "Gebietsfremde und potenziell invasive Arten wie Sonnenbarsch, Schwarzmeergrundeln oder Forellenbarsch können heimische Bestände verdrängen und dürfen daher nicht in offene Gewässer besetzt werden."
+  },
+  "Gewässerökologie (GeÖ)::66": {
+    "richtige_antwort": "a",
+    "erklaerung": "Koppe und Bachneunauge sind wie die Bachforelle an kalte, sauerstoffreiche und kiesige Oberläufe gebunden, während Arten wie Zander oder Äsche ruhigere bzw. weiter flussabwärts gelegene Abschnitte bevorzugen."
+  },
+  "Gewässerökologie (GeÖ)::67": {
+    "richtige_antwort": "b",
+    "erklaerung": "Neben der Leitfischart Äsche leben in der kiesigen, zügig strömenden Äschenregion vor allem kleinere Strömungsfische wie Schmerle, Hasel und Elritze, während Wels oder Giebel eher wärmere, langsamere Gewässer bevorzugen."
+  },
+  "Gewässerökologie (GeÖ)::68": {
+    "richtige_antwort": "b",
+    "erklaerung": "Im abwechslungsreichen Mittellauf teilen sich neben der Barbe vor allem strömungsliebende Weißfische wie Nase, Aland und Döbel den Lebensraum, während Bachforelle oder Koppe typisch für den kälteren Oberlauf sind."
+  },
+  "Gewässerökologie (GeÖ)::69": {
+    "richtige_antwort": "a",
+    "erklaerung": "Im langsam fließenden Unterlauf der Brassenregion finden neben dem Brassen typischerweise Güster, Rapfen und Wels geeignete Bedingungen, während Forellen und Äschen dort zu wenig Strömung und zu warmes Wasser vorfinden."
+  },
+  "Gewässerökologie (GeÖ)::70": {
+    "richtige_antwort": "b",
+    "erklaerung": "In den gezeiten- und salzwasserbeeinflussten Flussmündungen kommen neben Kaulbarsch und Flunder vor allem Wander- und Brackwasserarten wie Finte und Stint sowie der Zander vor; typische Flussmittellauf- oder Oberlaufarten wie Barbe, Koppe und Strömer fehlen dort."
+  },
+  "Gewässerökologie (GeÖ)::71": {
+    "richtige_antwort": "b",
+    "erklaerung": "Die fischereiliche Hege verfolgt das Ziel, einen artenreichen, gesunden und ausgewogenen Bestand aller heimischen, standorttypischen Fischarten zu erhalten – nicht nur einzelner gefährdeter oder beliebter Angelfische."
+  },
+  "Gewässerökologie (GeÖ)::72": {
+    "richtige_antwort": "b",
+    "erklaerung": "Bachflohkrebse sowie Köcherfliegen- und Eintagsfliegenlarven benötigen sauberes, kühles und sauerstoffreiches Fließwasser mit kiesigem Grund, wie es für die Äschenregion typisch ist."
+  },
+  "Gewässerökologie (GeÖ)::73": {
+    "richtige_antwort": "a",
+    "erklaerung": "Bei etwas höherem Nährstoffangebot und moderaterer Strömung kommen in der Barbenregion neben Flohkrebsen und Köcherfliegenlarven auch weniger sauerstoffempfindliche Arten wie Wasserasseln häufig vor."
+  },
+  "Gewässerökologie (GeÖ)::74": {
+    "richtige_antwort": "c",
+    "erklaerung": "Schlammröhrenwürmer (Tubifex) und rote Zuckmückenlarven besitzen den Blutfarbstoff Hämoglobin und können daher im sauerstoffarmen Schlammboden der Brassenregion überleben, während sauerstoffbedürftige Stein- oder Eintagsfliegenlarven dort fehlen."
+  },
+  "Gewässerökologie (GeÖ)::76": {
+    "richtige_antwort": "a",
+    "erklaerung": "Im brackigen, gezeitenbeeinflussten Mündungsbereich dominieren salztolerante Organismen wie Borstenwürmer, Garnelen und Zooplankton, während reine Süßwasser- und Reinwasserarten wie Steinkrebse oder Steinfliegenlarven dort nicht vorkommen."
+  },
+  "Gewässerökologie (GeÖ)::77": {
+    "richtige_antwort": "b",
+    "erklaerung": "Kamberkrebs, Signalkrebs und Roter Amerikanischer Sumpfkrebs sind eingeschleppte nordamerikanische Arten, die die Krebspest übertragen und dadurch heimische Edel- und Steinkrebse tödlich gefährden."
+  },
+  "Gewässerökologie (GeÖ)::78": {
+    "richtige_antwort": "c",
+    "erklaerung": "Kunststoffschnüre verrotten in der Natur nicht über Jahrzehnte hinweg, sondern bleiben als Schlingen am Ufer oder im Wasser liegen, in denen sich Vögel, Fische und andere Tiere verfangen und qualvoll verenden können."
+  },
+  "Gewässerökologie (GeÖ)::79": {
+    "richtige_antwort": "b",
+    "erklaerung": "Beim bakteriellen Abbau eingeleiteter organischer Stoffe werden große Mengen gelösten Sauerstoffs verbraucht, sodass der Sauerstoffgehalt stark abfällt und es zu Fischsterben kommen kann."
+  },
+  "Gewässerökologie (GeÖ)::80": {
+    "richtige_antwort": "a",
+    "erklaerung": "Übersteigt die Fischmenge das natürliche Nahrungs- und Raumangebot, verstärkt sich die Konkurrenz: Fische magern ab, bleiben kleinwüchsig (Verbuttung) oder wandern aus dem Gewässer ab."
+  },
+  "Gewässerökologie (GeÖ)::81": {
+    "richtige_antwort": "b",
+    "erklaerung": "Blei ist ein giftiges Schwermetall, das sich im Wasser nicht einfach auflöst, sondern bei Aufnahme – etwa durch gründelnde Wasservögel (wie Schwäne) oder über Organismen – schwere Vergiftungen bei Tieren, Pflanzen und Menschen auslöst."
+  },
+  "Gewässerökologie (GeÖ)::82": {
+    "richtige_antwort": "b",
+    "erklaerung": "Gebietsfremde Arten haben im neuen Lebensraum häufig keine natürlichen Feinde, breiten sich stark aus, verdrängen heimische Arten und bringen so das natürliche Ökosystem aus dem Gleichgewicht."
+  },
+  "Gewässerökologie (GeÖ)::83": {
+    "richtige_antwort": "b",
+    "erklaerung": "Nicht zum Gewässertyp passende Fischarten oder ungeeignete Altersklassen verändern Konkurrenz- und Räuber-Beute-Beziehungen und stören damit langfristig die natürliche Artenzusammensetzung und Altersstruktur."
+  },
+  "Gewässerökologie (GeÖ)::85": {
+    "richtige_antwort": "b",
+    "erklaerung": "Nach dem Bundesnaturschutzgesetz stehen sämtliche heimischen Amphibienarten (alle Frösche, Unken, Kröten, Salamander und Molche) unter Naturschutz und unterliegen nicht dem Fischereirecht."
+  },
+  "Gewässerökologie (GeÖ)::86": {
+    "richtige_antwort": "c",
+    "erklaerung": "Ein ungedüngter, bewachsener Uferrandstreifen bremst und filtert Oberflächenabfluss von angrenzenden Feldern und verringert so den Eintrag von Dünger, Pflanzenschutzmitteln und abgeschwemmtem Boden."
+  },
+  "Gewässerökologie (GeÖ)::87": {
+    "richtige_antwort": "a",
+    "erklaerung": "Beim Transport und Einsetzen von Besatzfischen aus anderen Gewässern oder Zuchten besteht stets das Risiko, unbemerkt Fischkrankheiten, Parasiten oder unerwünschte fremde Fischarten einzuschleppen."
+  },
+  "Gewässerökologie (GeÖ)::88": {
+    "richtige_antwort": "a",
+    "erklaerung": "Am Gewässergrund fehlt meist das Licht für sauerstoffproduzierende Pflanzen, während dort gleichzeitig abgestorbene Biomasse unter hohem Sauerstoffverbrauch von Bakterien zersetzt wird."
+  },
+  "Gewässerökologie (GeÖ)::89": {
+    "richtige_antwort": "b",
+    "erklaerung": "An der Wasseroberfläche findet durch Wind und Wellenschlag ein ständiger Sauerstoffaustausch mit der Luft statt, und in der lichtdurchfluteten Uferzone erzeugen Wasserpflanzen und Algen zusätzlich Sauerstoff."
+  },
+  "Gewässerökologie (GeÖ)::90": {
+    "richtige_antwort": "a",
+    "erklaerung": "Fischbesatz ist eine gezielte Ausgleichsmaßnahme – etwa nach Fischsterben, bei fehlender natürlicher Fortpflanzung oder zur Wiederansiedlung bedrohter heimischer Arten –, nicht aber zur bloßen Erhöhung des Angelerfolgs."
+  },
+  "Gewässerökologie (GeÖ)::91": {
+    "richtige_antwort": "c",
+    "erklaerung": "Erweiterte Flachwasserzonen erwärmen sich schnell, fördern Wasserpflanzen als Versteck und bieten Jungfischen viel Kleintiernahrung sowie Schutz vor großen Raubfischen im tieferen Wasser."
+  },
+  "Gewässerökologie (GeÖ)::92": {
+    "richtige_antwort": "a",
+    "erklaerung": "Geschaffene Laichplätze und eingebrachtes Totholz erhöhen die Strukturvielfalt und bieten Schutz sowie Nahrung, während Begradigungen oder das Entfernen von Wasserpflanzen Lebensräume zerstören."
+  },
+  "Gewässerökologie (GeÖ)::93": {
+    "richtige_antwort": "c",
+    "erklaerung": "Zander legen und bewachen ihren Laich gern an Wurzeln oder faserigem Substrat, sodass künstliche Laichnester den Fortpflanzungserfolg direkt steigern – geringere Schonmaße würden dagegen Laichfische vor der Vermehrung entnehmen."
+  },
+  "Gewässerökologie (GeÖ)::94": {
+    "richtige_antwort": "a",
+    "erklaerung": "Eine gezielte Entnahme überschüssiger Weißfische bei gleichzeitiger Schonung ihrer natürlichen Fressfeinde (Raubfische) reguliert das Bestandsverhältnis nachhaltig."
+  },
+  "Gewässerökologie (GeÖ)::95": {
+    "richtige_antwort": "b",
+    "erklaerung": "Teiche (künstlich gestaut), Baggerseen (durch Rohstoffabbau entstanden) und Kanäle wurden vom Menschen angelegt, während Seen, Weiher und Bäche im Grundsatz natürliche Gewässer sind."
+  },
+  "Gewässerökologie (GeÖ)::96": {
+    "richtige_antwort": "a",
+    "erklaerung": "Biberdämme wirken ähnlich wie Querbauwerke und können den Durchzug von Wander- und Standfischen zu ihren Laich- oder Winterplätzen behindern oder vollständig unterbrechen."
+  },
+  "Gewässerökologie (GeÖ)::97": {
+    "richtige_antwort": "c",
+    "erklaerung": "Strömungsberuhigte und pflanzenreiche Altarme bieten zahlreichen Fischarten geeignete Laichplätze, geschützte Aufwuchsgebiete für Jungfische und wichtige Rückzugsräume bei Hochwasser im Hauptfluss."
+  },
+  "Gewässerökologie (GeÖ)::98": {
+    "richtige_antwort": "a",
+    "erklaerung": "Als Konsumenten (Verbraucher) bezeichnet man tierische Organismen wie Kleinkrebse, Fische, Vögel und Säugetiere, die sich von Pflanzen oder anderen Tieren ernähren – Pflanzen sind Produzenten, Bakterien und Pilze Destruenten."
+  },
+  "Gewässerökologie (GeÖ)::99": {
+    "richtige_antwort": "c",
+    "erklaerung": "Bakterien und Pilze zersetzen abgestorbene pflanzliche und tierische Überreste wieder zu anorganischen Nährstoffen und werden deshalb als Zersetzer (Destruenten) bezeichnet."
+  },
+  "Gewässerökologie (GeÖ)::100": {
+    "richtige_antwort": "a",
+    "erklaerung": "Quellmoos heftet sich in kalten, schnell fließenden Oberläufen der Forellenregion an Steine, während Schilf und Sumpfdotterblume stehende oder langsam fließende Ufer- und Sumpfbereiche besiedeln."
+  },
+  "Gewässerökologie (GeÖ)::102": {
+    "richtige_antwort": "b",
+    "erklaerung": "Durch das Fällen von Bäumen (Totholz) und das Anstauen kleiner Gewässerabschnitte schafft der Biber vielfältige Strömungs-, Tiefen- und Uferstrukturen für Fische und andere Wasserlebewesen."
+  },
+  "Gewässerökologie (GeÖ)::103": {
+    "richtige_antwort": "b",
+    "erklaerung": "Hochwasser lagert Sedimente um, spült verschlammte Kiesbänke frei und bringt Totholz ins Gewässer ein, wodurch neue Verstecke, Kolke und Laichplätze entstehen."
+  },
+  "Gewässerökologie (GeÖ)::104": {
+    "richtige_antwort": "b",
+    "erklaerung": "Wasserkraftwerke versperren oft die Wanderwege der Fische, entziehen dem Mutterbett Wasser (zu geringe Restwassermengen) und verletzen oder töten abwandernde Fische in den Turbinen."
+  },
+  "Gewässerökologie (GeÖ)::105": {
+    "richtige_antwort": "b",
+    "erklaerung": "Insektizide aus der Landwirtschaft, Gewässerverschmutzung sowie der Verlust natürlicher Strukturen durch Gewässerausbau entziehen vielen Wasserinsekten und Kleintieren die Lebensgrundlage."
+  },
+  "Gewässerökologie (GeÖ)::106": {
+    "richtige_antwort": "c",
+    "erklaerung": "Uferschwalben und Eisvögel graben ihre Bruthöhlen in steile, unbefestigte Sand- oder Lehmabbrüche an Fließgewässern; die anderen genannten Vogelarten brüten an Gebäuden, in Baumhöhlen oder im Schilf."
+  },
+  "Gewässerökologie (GeÖ)::107": {
+    "richtige_antwort": "a",
+    "erklaerung": "Wasserasseln vertragen stärkere organische Belastungen und geringere Sauerstoffgehalte und kommen daher häufig in nährstoffreichen Gewässern vor, während Steinfliegenlarven und Steinkrebse sehr sauberes Wasser anzeigen."
+  },
+  "Gewässerökologie (GeÖ)::108": {
+    "richtige_antwort": "c",
+    "erklaerung": "Rote Zuckmückenlarven enthalten Hämoglobin zur Sauerstoffspeicherung und können deshalb selbst in stark überdüngten, sehr sauerstoffarmen Gewässerabschnitten überleben."
+  },
+  "Gewässerökologie (GeÖ)::109": {
+    "richtige_antwort": "b",
+    "erklaerung": "Steinfliegenlarven reagieren äußerst empfindlich auf Verschmutzung und Sauerstoffmangel und zeigen daher sehr saubere, unbelastete Fließgewässer an."
+  },
+  "Gewässerökologie (GeÖ)::110": {
+    "richtige_antwort": "c",
+    "erklaerung": "Ziel der gesetzlichen Hegepflicht ist ein artenreicher, gesunder und sich möglichst selbst erhaltender Fischbestand im ökologischen Gleichgewicht, nicht bloß die Förderung einzelner Raubfische oder Ufersauberkeit."
+  },
+  "Gewässerökologie (GeÖ)::111": {
+    "richtige_antwort": "a",
+    "erklaerung": "Wehre und andere Querbauwerke unterbrechen die ökologische Durchgängigkeit, verhindern Laichwanderungen, trennen Populationen voneinander und verwandeln Fließstrecken in gestaute Lebensräume."
+  },
+  "Gewässerökologie (GeÖ)::112": {
+    "richtige_antwort": "b",
+    "erklaerung": "Im Rückstau vor Wehren sinkt die Strömungsgeschwindigkeit stark ab, sodass sich feiner Schlamm auf dem Grund ablagert und das ruhige Wasser sich im Sommer stärker erwärmt."
+  },
+  "Gewässerökologie (GeÖ)::113": {
+    "richtige_antwort": "b",
+    "erklaerung": "Da Kormorane täglich erhebliche Mengen Fisch benötigen und oft in Gruppen jagen, können sie selbst intakte Fischbestände stark dezimieren und ernsthaft gefährden – sie jagen keineswegs nur kranke Tiere oder nur eine Art."
+  },
+  "Gewässerökologie (GeÖ)::114": {
+    "richtige_antwort": "a",
+    "erklaerung": "Ohne schützende Uferstreifen spült Starkregen von offenen Äckern Bodenpartikel (Verschlammung des Kiesbetts) und Düngemittel direkt ins Gewässer, was Überdüngung fördert."
+  },
+  "Gewässerökologie (GeÖ)::115": {
+    "richtige_antwort": "a",
+    "erklaerung": "Ein eutrophes Gewässer besitzt einen hohen Nährstoffgehalt (vor allem Phosphor und Stickstoff), was zu starkem Algen- und Pflanzenwachstum führt."
+  },
+  "Gewässerökologie (GeÖ)::116": {
+    "richtige_antwort": "c",
+    "erklaerung": "Ein oligotrophes Gewässer ist nährstoffarm (griech. „oligos“ = wenig), weist daher kaum Algenblüten auf und ist meist besonders klar und sauerstoffreich."
+  },
+  "Gewässerökologie (GeÖ)::117": {
+    "richtige_antwort": "a",
+    "erklaerung": "Das gesetzliche Mindestmaß soll gewährleisten, dass Fische vor einer möglichen Entnahme die Geschlechtsreife erreichen und mindestens einmal für Nachwuchs sorgen können."
+  },
+  "Gewässerökologie (GeÖ)::118": {
+    "richtige_antwort": "a",
+    "erklaerung": "Eine sorgfältig geführte Fangstatistik liefert verlässliche Daten über entnommene Fische und Bestandsveränderungen und bildet damit die Grundlage für eine fachgerechte Hege- und Besatzplanung."
+  },
+  "Gewässerökologie (GeÖ)::119": {
+    "richtige_antwort": "b",
+    "erklaerung": "Die Schonzeit liegt in der Hauptlaichzeit der jeweiligen Fischart und schützt die Tiere vor Fangstress und Entnahme, damit sie ungestört ablaichen können."
+  },
+  "Gewässerökologie (GeÖ)::120": {
+    "richtige_antwort": "b",
+    "erklaerung": "Im Übergangsbereich zwischen Fluss und Meer wechseln durch die Gezeiten ständig Süß- und Salzwasseranteile, sodass der stark schwankende Salzgehalt der prägende Umweltfaktor für die Lebewesen ist."
+  },
+  "Gewässerökologie (GeÖ)::121": {
+    "richtige_antwort": "c",
+    "erklaerung": "Besatzfische sollten genetisch und ökologisch möglichst genau der heimischen Population des Gewässers entsprechen (z. B. aus demselben Gewässersystem), um deren Anpassungen nicht zu verfälschen."
+  },
+  "Gewässerökologie (GeÖ)::122": {
+    "richtige_antwort": "b",
+    "erklaerung": "Das Recht und die Pflicht zur Hege – und damit auch zur Entscheidung über Besatzmaßnahmen – liegen allein beim Fischereiberechtigten bzw. Fischereipächter, nicht bei einzelnen Gastanglern oder automatisch jedem Grundeigentümer."
+  },
+  "Gewässerökologie (GeÖ)::123": {
+    "richtige_antwort": "a",
+    "erklaerung": "Neben Uferschäden durch ihre Wühltätigkeit fressen die eingeschleppten Nager Bisam und Nutria gezielt auch stark gefährdete heimische Großmuscheln und Amphibien (Fischlaich spielt dagegen kaum eine Rolle)."
+  },
+  "Gewässerökologie (GeÖ)::124": {
+    "richtige_antwort": "a",
+    "erklaerung": "Von der kühlen, steilen Quelle bis zur langsamen Mündung folgen in mitteleuropäischen Flüssen typischerweise Forellen-, Äschen-, Barben-, Brassen- (Blei-) und Kaulbarsch-/Flunderregion aufeinander."
+  },
+  "Gewässerökologie (GeÖ)::125": {
+    "richtige_antwort": "b",
+    "erklaerung": "Die aquatische Nahrungskette baut auf pflanzlichem Phytoplankton als Primärproduzenten auf, gefolgt vom tierischen Zooplankton, dann Fried- und Jungfischen und schließlich den Raubfischen als Endkonsumenten."
+  },
+  "Gewässerökologie (GeÖ)::126": {
+    "richtige_antwort": "b",
+    "erklaerung": "Kleine, maßvoll dosierte Futtermengen werden von den Fischen zügig gefressen, sodass keine Futterreste am Grund verfaulen und das Gewässer unnötig mit Nährstoffen belasten."
+  },
+  "Gewässerökologie (GeÖ)::128": {
+    "richtige_antwort": "b",
+    "erklaerung": "Heimische Großmuscheln sind meist streng geschützt und leben eingegraben im Ufersediment; beim Watangeln darf ihr Lebensraum daher nicht zertrampelt werden (ebenso wenig darf man Laichkiesbänke betreten)."
+  },
+  "Gewässerökologie (GeÖ)::129": {
+    "richtige_antwort": "c",
+    "erklaerung": "Vor dem Einsetzen ist zu prüfen, ob ausschließlich die bestellte Fischart geliefert wurde (keine fremden Beifische) und ob die Tiere gesund sowie frei von äußerlich erkennbaren Krankheiten oder Parasiten sind."
+  },
+  "Gewässerökologie (GeÖ)::130": {
+    "richtige_antwort": "b",
+    "erklaerung": "Der Fischotter ist ein vielseitiger Räuber, der keineswegs nur kleine Fische oder Karpfenartige frisst, sondern sich von Fischen verschiedenster Arten sowie von Flusskrebsen, Amphibien und kleinen Wasservögeln ernährt."
+  },
+  "Gewässerökologie (GeÖ)::131": {
+    "richtige_antwort": "b",
+    "erklaerung": "Der Graureiher jagt im Flachwasser und auf Uferwiesen nicht nur Fische, sondern sehr häufig auch Frösche, Molche sowie Mäuse und andere kleine Nagetiere."
+  },
+  "Gewässerökologie (GeÖ)::132": {
+    "richtige_antwort": "c",
+    "erklaerung": "Der Kormoran ist ein geschickter Tauchjäger, der nahezu alle erreichbaren Fischarten unabhängig von ihrer Größe (auch größere Exemplare weit über 25 cm) frisst."
+  },
+  "Rechtskunde (Rk)::1": {
+    "richtige_antwort": "c",
+    "erklaerung": "In und an Fischwanderhilfen (Fischpässen) sammeln sich wandernde Fische auf engem Raum, um Wehre oder Staustufen zu überwinden. Um den Fischaufstieg nicht zu stören und das leichte Wegfangen konzentrierter Bestände zu verhindern, ist das Angeln dort grundsätzlich verboten."
+  },
+  "Rechtskunde (Rk)::2": {
+    "richtige_antwort": "b",
+    "erklaerung": "Fischabfälle gelten rechtlich als Abfall und dürfen nicht ins Wasser geworfen werden, da sie durch Fäulnis die Wasserqualität verschlechtern und Fischkrankheiten verbreiten können. Sie müssen daher ordnungsgemäß mitgenommen und entsorgt werden."
+  },
+  "Rechtskunde (Rk)::3": {
+    "richtige_antwort": "b",
+    "erklaerung": "Flusskrebse atmen über Kiemen und ersticken in kleinen, unbelüfteten Wasserbehältern schnell an Sauerstoffmangel. Auf einer feuchten Unterlage in einem luftdurchlässigen, kühlen Behältnis bleiben die Kiemen funktionsfähig und die Tiere überstehen einen vorübergehenden Transport unbeschadet."
+  },
+  "Rechtskunde (Rk)::4": {
+    "richtige_antwort": "c",
+    "erklaerung": "Nach § 42a des Waffengesetzes greift das Führverbot für feststehende Messer über 12 cm Klingenlänge nicht bei einem berechtigten Interesse, zu dem ausdrücklich die Ausübung der Fischerei und Jagd zählt. Außerhalb dieser Tätigkeit müssen solche Messer in einem verschlossenen Behältnis transportiert werden."
+  },
+  "Rechtskunde (Rk)::5": {
+    "richtige_antwort": "a",
+    "erklaerung": "Das Fischereirecht liegt in der Gesetzgebungskompetenz der Bundesländer, sodass jedes Land eigene Fischereigesetze und -verordnungen erlässt. Daher können Mindestmaße und Schonzeiten je nach regionalen Bestandsverhältnissen von Bundesland zu Bundesland abweichen."
+  },
+  "Rechtskunde (Rk)::6": {
+    "richtige_antwort": "a",
+    "erklaerung": "Nach § 1 Tierschutzgesetz darf keinem Tier ohne vernünftigen Grund Schmerzen, Leiden oder Schäden zugefügt werden. Das Fangen von Fischen allein aus Wettbewerbs- oder Gewinnstreben ohne Verwertungs- oder Hegeziel bietet keinen solchen vernünftigen Grund, weshalb Wettfischen verboten ist."
+  },
+  "Rechtskunde (Rk)::7": {
+    "richtige_antwort": "a",
+    "erklaerung": "Im deutschen Tierschutz- und Fischereirecht gilt als gesichert, dass Fische Stress und Leid empfinden können und daher schonend behandelt werden müssen. Ob Fische Schmerzen bewusst wie Säugetiere wahrnehmen, wird in der Wissenschaft weiterhin unterschiedlich bewertet und ist nicht abschließend geklärt."
+  },
+  "Rechtskunde (Rk)::8": {
+    "richtige_antwort": "b",
+    "erklaerung": "Fang, langer Drill, Aufenthalt an der Luft und beengte Hälterung lösen bei Fischen messbare physiologische Stressreaktionen aus. Deshalb müssen alle Fang- und Handhabungsvorgänge möglichst kurz und schonend gestaltet werden."
+  },
+  "Rechtskunde (Rk)::9": {
+    "richtige_antwort": "a",
+    "erklaerung": "Angelgerät muss so gewählt werden, dass der Zielfisch zuverlässig und waidgerecht ohne überlangen Drill oder Schnurbruch gelandet werden kann. Zweckmäßigkeit und Tierschutz stehen daher rechtlich und fachlich vor Kostenfragen."
+  },
+  "Rechtskunde (Rk)::10": {
+    "richtige_antwort": "c",
+    "erklaerung": "Ein unmittelbarer Anhieb setzt den Haken meist sicher im vorderen Maulbereich, sodass untermaßige oder geschonte Fische schonend abgehakt werden können. Wartet man zu lange, schluckt der Fisch den Köder tief hinunter und erleidet oft tödliche innere Verletzungen."
+  },
+  "Rechtskunde (Rk)::11": {
+    "richtige_antwort": "a",
+    "erklaerung": "Für eine wirksame, tierschutzgerechte Betäubung muss der Schlag mit dem Schlagholz gezielt die Schädeldecke über dem Gehirn treffen. Erst nach der Betäubung wird der Fisch durch einen Entblutungsschnitt getötet."
+  },
+  "Rechtskunde (Rk)::12": {
+    "richtige_antwort": "b",
+    "erklaerung": "Das Tierschutzgesetz erlaubt das Angeln nur aus einem vernünftigen Grund, insbesondere zur Nahrungsgewinnung oder Hege. Wer pauschal jeden gefangenen Fisch ohne Hegegrund zurücksetzt (totales Catch & Release), handelt womöglich ohne vernünftigen Grund und verstößt gegen § 1 TierSchG."
+  },
+  "Rechtskunde (Rk)::13": {
+    "richtige_antwort": "c",
+    "erklaerung": "Durch ständige Überwachung ausgelegter Ruten wird jeder Biss sofort bemerkt, sodass der Fisch zeitnah gelandet und versorgt werden kann. Unbeaufsichtigte Angeln führen dagegen zu langen Fluchtversuchen, Festsetzen in Hindernissen oder tief geschluckten Haken."
+  },
+  "Rechtskunde (Rk)::14": {
+    "richtige_antwort": "c",
+    "erklaerung": "An der Luft verkleben die feinen Kiemenblättchen des Fisches, sodass er keinen Sauerstoff mehr aufnehmen kann und langsam erstickt. Zudem verursacht längerer Luftkontakt starken Stress und schädigt die empfindliche Schleimhaut."
+  },
+  "Rechtskunde (Rk)::15": {
+    "richtige_antwort": "b",
+    "erklaerung": "Die äußere Schleimschicht schützt den Fisch vor Krankheitserregern, Pilzen und Parasiten. Trockene Hände oder Tücher reiben diese Schutzschicht ab, sodass zurückgesetzte Fische später leicht verpilzen oder erkranken können."
+  },
+  "Rechtskunde (Rk)::16": {
+    "richtige_antwort": "c",
+    "erklaerung": "Der Biotopschutz des Bundesnaturschutzgesetzes (BNatSchG) schützt ökologisch besonders wertvolle Lebensräume (Biotope) vor Zerstörung oder erheblicher Beeinträchtigung, um die darin lebenden Arten zu bewahren. Ein allgemeines Betretungsverbot für sämtliche Wälder oder Wiesen ergibt sich daraus nicht."
+  },
+  "Rechtskunde (Rk)::17": {
+    "richtige_antwort": "c",
+    "erklaerung": "Die Hegepflicht verpflichtet den Fischereiberechtigten oder Pächter, durch angepasste Bewirtschaftung und Besatz einen gesunden, artenreichen und dem Gewässer entsprechenden standortgerechten Fischbestand zu erhalten. Ziel ist das ökologische Gleichgewicht und nicht eine bloße Ertragsmaximierung."
+  },
+  "Rechtskunde (Rk)::18": {
+    "richtige_antwort": "a",
+    "erklaerung": "§ 1 des Tierschutzgesetzes enthält das zentrale Verbot, einem Tier ohne vernünftigen Grund Schmerzen, Leiden oder Schäden zuzufügen. Dieses Prinzip gilt für alle Wirbeltiere und bildet die rechtliche Grundlage für die waidgerechte Fischerei."
+  },
+  "Rechtskunde (Rk)::19": {
+    "richtige_antwort": "b",
+    "erklaerung": "Auf Bundeswasserstraßen hat der Schiffsverkehr Vorrang, weshalb Angler weder die Fahrrinne noch Schleusen- oder Anlegebereiche behindern dürfen. Einschränkungen ergeben sich aus der Schifffahrtsordnung, nicht aber ein generelles Verbot für bestimmte unbefestigte Boote."
+  },
+  "Rechtskunde (Rk)::20": {
+    "richtige_antwort": "c",
+    "erklaerung": "Mit einem Fischereipachtvertrag überträgt der Inhaber des Fischereirechts die Ausübung dieses Rechts befristet gegen Pachtzins auf einen Pächter (z. B. einen Verein). Einzelne Angler schließen dagegen Erlaubnisverträge ab und erhalten einen Erlaubnisschein."
+  },
+  "Rechtskunde (Rk)::21": {
+    "richtige_antwort": "a",
+    "erklaerung": "Das Befahren von Gewässern mit Wasserfahrzeugen kann durch Landeswassergesetze, Schutzgebietsverordnungen, Schifffahrtsregeln oder Eigentümervorgaben eingeschränkt oder ganz verboten sein. Vor dem Einsatz eines Bootes müssen daher stets die örtlichen Rechtsvorschriften geprüft werden."
+  },
+  "Rechtskunde (Rk)::22": {
+    "richtige_antwort": "a",
+    "erklaerung": "Neben dem Landesfischereirecht gelten beim Angeln unmittelbar das Naturschutz- und Artenschutzrecht sowie das Tierschutzgesetz. Nur wer diese Vorgaben kennt, kann geschützte Arten sicher erkennen und jeden Fang sachgerecht behandeln."
+  },
+  "Rechtskunde (Rk)::23": {
+    "richtige_antwort": "a",
+    "erklaerung": "Da das Betäuben und Töten von Tieren in der Öffentlichkeit sensibel verfolgt wird, muss es stets ruhig, sachkundig und tierschutzgerecht erfolgen. Ein verantwortungsvolles Verhalten schützt die Tiere vor Leid und wahrt das Ansehen der Angelfischerei."
+  },
+  "Rechtskunde (Rk)::24": {
+    "richtige_antwort": "b",
+    "erklaerung": "Ein Baglimit (Tagesfangbegrenzung) legt fest, wie viele Fische einer bestimmten Art ein Angler höchstens pro Tag entnehmen darf. Es bezieht sich auf die Stückzahl und nicht auf das Gesamtgewicht oder die Zahl der Angeltage."
+  },
+  "Rechtskunde (Rk)::25": {
+    "richtige_antwort": "a",
+    "erklaerung": "Die EU-Wasserrahmenrichtlinie verpflichtet die Mitgliedstaaten, natürliche Oberflächengewässer in einen guten ökologischen und chemischen Zustand zu bringen bzw. bei künstlichen oder stark veränderten Gewässern das gute ökologische Potenzial zu erreichen. Eine künstliche Nährstoffanreicherung widerspricht diesem Ziel."
+  },
+  "Rechtskunde (Rk)::26": {
+    "richtige_antwort": "b",
+    "erklaerung": "Eine ganzjährige Schonzeit bedeutet, dass eine gefährdete Fischart das gesamte Jahr über nicht gezielt befischt und nicht entnommen werden darf. Das Gewässer selbst bleibt für andere Arten befischbar; Beifänge müssen schonend zurückgesetzt werden."
+  },
+  "Rechtskunde (Rk)::27": {
+    "richtige_antwort": "b",
+    "erklaerung": "Das Mindestmaß (Schonmaß) gibt die gesetzliche Mindestlänge an, die ein Fisch erreicht haben muss, bevor er entnommen werden darf. Dadurch sollen Fische mindestens einmal ablaichen können, um den Bestand zu sichern."
+  },
+  "Rechtskunde (Rk)::28": {
+    "richtige_antwort": "c",
+    "erklaerung": "Die Schonzeit schützt eine bestimmte Fischart meist während ihrer Laichzeit vor gezielter Befischung und Entnahme, damit sie sich ungestört fortpflanzen kann. Andere Arten dürfen im selben Gewässer weiterhin beangelt werden."
+  },
+  "Rechtskunde (Rk)::29": {
+    "richtige_antwort": "a",
+    "erklaerung": "Der wasserrechtliche Gemeingebrauch erlaubt jedermann eine einfache, unschädliche Nutzung öffentlicher Gewässer (wie Baden oder Bootfahren ohne Motor) ohne behördliche Genehmigung. Das Fischen gehört nicht zum Gemeingebrauch, sondern erfordert Fischereirecht und Erlaubnisschein."
+  },
+  "Rechtskunde (Rk)::30": {
+    "richtige_antwort": "a",
+    "erklaerung": "Nachhaltige Fischerei entnimmt nur so viel vom natürlichen Zuwachs, dass sich die Bestände dauerhaft selbst erhalten und regenerieren können. Eine Überfischung oder reine Ausgleichsbesatzwirtschaft ohne Rücksicht auf die Bestandsstabilität ist nicht nachhaltig."
+  },
+  "Rechtskunde (Rk)::31": {
+    "richtige_antwort": "b",
+    "erklaerung": "Nach der Tierschutz-Schlachtverordnung darf nur derjenige Wirbeltiere wie Fische betäuben und töten, der die nötige Sachkunde (Kenntnisse und Fähigkeiten) besitzt. Diese Sachkunde wird durch die Fischerprüfung nachgewiesen, nicht durch die bloße Besitzdauer eines Scheins."
+  },
+  "Rechtskunde (Rk)::32": {
+    "richtige_antwort": "a",
+    "erklaerung": "Reines Wettfischen ohne vernünftigen Verwertungs- oder Hegegrund ist tierschutzwidrig und daher verboten. Gemeinschafts- oder Hegefischen sind dagegen zulässig, wenn sie der Bestandsregulierung und sinnvollen Verwertung dienen."
+  },
+  "Rechtskunde (Rk)::33": {
+    "richtige_antwort": "b",
+    "erklaerung": "In Schutzgebieten (z. B. Naturschutz- oder FFH-Gebieten) können Verordnungen je nach Schutzzweck bestimmte Angelzeiten, Uferbereiche oder Methoden einschränken oder ein völliges Angelverbot festlegen. Ein generelles Verbot in jedem Schutzgebiet besteht jedoch nicht."
+  },
+  "Rechtskunde (Rk)::36": {
+    "richtige_antwort": "c",
+    "erklaerung": "Schlingen, Reißangeln und Harpunen verletzen Fische schwer und ungezielt und sind deshalb nach dem Fischereirecht als tierschutzwidrige Fanggeräte verboten. Netze, Reusen oder Langleinen können hingegen in der Berufsfischerei oder zur Hege erlaubt sein."
+  },
+  "Rechtskunde (Rk)::38": {
+    "richtige_antwort": "b",
+    "erklaerung": "Aufgrund ihrer besonderen Anatomie und Zählebigkeit erlaubt die Tierschutz-Schlachtverordnung ausschließlich bei Aalen und Plattfischen eine sofortige Tötung durch spezielle Schnitte ohne vorherige Betäubung. Alle anderen Fischarten (einschließlich Karpfenartiger) müssen zuvor betäubt werden."
+  },
+  "Rechtskunde (Rk)::39": {
+    "richtige_antwort": "a",
+    "erklaerung": "Nach § 30 BNatSchG zählen naturnahe Bereiche fließender und stehender Binnengewässer einschließlich ihrer Ufer- und Wasservegetation zu den gesetzlich geschützten Biotopen. Gewerbliche Kiesgruben oder bloße Ackerbrachen fallen nicht automatisch darunter."
+  },
+  "Rechtskunde (Rk)::40": {
+    "richtige_antwort": "b",
+    "erklaerung": "Mit dem Innehaben eines Fischereirechts ist gesetzlich die Hegepflicht verbunden, also die Verantwortung für einen gesunden, artenreichen und dem Gewässer angepassten Fischbestand. Eine Pflicht zum regelmäßigen Angeln oder zur Entfernung von Raubfischen gibt es nicht."
+  },
+  "Rechtskunde (Rk)::41": {
+    "richtige_antwort": "a",
+    "erklaerung": "Der sichtbare Augendrehreflex beweist, dass der Fisch bei vollem Bewusstsein und nicht betäubt ist. Das unnötige Zurschaustellen lebender, unbetäubter Fische an der Luft für Fotos verlängert deren Leiden ohne vernünftigen Grund und kann nach dem Tierschutzgesetz angezeigt werden."
+  },
+  "Rechtskunde (Rk)::42": {
+    "richtige_antwort": "c",
+    "erklaerung": "Der Fisch wird zuerst sicher gekeschert und mit dem Maßband geprüft; ist er maßig und nicht geschont, wird er sofort mit dem Schlagholz betäubt, mit dem scharfen Messer durch Entbluten getötet und erst anschließend vom Haken gelöst. So erspart man dem Fisch das schmerzhafte Abhaken bei vollem Bewusstsein."
+  },
+  "Rechtskunde (Rk)::43": {
+    "richtige_antwort": "a",
+    "erklaerung": "Die Tierschutz-Schlachtverordnung schreibt vor, Fische (mit Ausnahme von Aalen und Plattfischen) zuerst durch einen gezielten Kopfschlag zu betäuben und unmittelbar danach durch einen Kiemenrundschnitt oder Herzstich zu entbluten. Ein bloßer Wirbelsäulenschnitt oder das sofortige Ausnehmen ohne vorheriges Entbluten ist nicht zulässig."
+  },
+  "Rechtskunde (Rk)::44": {
+    "richtige_antwort": "c",
+    "erklaerung": "Die Tierschutz-Schlachtverordnung regelt bundesweit verbindlich die zulässigen Verfahren zum Betäuben und Töten von Schlachttieren einschließlich Fischen. Wild- und Artenschutzverordnungen betreffen diese Handhabung nicht."
+  },
+  "Rechtskunde (Rk)::45": {
+    "richtige_antwort": "a",
+    "erklaerung": "Tagesfangbegrenzungen (Baglimits) sind ein Instrument der Hege, um Fischbestände vor lokaler Übernutzung durch hohe Entnahmemengen zu schützen und eine nachhaltige Bewirtschaftung zu sichern. Sie begrenzen die Entnahmemenge pro Angler, nicht die Zahl der Angler am Gewässer."
+  },
+  "Rechtskunde (Rk)::46": {
+    "richtige_antwort": "b",
+    "erklaerung": "Das zentrale Gebot des § 1 Tierschutzgesetz untersagt es, einem Tier ohne vernünftigen Grund Schmerzen, Leiden oder Schäden zuzufügen. Es gilt uneingeschränkt für alle Wirbeltiere einschließlich Fische und kann durch keinen Erlaubnisschein außer Kraft gesetzt werden."
+  },
+  "Rechtskunde (Rk)::47": {
+    "richtige_antwort": "c",
+    "erklaerung": "Zum waidgerechten Betäuben dient ein geeigneter stumpfer Gegenstand wie ein Schlagholz, das die Schlagkraft gezielt auf die Schädeldecke überträgt und sofortige Bewusstlosigkeit bewirkt. Scharfkantige oder unhandlich schwere Gegenstände erhöhen das Risiko von Fehlschlägen und Verletzungen."
+  },
+  "Rechtskunde (Rk)::48": {
+    "richtige_antwort": "c",
+    "erklaerung": "Für das rasche und saubere Durchtrennen der Blutgefäße beim Kiemenrundschnitt oder Herzstich wird ein geeignetes scharfes Messer benötigt. Beliebige scharfkantige Gegenstände oder ein Schlagholz sind für den Tötungsschnitt nicht geeignet."
+  },
+  "Rechtskunde (Rk)::50": {
+    "richtige_antwort": "b",
+    "erklaerung": "Nach der Tierschutz-Schlachtverordnung müssen Aale durch einen die Wirbelsäule durchtrennenden Stich direkt hinter dem Kopf und das sofortige Herausnehmen der Eingeweide einschließlich des Herzens getötet werden. Ein alleiniger Gehirn-, Kiemen- oder Herzstich reicht wegen der Anatomie des Aals nicht aus."
+  },
+  "Rechtskunde (Rk)::52": {
+    "richtige_antwort": "b",
+    "erklaerung": "Plattfische werden nach der Tierschutz-Schlachtverordnung durch einen schnellen Schnitt getötet, der gleichzeitig die Kehle und die Wirbelsäule durchtrennt. Wegen ihrer flachen Körperform ist ein Betäubungsschlag auf das Gehirn nicht erforderlich und schwer ausführbar."
+  },
+  "Rechtskunde (Rk)::53": {
+    "richtige_antwort": "c",
+    "erklaerung": "Mittlere und größere Fische werden sicher mit einem ausreichend großen Unterfangkescher gelandet, damit der Fischkörper gestützt wird und der Haken nicht ausschlitzt. Senk- und Wurfnetze sind dagegen eigenständige Fanggeräte und keine Landehilfen."
+  },
+  "Rechtskunde (Rk)::54": {
+    "richtige_antwort": "b",
+    "erklaerung": "Eine stets gespannte Schnur verhindert das Abschütteln des Hakens, während ein möglichst kurzer, kontrollierter Drill ohne Schnurbruch Stress und Erschöpfung des Fisches minimiert. Loses Schnurgeben gefährdet den sicheren Fang und verlängert den Drill unnötig."
+  },
+  "Rechtskunde (Rk)::55": {
+    "richtige_antwort": "c",
+    "erklaerung": "Nicht entnommene (z. B. untermaßige oder geschonte) Fische müssen besonders schonend mit nassen Händen abgehakt und sofort ins Fanggewässer zurückgesetzt werden, um die Schleimhaut und die Überlebenschancen zu wahren. Eine Hälterung, langes Wiegen oder Fotografieren wäre tierschutzwidrig."
+  },
+  "Rechtskunde (Rk)::56": {
+    "richtige_antwort": "c",
+    "erklaerung": "Da das Binnenfischereirecht Ländersache ist, sind Mindestmaße in den Fischereigesetzen und -verordnungen der Bundesländer festgelegt; für bestimmte Arten wie Meeresfische oder den Aal können zusätzlich unmittelbar geltende EU-Verordnungen Maße vorgeben."
+  },
+  "Rechtskunde (Rk)::57": {
+    "richtige_antwort": "a",
+    "erklaerung": "Schonzeiten werden vorrangig durch die Fischereigesetze und Fischereiverordnungen der jeweiligen Bundesländer festgelegt. Ergänzend gelten für bestimmte Arten unmittelbar anwendbare Vorschriften der EU (z. B. Meeresschutz/Aal) und des Bundes (Artenschutz)."
+  },
+  "Rechtskunde (Rk)::58": {
+    "richtige_antwort": "a",
+    "erklaerung": "Kann ein Fisch wegen steiler Ufermauern, Brücken oder dichter Hindernisse nicht sicher gelandet werden, drohen Schnurbruch und schwere Verletzungen durch abgerissene Haken. Aus Tierschutzgründen muss der Fischfang an solchen Stellen unterbleiben."
+  },
+  "Rechtskunde (Rk)::59": {
+    "richtige_antwort": "a",
+    "erklaerung": "Beim Betäubungserfolg fällt der Augendrehreflex aus: Dreht man den Fisch auf die Seite, bewegt sich das Auge nicht mehr reflexartig in die Waagerechte mit. Flossen- oder Kiemenbewegungen können dagegen kurzzeitig noch unbewusst auftreten und sind kein sicheres Merkmal."
+  },
+  "Rechtskunde (Rk)::60": {
+    "richtige_antwort": "c",
+    "erklaerung": "Da Schonzeiten, Mindestmaße, Fanglimits, Sperrgebiete und erlaubte Fanggeräte je nach Bundesland und Gewässer unterschiedlich geregelt sind, muss man sich vor Beginn des Angelns zwingend über alle örtlich geltenden Vorschriften informieren."
+  },
+  "Rechtskunde (Rk)::61": {
+    "richtige_antwort": "a",
+    "erklaerung": "Das Fischereirecht ermächtigt ausschließlich dazu, herrenlose Fische (und fischereirechtlich gleichgestellte Tiere) im Gewässer zu hegen, zu fangen und sich anzueignen. Muscheln, Schnecken oder Wasserpflanzen sind davon ebenso wenig erfasst wie bereits fremdes Eigentum."
+  },
+  "Gerätekunde (Gk)::2": {
+    "richtige_antwort": "a",
+    "erklaerung": "Beim Fliegenfischen wird die leichte Kunstfliege durch das Eigengewicht der speziellen Flugschnur geworfen, wofür man einfache Fliegenrollen als Schnurspeicher nutzt. Eine Stationärrolle ist dafür ungeeignet, eignet sich aber gut zum Spinn- und Meeresangeln."
+  },
+  "Gerätekunde (Gk)::3": {
+    "richtige_antwort": "b",
+    "erklaerung": "Übersteigt die Gewässertiefe die Rutenlänge, lässt sich eine Montage mit Feststellpose kaum noch werfen. Eine Laufpose gleitet auf der Schnur bis zum eingestellten Stopper und ermöglicht so das Fischen in größerer Tiefe."
+  },
+  "Gerätekunde (Gk)::4": {
+    "richtige_antwort": "b",
+    "erklaerung": "Das angegebene Wurfgewicht markiert die Belastungsgrenze des Rutenblanks beim Auswerfen. Wird ein deutlich schwererer Köder oder ein zu schweres Blei geworfen, kann die Rute überlastet werden und brechen."
+  },
+  "Gerätekunde (Gk)::5": {
+    "richtige_antwort": "b",
+    "erklaerung": "Geflochtene Schnüre bestehen aus vielen Einzelfasern, in deren Zwischenräume Wasser eindringt. Bei starkem Frost gefriert dieses Wasser in der Schnur, wodurch sie steif wird, brüchig reagiert und reißen kann."
+  },
+  "Gerätekunde (Gk)::6": {
+    "richtige_antwort": "c",
+    "erklaerung": "Ein Drilling ist ein einzelner Angelhaken, bei dem drei Hakenschenkel mit jeweils einer Spitze an einem gemeinsamen Öhr oder Plättchen zusammengefasst sind. Er wird häufig an Kunstködern oder beim Raubfischangeln verwendet."
+  },
+  "Gerätekunde (Gk)::7": {
+    "richtige_antwort": "b",
+    "erklaerung": "Durch regelmäßige Kontrolle der Ringe auf Rillen, Risse und feste Bindungen verhindert man Schnurschäden beim Wurf und Drill. Scharfe Kanten an beschädigten Ringeinlagen können die Schnur sonst schnell durchscheuern."
+  },
+  "Gerätekunde (Gk)::9": {
+    "richtige_antwort": "b",
+    "erklaerung": "In Gewässern mit Berufsfischerei liegen oft Reusen, Netze oder Aalschnüre unter der Wasseroberfläche, die kaum sichtbar sind. Angler müssen Abstand halten, um Verwicklungen und Schäden an den Fanggeräten zu vermeiden."
+  },
+  "Gerätekunde (Gk)::10": {
+    "richtige_antwort": "c",
+    "erklaerung": "Trockenfliegen sind so gebunden und oft gefettet, dass sie auf der Wasseroberfläche treiben und dort lebende Insekten imitieren. Sinkende Muster bezeichnet man dagegen als Nassfliegen oder Nymphen."
+  },
+  "Gerätekunde (Gk)::11": {
+    "richtige_antwort": "c",
+    "erklaerung": "Ein Knicklicht erzeugt durch eine chemische Reaktion nach dem Knicken eigenes Licht und dient nachts als Bissanzeiger auf der Pose oder Rutenspitze. Als Köder oder Taschenlampe wird es nicht eingesetzt."
+  },
+  "Gerätekunde (Gk)::12": {
+    "richtige_antwort": "a",
+    "erklaerung": "Eine Köderfischsenke ist ein flaches, meist quadratisches Senknetz an einem Bügel, das auf den Grund abgelassen und zum Fang kleiner Köderfische zügig hochgezogen wird."
+  },
+  "Gerätekunde (Gk)::13": {
+    "richtige_antwort": "c",
+    "erklaerung": "Mit einer Ködernadel lassen sich Köder wie Würmer, tote Köderfische oder Boilies sauber durchstechen und auf das Vorfach oder den Haken aufziehen. Zum Hakenlösen dient hingegen ein Hakenlöser oder eine Arterienklemme."
+  },
+  "Gerätekunde (Gk)::14": {
+    "richtige_antwort": "c",
+    "erklaerung": "Monofile Schnüre bestehen aus einem einzigen durchgehenden Kunststofffaden (meist Nylon oder Fluorocarbon). Im Gegensatz zu multifilen Schnüren sind sie nicht aus mehreren Fasern geflochten."
+  },
+  "Gerätekunde (Gk)::15": {
+    "richtige_antwort": "b",
+    "erklaerung": "Multifile Schnüre werden aus vielen feinen Einzelfäden gedreht oder geflochten. Dadurch erreichen sie bei sehr geringem Durchmesser eine hohe Tragkraft und nahezu keine Dehnung."
+  },
+  "Gerätekunde (Gk)::16": {
+    "richtige_antwort": "c",
+    "erklaerung": "Eine Steckrute besteht aus zwei oder mehr Einzelteilen, die vor dem Angeln zusammengesteckt werden. Teile, die man ineinanderschiebt, kennzeichnen dagegen eine Teleskoprute."
+  },
+  "Gerätekunde (Gk)::18": {
+    "richtige_antwort": "b",
+    "erklaerung": "Bei der Multirolle dreht sich die quer zur Rute gelagerte Schnurspule sowohl beim Auswerfen als auch beim Einholen mit. Dadurch unterscheidet sie sich grundlegend von der Stationärrolle."
+  },
+  "Gerätekunde (Gk)::19": {
+    "richtige_antwort": "a",
+    "erklaerung": "Das Kennzeichen der Stationärrolle ist die beim Einholen stillstehende Spule, auf die ein rotierender Schnurfangbügel die Schnur aufwickelt. Die Spulenachse liegt dabei parallel zum Rutenschaft."
+  },
+  "Gerätekunde (Gk)::20": {
+    "richtige_antwort": "c",
+    "erklaerung": "Eine Feederrute ist für das Grundangeln mit Futterkorb konzipiert und besitzt eine sehr sensible, meist austauschbare Endspitze. Diese zeigt schon feine Bisse durch deutliches Zittern oder Biegen an."
+  },
+  "Gerätekunde (Gk)::21": {
+    "richtige_antwort": "a",
+    "erklaerung": "Risse oder Einkerbungen in den Schnurlaufringen wirken wie Schmirgelpapier auf die Hauptschnur. Die dabei entstehenden Beschädigungen schwächen die Schnur und führen im Drill häufig zum Abriss."
+  },
+  "Gerätekunde (Gk)::22": {
+    "richtige_antwort": "c",
+    "erklaerung": "Bei einer Teleskoprute wird die empfindliche Spitze stets zuletzt eingeschoben (und beim Aufbau zuerst ausgezogen), um ein Verkanten oder Abbrechen zu vermeiden. Alle Segmente sollten behutsam und ohne Gewalt zusammengeschoben werden."
+  },
+  "Gerätekunde (Gk)::23": {
+    "richtige_antwort": "a",
+    "erklaerung": "Durch das Anfeuchten vor dem Zuziehen gleitet die monofile Schnur reibungsarm zusammen. Trockenes oder ruckartiges Zuziehen erzeugt Reibungswärme, die das Material anschmilzt und die Knotenfestigkeit stark mindert."
+  },
+  "Gerätekunde (Gk)::24": {
+    "richtige_antwort": "b",
+    "erklaerung": "Aufgeraute Schnurabschnitte verlieren erheblich an Tragkraft und sollten abgeschnitten werden, um Fischverluste durch Abriss zu verhindern. Abgeschnittene Schnurreste müssen mitgenommen und ordnungsgemäß entsorgt werden, damit sie keine Tiere gefährden."
+  },
+  "Gerätekunde (Gk)::25": {
+    "richtige_antwort": "a",
+    "erklaerung": "Brandungsangeln ist das Grundangeln vom Meeresstrand aus, bei dem schwere Montagen weit über die brechenden Wellen hinaus geworfen werden. So erreicht man vom Ufer aus fischreiche Sandbänke und Rinnen."
+  },
+  "Gerätekunde (Gk)::26": {
+    "richtige_antwort": "a",
+    "erklaerung": "Beim Watfischen steht oder geht der Angler mit Wathose oder Watstiefeln direkt im flachen Wasser. Dadurch vergrößert sich die Wurfweite und schwer zugängliche Uferbereiche lassen sich umgehen."
+  },
+  "Gerätekunde (Gk)::27": {
+    "richtige_antwort": "c",
+    "erklaerung": "Eine Pose (Schwimmer) besitzt Auftrieb, trägt den Köder in der gewünschten Wassertiefe und zeigt Bisse durch Abtauchen, Wandern oder Aufsteigen an."
+  },
+  "Gerätekunde (Gk)::28": {
+    "richtige_antwort": "b",
+    "erklaerung": "Ein Schonhaken besitzt keinen Widerhaken und lässt sich dadurch besonders schnell und gewebeschonend aus dem Fischmaul lösen. Eine Hakenspitze hat er selbstverständlich weiterhin."
+  },
+  "Gerätekunde (Gk)::29": {
+    "richtige_antwort": "a",
+    "erklaerung": "Streetfishing bezeichnet das mobile Angeln im städtischen Raum, etwa an Kanälen, Hafenbecken oder innerstädtischen Flussabschnitten, meist mit leichtem Gepäck."
+  },
+  "Gerätekunde (Gk)::30": {
+    "richtige_antwort": "a",
+    "erklaerung": "Beim Heißräuchern liegen die Temperaturen im Räucherofen über 65 °C (oft 70–90 °C), sodass der Fisch während des Räucherns zugleich durchgegart wird. Niedrige Temperaturen bis 20 °C gehören zum Kalträuchern."
+  },
+  "Gerätekunde (Gk)::31": {
+    "richtige_antwort": "c",
+    "erklaerung": "Beim Kalträuchern wird der Fisch über längere Zeit bei höchstens 20 °C im kalten Rauch aromatisiert und haltbar gemacht, ohne dass das Eiweiß durch Hitze gegart wird."
+  },
+  "Gerätekunde (Gk)::33": {
+    "richtige_antwort": "b",
+    "erklaerung": "Ein Blinker besteht aus einem gewölbten Metallblatt, das beim Einholen taumelnde Bewegungen ausführt und Lichtreflexe aussendet. Im Gegensatz zum Spinner besitzt er kein um eine starre Achse rotierendes Blatt."
+  },
+  "Gerätekunde (Gk)::34": {
+    "richtige_antwort": "c",
+    "erklaerung": "Boilies sind runde, gekochte Teigköder für Karpfen und andere Cypriniden. Durch das Kochen entsteht eine feste Außenhaut, die Kleinfischen widersteht und lange am Grund hält."
+  },
+  "Gerätekunde (Gk)::35": {
+    "richtige_antwort": "c",
+    "erklaerung": "Ein Pilker ist ein schwerer, meist fischförmiger Metallköder für die Meeresangelei. Durch rhythmisches Heben und Senken der Rute taumelt er zum Grund und imitiert einen verletzten Beutefisch."
+  },
+  "Gerätekunde (Gk)::36": {
+    "richtige_antwort": "b",
+    "erklaerung": "Beim Schleppangeln (Trolling) zieht man einen oder mehrere Köder in größerem Abstand hinter einem fahrenden Boot her. So lassen sich große Wasserflächen effektiv nach Raubfischen absuchen."
+  },
+  "Gerätekunde (Gk)::37": {
+    "richtige_antwort": "c",
+    "erklaerung": "Ein Rod-Pod ist ein stabiles Gestell zur Ablage mehrerer Angelruten, das vor allem beim Ansitzangeln auf Karpfen auf hartem oder unebenem Untergrund genutzt wird."
+  },
+  "Gerätekunde (Gk)::38": {
+    "richtige_antwort": "c",
+    "erklaerung": "Die Schnur sollte so stark sein, dass sie den Zielfisch sicher hält, und der Haken so groß, dass er gut fasst und nicht tief geschluckt wird. Zu dünne Schnüre riskieren Abrisse und zu kleine Haken verletzen untermaßige Fische unnötig."
+  },
+  "Gerätekunde (Gk)::39": {
+    "richtige_antwort": "b",
+    "erklaerung": "Rute, Schnur und Haken müssen harmonisch aufeinander abgestimmt sein: Große Haken und starke Schnüre erfordern eine steifere Rute zum sicheren Setzen des Hakens, während feine Montagen eine weichere Spitze als Puffer gegen Schnurbruch brauchen."
+  },
+  "Gerätekunde (Gk)::40": {
+    "richtige_antwort": "c",
+    "erklaerung": "Der Wirbel muss eine höhere Tragkraft als die Hauptschnur besitzen, damit er bei starker Belastung nicht als schwächstes Glied versagt. Die geplante Sollbruchstelle liegt idealerweise am Vorfach."
+  },
+  "Gerätekunde (Gk)::41": {
+    "richtige_antwort": "c",
+    "erklaerung": "Beim Angeln auf Friedfische wie Karpfenartige (Cypriniden) werden Einfachhaken verwendet. Da diese Fische den Köder einsaugen, bietet ein einzelner Haken sicheren Halt und vermeidet unnötige Verletzungen im Maul."
+  },
+  "Gerätekunde (Gk)::42": {
+    "richtige_antwort": "b",
+    "erklaerung": "Das Stippangeln mit leichter, fein ausgebleiter Posenmontage ist die klassische Methode zum gezielten Fang kleiner Weißfische wie Rotaugen, Lauben oder Güstern."
+  },
+  "Gerätekunde (Gk)::43": {
+    "richtige_antwort": "c",
+    "erklaerung": "Aale suchen ihre Nahrung überwiegend am Gewässerboden, weshalb das Grundangeln die gängigste Fangmethode darstellt. Spinn- oder Fliegenfischen sprechen den nachtaktiven Grundfisch kaum an."
+  },
+  "Gerätekunde (Gk)::44": {
+    "richtige_antwort": "b",
+    "erklaerung": "Dorsch und Flunder halten sich küstennah am Meeresboden auf und lassen sich vom Strand aus am besten durch weite Würfe beim Brandungsangeln erreichen."
+  },
+  "Gerätekunde (Gk)::45": {
+    "richtige_antwort": "c",
+    "erklaerung": "Da Forellen sich häufig von Wasserinsekten, Larven und Kleinstlebewesen ernähren, ist das Fliegenfischen mit künstlichen Insektenimitationen eine besonders typische und erfolgreiche Methode."
+  },
+  "Gerätekunde (Gk)::46": {
+    "richtige_antwort": "c",
+    "erklaerung": "Hecht und Zander sind aktive Raubfische, die auf bewegte Köder reagieren und daher klassisch beim Spinnangeln mit Kunstködern beangelt werden."
+  },
+  "Gerätekunde (Gk)::47": {
+    "richtige_antwort": "b",
+    "erklaerung": "Heringe ziehen in großen Schwärmen und lassen sich am besten mit dem Paternoster fangen, einem Vorfach mit mehreren übereinander angebrachten kleinen Anbissstellen."
+  },
+  "Gerätekunde (Gk)::48": {
+    "richtige_antwort": "a",
+    "erklaerung": "Karpfen nehmen ihre Nahrung überwiegend gründelnd vom Gewässerboden auf. Deshalb ist das Grundangeln (etwa mit Boilies, Mais oder Teig) die Standardmethode."
+  },
+  "Gerätekunde (Gk)::49": {
+    "richtige_antwort": "c",
+    "erklaerung": "Rotaugen halten sich oft im Mittelwasser oder in Ufernähe auf und beißen meist vorsichtig. Mit einer empfindlichen Pose beim Posenangeln lassen sich selbst zarte Zupfer gut erkennen."
+  },
+  "Gerätekunde (Gk)::50": {
+    "richtige_antwort": "c",
+    "erklaerung": "Bei einer Selbsthakmontage sorgt ein ausreichend schweres Festblei dafür, dass sich der Haken durch den Widerstand automatisch im Fischmaul festsetzt, sobald der Fisch abzieht. Ein sofortiger kräftiger Anhieb ist daher nicht nötig."
+  },
+  "Gerätekunde (Gk)::51": {
+    "richtige_antwort": "a",
+    "erklaerung": "Da beim Streetfishing in belebten Innenstadtbereichen geangelt wird, muss beim Ausholen, Auswerfen und Drillen stets darauf geachtet werden, keine Passanten durch Haken oder Ruten zu gefährden."
+  },
+  "Gerätekunde (Gk)::52": {
+    "richtige_antwort": "b",
+    "erklaerung": "Ein toter Köderfisch spricht typische Raubfische wie Hecht, Zander und Aal an. Schleien, Karpfen und die meisten anderen Cypriniden sind dagegen überwiegend Friedfische."
+  },
+  "Gerätekunde (Gk)::53": {
+    "richtige_antwort": "a",
+    "erklaerung": "Stürzt der Angler beim Watfischen, kann Wasser in die Wathose laufen und den Körper schwer nach unten ziehen, was das Aufstehen und Schwimmen stark erschwert und zu Ertrinkungsgefahr führt. Ein eng sitzender Watgürtel mindert dieses Risiko."
+  },
+  "Gerätekunde (Gk)::54": {
+    "richtige_antwort": "c",
+    "erklaerung": "Beim Grundangeln kommen vor allem ruhige Natur- oder Teigköder wie Würmer, tote Köderfische oder Boilies zum Einsatz. Blinker oder Fliegen benötigen dagegen aktive Führung bzw. eine Flugschnur."
+  },
+  "Gerätekunde (Gk)::55": {
+    "richtige_antwort": "b",
+    "erklaerung": "Wattwürmer, Seeringelwürmer und Fischfetzen sind klassische Salzwasserköder für das Brandungsangeln, da sie der natürlichen Nahrung von Dorsch und Plattfischen entsprechen."
+  },
+  "Gerätekunde (Gk)::56": {
+    "richtige_antwort": "a",
+    "erklaerung": "Beim Fliegenfischen werden nahezu gewichtslose Kunstköder wie Trocken- und Nassfliegen, Nymphen oder Streamer mithilfe der schweren Flugschnur präsentiert. Blinker oder Wobbler gehören zum Spinnangeln."
+  },
+  "Gerätekunde (Gk)::57": {
+    "richtige_antwort": "a",
+    "erklaerung": "Für das Schleppangeln vom fahrenden Boot werden vor allem laufstabile Kunstköder wie Wobbler, Blinker und Gummifische genutzt, die durch die Fahrtgeschwindigkeit selbstständig verlockend arbeiten."
+  },
+  "Gerätekunde (Gk)::58": {
+    "richtige_antwort": "a",
+    "erklaerung": "Beim Spinnangeln werden aktive Kunstköder wie Blinker, Spinner oder Twister ausgeworfen und eingeholt, um durch Bewegung und Druckwellen Raubfische zum Anbiss zu reizen."
+  },
+  "Gerätekunde (Gk)::59": {
+    "richtige_antwort": "c",
+    "erklaerung": "Maden, Mais und Teig sind klassische Friedfischköder für das Stippangeln, weil sie sich leicht am kleinen Haken befestigen lassen und Weißfische schnell anlocken."
+  },
+  "Gerätekunde (Gk)::60": {
+    "richtige_antwort": "a",
+    "erklaerung": "Steckruten bestehen aus wenigen längeren Segmenten und haben daher ein deutlich größeres Transportmaß als zusammengeschobene Teleskopruten. In puncto Aktion und Empfindlichkeit sind sie meist sogar überlegen."
+  },
+  "Gerätekunde (Gk)::61": {
+    "richtige_antwort": "a",
+    "erklaerung": "Weil Teleskopruten aus vielen ineinander geschobenen Segmenten mit jeweils unterschiedlichem Durchmesser bestehen, ist ihre Biegekurve (Aktion) bei gleicher Länge meist schlechter als bei einer Steckrute."
+  },
+  "Gerätekunde (Gk)::62": {
+    "richtige_antwort": "c",
+    "erklaerung": "Der Spitzen- bzw. Endring lenkt die Schnur am stärksten ab und nimmt beim Wurf und Drill die größte Reibung sowie die höchste Biegebelastung auf. Deshalb verschleißt er oft schneller als die übrigen Ringe."
+  },
+  "Gerätekunde (Gk)::63": {
+    "richtige_antwort": "a",
+    "erklaerung": "Wird gefangener Fisch zu lange ungekühlt oder unsachgemäß gelagert, vermehren sich Bakterien rasch und Enzyme verändern die Fleischstruktur. Dadurch verdirbt der Fisch schnell und wird ungenießbar."
+  },
+  "Gerätekunde (Gk)::64": {
+    "richtige_antwort": "c",
+    "erklaerung": "Die einstellbare Schnurbremse sorgt dafür, dass bei kräftigen Fluchten Schnur kontrolliert von der Spule abgezogen wird, bevor die Reißfestigkeit der Schnur überschritten wird."
+  },
+  "Gerätekunde (Gk)::66": {
+    "richtige_antwort": "a",
+    "erklaerung": "Ein Wirbel verbindet Hauptschnur und Vorfach frei drehbar miteinander und verhindert so, dass rotierende Köder oder Drehbewegungen des Fisches die Schnur verdrallen."
+  },
+  "Gerätekunde (Gk)::67": {
+    "richtige_antwort": "a",
+    "erklaerung": "Vor Angelbeginn prüft man durch eine Zugprobe die Festigkeit von Schnur, Knoten und Montage und stellt die Rollenbremse passend zur Tragkraft der Schnur ein. So vermeidet man Abrisse beim ersten Biss."
+  },
+  "Gerätekunde (Gk)::68": {
+    "richtige_antwort": "b",
+    "erklaerung": "Der Wobbler besitzt eine Tauchschaufel am Kopfende, über deren Größe und Winkel sich die Lauftiefe sowie die flankende Schwimmbewegung steuern lassen. Blinker und Spinner haben keine Tauchschaufel."
+  },
+  "Gerätekunde (Gk)::70": {
+    "richtige_antwort": "b",
+    "erklaerung": "Die Drahtkrallen des Krallenbleis verhaken sich im sandigen Meeresboden, sodass die Montage auch bei starker Brandung und Strömung liegen bleibt. Leichte Klemm- oder Schrotbleie würden sofort weggespült."
+  },
+  "Gerätekunde (Gk)::72": {
+    "richtige_antwort": "b",
+    "erklaerung": "Kleine auf die Schnur geklemmte Bleischrote ermöglichen das feine, grammgenaue Austarieren einer Pose. Schwere Grund- oder Krallenbleie würden die Pose unter Wasser ziehen."
+  },
+  "Gerätekunde (Gk)::73": {
+    "richtige_antwort": "c",
+    "erklaerung": "Die dunkelrote Niere liegt direkt unterhalb der Wirbelsäule hinter einer dünnen Haut und bleibt beim normalen Entfernen der Eingeweide im Fisch. Sie verdirbt besonders schnell und muss daher separat herausgeschabt werden."
+  },
+  "Gerätekunde (Gk)::74": {
+    "richtige_antwort": "b",
+    "erklaerung": "Durch die engen Biegeradien und das Quetschen der Schnurfasern entsteht im Knoten immer eine Schwachstelle. Deshalb verringert sich die lineare Tragkraft genau an dieser Stelle und die Schnur reißt bei Überlastung dort zuerst."
+  },
+  "Gerätekunde (Gk)::75": {
+    "richtige_antwort": "b",
+    "erklaerung": "Mit einer Lösezange oder einem Hakenlöser lässt sich der Haken gezielt greifen und ohne unnötige Gewebeverletzungen aus dem Fischmaul drehen. Ruckartiges Ziehen reißt Wunden auf und verletzt den Fisch schwer."
+  },
+  "Gerätekunde (Gk)::76": {
+    "richtige_antwort": "a",
+    "erklaerung": "Bei einer Multirolle dreht sich die gesamte Spule beim Auswerfen und Einkurbeln um ihre quer zur Rute stehende Achse. Bei Stationär- und Kapselrollen steht die Spule hingegen fest."
+  },
+  "Gerätekunde (Gk)::77": {
+    "richtige_antwort": "a",
+    "erklaerung": "Bei der Stationärrolle liegt die Spulenachse parallel zur Rutenachse, sodass die Schnur beim Wurf über die vordere Spulenkante abläuft. Bei Multi- und Fliegenrollen steht die Spulenachse quer zur Rute."
+  },
+  "Gerätekunde (Gk)::78": {
+    "richtige_antwort": "a",
+    "erklaerung": "Die Bremse muss Schnur freigeben, bevor das schwächste Glied der Montage – meist das Vorfach oder die Hauptschnur – reißt. Eine zu fest zugedrehte Bremse führt bei plötzlichen Fluchten zum Schnurbruch."
+  },
+  "Gerätekunde (Gk)::79": {
+    "richtige_antwort": "b",
+    "erklaerung": "Schnurspulen geben stets Durchmesser (in mm) und Tragkraft (in kg) an, damit Angler Schnur, Rute, Bremse und Zielfisch exakt aufeinander abstimmen können. Farbe oder Dehnbarkeit sind keine primären Klassifikationsgrößen."
+  },
+  "Gerätekunde (Gk)::80": {
+    "richtige_antwort": "b",
+    "erklaerung": "Da beim Fliegenfischen nicht der leichte Köder, sondern das Eigengewicht der Schnur die Rute beim Wurf auflädt, werden Fliegenschnüre nach dem Gewicht der ersten 9,14 m (30 Fuß) in AFTMA-Klassen eingeteilt."
+  },
+  "Gerätekunde (Gk)::81": {
+    "richtige_antwort": "c",
+    "erklaerung": "Die Bebleiung unterhalb der Pose wirkt dem Auftrieb entgegen, richtet die Pose senkrecht auf und sorgt für eine sensible Bissanzeige. Übersteigt das Gewicht jedoch die Tragkraft, geht die Pose unter."
+  },
+  "Gerätekunde (Gk)::83": {
+    "richtige_antwort": "c",
+    "erklaerung": "Eingefallene, trübe Augen, ein unangenehm strenger Fischgeruch und nachgebendes, matschiges Fleisch beim Drucktest sind eindeutige Verderbsmerkmale. Frischer Fisch besitzt klare Augen, neutralen Geruch und elastisches Fleisch."
+  },
+  "Gerätekunde (Gk)::84": {
+    "richtige_antwort": "b",
+    "erklaerung": "Wird die Gallenblase beim Aufschneiden der Bauchhöhle verletzt, tritt bittere Gallenflüssigkeit aus. Sie zieht schnell ins umliegende Fischfleisch ein und macht es ungenießbar."
+  },
+  "Gerätekunde (Gk)::85": {
+    "richtige_antwort": "a",
+    "erklaerung": "Die Tragkraft und Abriebfestigkeit der Schnur müssen zu den erwarteten Fischen sowie zu Hindernissen wie Kraut, Steinen oder Strömung passen. Wassertemperatur oder reine Gewässergröße spielen dafür keine Hauptrolle."
+  },
+  "Gerätekunde (Gk)::86": {
+    "richtige_antwort": "a",
+    "erklaerung": "Das Blei liefert einerseits das nötige Gewicht für weite Würfe und tariert andererseits die Pose so weit aus, dass sie aufrecht steht und schon feine Zupfer anzeigt."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::1": {
+    "richtige_antwort": "a",
+    "erklaerung": "Fachlich zutreffend gemäß Katalogabgleich ist ‚Das Schieben großflächiger Schneefenster‘."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::9": {
+    "richtige_antwort": "c",
+    "erklaerung": "Fachlich zutreffend gemäß Katalogabgleich ist ‚Nein‘."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::37": {
+    "richtige_antwort": "c",
+    "erklaerung": "Fachlich zutreffend gemäß Katalogabgleich ist ‚Die langsame Verflachung eines Gewässers durch Pflanzenwachstum sowie Sand- und Staubeintrag.‘."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::38": {
+    "richtige_antwort": "a",
+    "erklaerung": "Fachlich zutreffend gemäß Katalogabgleich ist ‚Die Nährstoffanreicherung‘."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::40": {
+    "richtige_antwort": "a",
+    "erklaerung": "Fachlich zutreffend gemäß Katalogabgleich ist ‚Das Fischsterben durch Sauerstoffmangel im Gewässer.‘."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::73": {
+    "richtige_antwort": "c",
+    "erklaerung": "Fachlich zutreffend gemäß Katalogabgleich ist ‚Der Zwergwels hat eine Fettflosse.‘."
+  },
+  "Allgemeine Fischkunde (AFk)::10": {
+    "richtige_antwort": "c",
+    "erklaerung": "Blankaale sind geschlechtsreife Aale, die ihr Fressstadium (Gelbaal) beendet haben und zum Laichen in Richtung Meer abwandern. Durchsichtige Jungaale heißen dagegen Glasaale."
+  },
+  "Allgemeine Fischkunde (AFk)::21": {
+    "richtige_antwort": "b",
+    "erklaerung": "Als Rogner bezeichnet man in der Fischkunde ein geschlechtsreifes weibliches Tier (das Rogen bzw. Eier produziert). Geschlechtsreife Männchen heißen Milchner."
+  },
+  "Allgemeine Fischkunde (AFk)::38": {
+    "richtige_antwort": "c",
+    "erklaerung": "Die Krebspest, verursacht durch den aus Nordamerika eingeschleppten Eipilz Aphanomyces astaci, verläuft für heimische Flusskrebse (wie den Edelkrebs) nahezu immer tödlich und bedroht die Bestände massiv."
+  },
+  "Allgemeine Fischkunde (AFk)::42": {
+    "richtige_antwort": "b",
+    "erklaerung": "Katadrome Wanderfische wie der Europäische Aal leben und wachsen im Süßwasser heran und wandern zum Laichen ins Meer (Sargassosee). Lachs, Maifisch und Flussneunauge sind hingegen anadrom."
+  },
+  "Allgemeine Fischkunde (AFk)::59": {
+    "richtige_antwort": "a",
+    "erklaerung": "Lachs, Bachforelle und Bachneunauge schlagen Laichgruben in kiesigen Gewässergrund und legen ihre Eier in das Kieslückensystem (Interstitial). Rotfeder, Brasse, Karpfen und Hecht sind Krautlaicher."
+  },
+  "Allgemeine Fischkunde (AFk)::77": {
+    "richtige_antwort": "c",
+    "erklaerung": "Die Schwimmblase dient primär als hydrostatisches Organ dem Gewichts- und Druckausgleich, sodass der Fisch ohne Kraftaufwand in verschiedenen Wassertiefen schweben kann."
+  },
+  "Allgemeine Fischkunde (AFk)::107": {
+    "richtige_antwort": "b",
+    "erklaerung": "Der Europäische Aal wandert als Blankaal über den Atlantik in die Sargassosee, um dort in großer Tiefe abzulaichen."
+  },
+  "Gewässerökologie (GeÖ)::1": {
+    "richtige_antwort": "b",
+    "erklaerung": "Grüne Wasserpflanzen benötigen für die Photosynthese ausreichendes Sonnenlicht und können daher nur bis zur unteren Grenze der durchlichteten Zone (Kompensationsebene) dauerhaft wachsen."
+  },
+  "Gewässerökologie (GeÖ)::42": {
+    "richtige_antwort": "c",
+    "erklaerung": "Auf der pH-Skala von 0 bis 14 kennzeichnet der Wert 7 eine chemisch neutrale Lösung (weder sauer noch basisch)."
+  },
+  "Gewässerökologie (GeÖ)::75": {
+    "richtige_antwort": "a",
+    "erklaerung": "Steinfliegen-, Eintagsfliegen- und Köcherfliegenlarven sind sauerstoffbedürftige Zeigerorganismen für hohe Gewässergüte und kommen typischerweise in der kühlen, strömungsreichen Forellenregion vor."
+  },
+  "Gewässerökologie (GeÖ)::84": {
+    "richtige_antwort": "c",
+    "erklaerung": "Nicht gefressenes Futter sinkt auf den Gewässergrund, wird dort von Mikroorganismen zersetzt und führt durch Fäulnisprozesse zu erhöhter Sauerstoffzehrung bis hin zum Sauerstoffmangel."
+  },
+  "Gewässerökologie (GeÖ)::101": {
+    "richtige_antwort": "a",
+    "erklaerung": "Ein pH-Bereich zwischen 6,0 und 8,5 gilt für die meisten heimischen Fischarten als unbedenklich; darunter drohen Säureschäden, darüber Laugenschäden und Ammoniakvergiftungen."
+  },
+  "Gewässerökologie (GeÖ)::127": {
+    "richtige_antwort": "b",
+    "erklaerung": "Am Anfang der aquatischen Nahrungskette stehen die Primärproduzenten, also pflanzliche Organismen wie Blau-, Grün- und Kieselalgen (Phytoplankton), die mittels Photosynthese Biomasse aufbauen."
+  },
+  "Rechtskunde (Rk)::34": {
+    "richtige_antwort": "c",
+    "erklaerung": "Hinweis: Die Antwortoptionen passen inhaltlich nicht zur gestellten Frage nach den Eigentumsverhältnissen (Fische in offenen Gewässern sind nach § 960 BGB herrenlos), sondern gehören zu einer Naturschutzfrage; unter den gegebenen Optionen trifft allein c die geltende Rechtslage nach § 39 Abs. 5 BNatSchG (Schnittverbot für Gehölze und Röhrichte vom 1. März bis 30. September)."
+  },
+  "Rechtskunde (Rk)::37": {
+    "richtige_antwort": "c",
+    "erklaerung": "Das Fischen mit lebendem Köderfisch ist tierschutz- und fischereirechtlich verboten, da Wirbeltieren keine vermeidbaren Schmerzen oder Leiden zugefügt werden dürfen."
+  },
+  "Rechtskunde (Rk)::49": {
+    "richtige_antwort": "a",
+    "erklaerung": "Nach den tierschutzrechtlichen Vorgaben ist ein maßiger, zur Verwertung bestimmter Fisch nach dem Anlanden unverzüglich waidgerecht zu betäuben und zu töten, sofern keine zulässige Hälterung erfolgt."
+  },
+  "Rechtskunde (Rk)::51": {
+    "richtige_antwort": "c",
+    "erklaerung": "Nach § 12 der Tierschutz-Schlachtverordnung dürfen Krebstiere nur durch vollständiges Eintauchen in stark kochendes Wasser getötet werden, wobei ein schnelles Absterben gewährleistet sein muss."
+  },
+  "Gerätekunde (Gk)::1": {
+    "richtige_antwort": "a",
+    "erklaerung": "Die Multirolle zeichnet sich durch hohe Stabilität, direkte Schnurkontrolle und große Schnurfassung aus, weshalb sie traditionell beim Meeresangeln, aber auch beim Spinnangeln (z. B. mit schweren Kunstködern) eingesetzt wird."
+  },
+  "Gerätekunde (Gk)::8": {
+    "richtige_antwort": "a",
+    "erklaerung": "Kohlefaser (Carbon) ist elektrisch leitfähig, weshalb bei Kohlefaserruten besondere Vorsicht bei Gewitter und in der Nähe von Hochspannungsleitungen geboten ist."
+  },
+  "Gerätekunde (Gk)::17": {
+    "richtige_antwort": "a",
+    "erklaerung": "Eine Teleskoprute besteht aus mehreren konischen Rohrelementen, die sich für den Transport platzsparend ineinanderschieben lassen."
+  },
+  "Gerätekunde (Gk)::32": {
+    "richtige_antwort": "a",
+    "erklaerung": "Jerkbaits, Popper und Twister sind künstliche Spinn- bzw. Gummiköder, die durch ihre Bewegung Raubfische wie Hecht, Zander oder Barsch zum Biss verleiten."
+  },
+  "Gerätekunde (Gk)::65": {
+    "richtige_antwort": "c",
+    "erklaerung": "Das Vorfach ist der dünnere bzw. spezialisierte Schnurabschnitt zwischen Hauptschnur (bzw. Wirbel) und Angelhaken."
+  },
+  "Gerätekunde (Gk)::69": {
+    "richtige_antwort": "b",
+    "erklaerung": "Die Schnurbremse gibt ab einer eingestellten Zugkraft kontrolliert Schnur frei und verhindert so einen Schnurbruch oder das Aufbiegen des Hakens bei starken Fluchten im Drill."
+  },
+  "Gerätekunde (Gk)::71": {
+    "richtige_antwort": "c",
+    "erklaerung": "Beim Grundangeln werden hauptsächlich schwerere Durchlauf- oder Grundbleie wie Sargblei und Birnenblei verwendet, um den Köder sicher am Gewässergrund zu halten."
+  },
+  "Gerätekunde (Gk)::82": {
+    "richtige_antwort": "b",
+    "erklaerung": "Ein Sbirolino ist ein spezieller Wurfgewichtskörper, mit dem sehr leichte Köder (z. B. Forellenteig, Fliegen oder kleine Gummiköder) auf große Wurfweiten gebracht werden können."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::2": {
+    "richtige_antwort": "c",
+    "erklaerung": "Im schleswig-holsteinischen Fischereirecht darf die obere Fischereibehörde Ausnahmen von Mindestmaßen und Schonzeiten insbesondere für Lehr-, Versuchs- und Forschungszwecke zulassen."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::3": {
+    "richtige_antwort": "b",
+    "erklaerung": "Nach dem LFischG Schleswig-Holstein besteht ab dem vollendeten 14. Lebensjahr grundsätzlich Fischereischeinpflicht, jedoch gelten Ausnahmen u. a. an gewerblichen Angelteichen, auf gewerblichen Angelkuttern und an privaten Kleingewässern."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::4": {
+    "richtige_antwort": "c",
+    "erklaerung": "Einen Fischereierlaubnisschein benötigt man in Schleswig-Holstein an allen Binnengewässern sowie an solchen Teilen von Küstengewässern, an denen selbständige Fischereirechte bestehen (z. B. Schlei)."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::5": {
+    "richtige_antwort": "a",
+    "erklaerung": "Der Fischereiberechtigte trägt die Hegepflicht und darf daher aus sachlichen Gründen strengere Bestimmungen erlassen, also gesetzliche Schonzeiten verlängern (jedoch nicht verkürzen)."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::6": {
+    "richtige_antwort": "b",
+    "erklaerung": "Im Rahmen seiner Hegeverantwortung darf der Fischereiberechtigte gesetzliche Mindestmaße aus sachlichen Gründen heraufsetzen, sie aber nicht unter das gesetzlich vorgeschriebene Maß absenken."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::7": {
+    "richtige_antwort": "c",
+    "erklaerung": "In Schleswig-Holstein kann der Fischereischein (DigiFischDok) über den landesweiten Onlinedienst im Internet sowie – mit wenigen lokalen Ausnahmen – bei der örtlichen Ordnungsbehörde am Wohnort beantragt werden."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::8": {
+    "richtige_antwort": "c",
+    "erklaerung": "Nach § 43 LFischG Schleswig-Holstein wird die Fischereiaufsicht als Landesaufgabe von der oberen Fischereibehörde und der Polizei (insbesondere Wasserschutzpolizei) wahrgenommen."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::10": {
+    "richtige_antwort": "a",
+    "erklaerung": "Kammschupper (wie Flussbarsch oder Zander) besitzen gezähnte, raue Schuppen, die bei gemeinsamem Transport die empfindliche Schleimhaut von Rundschuppern (z. B. Karpfenartigen) verletzen können."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::11": {
+    "richtige_antwort": "a",
+    "erklaerung": "Nach § 3 Abs. 1 Satz 2 LFischG Schleswig-Holstein erstreckt sich das Fischereirecht ausdrücklich auch auf alle Entwicklungsstadien der Fische (vom Laich über Larven bis zum adulten Tier)."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::12": {
+    "richtige_antwort": "a",
+    "erklaerung": "In Schleswig-Holstein herrscht an der Küste grundsätzlich freier Fischfang, doch in Küstengewässern mit selbstständigen Fischereirechten wie der Schlei ist ein Erlaubnisschein erforderlich."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::13": {
+    "richtige_antwort": "a",
+    "erklaerung": "Das schleswig-holsteinische Landesfischereirecht enthält kein allgemeines Nachtangelverbot; allerdings kann der Fischereiberechtigte oder Pächter das Nachtangeln für sein Gewässer einschränken oder ausschließen."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::14": {
+    "richtige_antwort": "b",
+    "erklaerung": "Nach § 2 LFischG Schleswig-Holstein gelten auch bestimmte Unterläufe bzw. Mündungsstrecken von Flüssen als Küstengewässer; diese Grenzen sind in der Anlage zum LFischG genau festgelegt."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::15": {
+    "richtige_antwort": "a",
+    "erklaerung": "Wenn mehrere Fischarten gleichzeitig verenden, deutet dies auf einen unspezifischen Umwelteinfluss (z. B. Sauerstoffmangel, Gewässervergiftung oder Gewässerversauerung) hin, da Infektionen oder Parasiten meist wirtsspezifisch wirken."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::16": {
+    "richtige_antwort": "c",
+    "erklaerung": "Die für den Fischfang verbotenen Fangmittel und -methoden sind landesrechtlich im Landesfischereigesetz (LFischG) sowie konkret in der Binnen- (BiFVO) und Küstenfischereiverordnung (KüFVO) geregelt."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::17": {
+    "richtige_antwort": "a",
+    "erklaerung": "Unbefugtes Fischen ohne Erlaubnisschein erfüllt den Straftatbestand der Fischwilderei (§ 293 StGB), der keinen Fangerfolg voraussetzt; auch das unbefugte Führen fangfertiger Geräte am Gewässer ist verboten."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::18": {
+    "richtige_antwort": "c",
+    "erklaerung": "Die Eisfischerei ist in Schleswig-Holstein nach § 13 BiFVO grundsätzlich erlaubt, kann aber durch Berechtigte oder Pächter ausgeschlossen werden; geschlagene Eislöcher müssen anschließend deutlich sichtbar gekennzeichnet werden."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::19": {
+    "richtige_antwort": "c",
+    "erklaerung": "Gemeinschaftsfischen sind in Schleswig-Holstein zulässig, sofern die rechtlichen Vorgaben (u. a. Zustimmung des Hegepflichtigen, sinnvolle Verwertung der Fänge, kein reines Wettfischen) eingehalten werden."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::20": {
+    "richtige_antwort": "a",
+    "erklaerung": "Nach § 9 KüFVO Schleswig-Holstein ist der Fischfang mit stechenden Fanggeräten wie Harpunen oder Speeren in den Küstengewässern verboten."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::21": {
+    "richtige_antwort": "c",
+    "erklaerung": "In Schleswig-Holstein ist der Fischfang in Fischwegen grundsätzlich verboten; eine gesetzliche Ausnahme besteht nur für naturnahe Fischwege, die die gesamte Gewässerbreite einnehmen."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::22": {
+    "richtige_antwort": "a",
+    "erklaerung": "Das gesetzliche Uferbetretungsrecht von Fischereiausübungsberechtigten kann eingeschränkt oder aufgehoben werden, soweit dies im öffentlichen Interesse oder zur Abwehr von Gefahren erforderlich ist."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::23": {
+    "richtige_antwort": "c",
+    "erklaerung": "Nach § 28 LFischG Schleswig-Holstein kann ein Fischereischein eingezogen bzw. für ungültig erklärt werden, wenn Versagungsgründe (z. B. rechtskräftige Verurteilungen wegen Fischwilderei, Urkundenfälschung oder Tierquälerei) vorliegen oder nachträglich bekannt werden."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::24": {
+    "richtige_antwort": "b",
+    "erklaerung": "Feuchte Mess- und Abhakmatten schützen die empfindliche Schleimhaut von Fischen, bei denen nach der Landung zunächst geprüft werden muss, ob sie (z. B. wegen Mindestmaß oder Schonzeit) zurückzusetzen oder zu entnehmen sind."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::25": {
+    "richtige_antwort": "a",
+    "erklaerung": "Beim Friedfischangeln sollten keine Zwillings- oder Drillingshaken verwendet werden, da Mehrfachhaken unnötige und schwerwiegende Verletzungen im Maul- und Schlundbereich verursachen können und daher nicht tierschutzgerecht sind."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::26": {
+    "richtige_antwort": "c",
+    "erklaerung": "Magnetfischen ist kein Fischfang und unterliegt nicht dem Fischereirecht, erfordert jedoch die Zustimmung des Gewässereigentümers sowie ggf. behördliche Genehmigungen (u. a. Wasser-, Denkmal- und Naturschutzrecht)."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::27": {
+    "richtige_antwort": "b",
+    "erklaerung": "Ein Gemeinschaftsfischen ist in Schleswig-Holstein nur zulässig, wenn der Fang sinnvoll verwertet wird (kein reines Wettfischen) und der Hegepflichtige der Veranstaltung zugestimmt hat."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::28": {
+    "richtige_antwort": "a",
+    "erklaerung": "Flusskrebse (insbesondere Jungtiere und frisch gehäutete Tiere) gehören zum Nahrungsspektrum des Europäischen Aals, weshalb Aalbesatz verbliebene heimische Krebsbestände stark gefährdet. Krebspest wird dagegen durch nicht-heimische Krebsarten (z. B. Signalkrebs, Kamberkrebs) übertragen."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::29": {
+    "richtige_antwort": "b",
+    "erklaerung": "Nach dem Landesfischereigesetz Schleswig-Holstein besteht eine gesetzliche Hegepflicht grundsätzlich nur an offenen Binnengewässern, nicht jedoch an geschlossenen Gewässern (z. B. Teichen)."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::30": {
+    "richtige_antwort": "c",
+    "erklaerung": "Ein Hamen (z. B. Aalhamen) ist ein beutelförmiges, durch einen Rahmen offen gehaltenes Netzfanggerät, das stationär in der Strömung – traditionell vor allem für den Aalfang – eingesetzt wird."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::31": {
+    "richtige_antwort": "b",
+    "erklaerung": "Ein Schleppnetz ist ein aktives Fanggerät, das von einem oder mehreren Fischereifahrzeugen durch das Wasser gezogen wird."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::32": {
+    "richtige_antwort": "c",
+    "erklaerung": "Ein Stellnetz ist ein passives Fanggerät (Kiemen- oder Verwickelnetz), das vom Fischereifahrzeug ausgesetzt wird und über eine bestimmte Zeit stehend am Fangplatz verbleibt."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::33": {
+    "richtige_antwort": "b",
+    "erklaerung": "Eine Langleine ist ein passives Fanggerät aus einer Hauptleine, an der in Abständen viele beköderte Haken an kurzen Seitenarmen (Mundschnüren) befestigt sind."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::34": {
+    "richtige_antwort": "b",
+    "erklaerung": "Eine Reuse ist ein gestrecktes, meist kegelförmiges Netzfanggerät mit Einkehlung(en), das am Gewässergrund befestigt wird und dort eine Zeit lang fängig stehen bleibt."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::35": {
+    "richtige_antwort": "b",
+    "erklaerung": "Gemäß § 4 des Landesfischereigesetzes Schleswig-Holstein (LFischG) verleiht das Fischereirecht die Befugnis, in einem Gewässer Fische, Neunaugen, Krebse und Muscheln zu hegen, zu fangen und sich anzueignen."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::36": {
+    "richtige_antwort": "a",
+    "erklaerung": "Magnetfischen ist kein Fischfang, sondern das Suchen und Bergen von Metallgegenständen aus Gewässern mithilfe starker Magnete."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::39": {
+    "richtige_antwort": "b",
+    "erklaerung": "Ständige Fischereivorrichtungen sind baulich fest mit dem Gewässerboden oder Ufer verbundene Fangvorrichtungen wie etwa fest installierte Aalfänge oder Fischwehre."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::41": {
+    "richtige_antwort": "b",
+    "erklaerung": "Eine Rachensperre (Maulsperre) ist ein Hilfsmittel, um das Maul von Raubfischen (z. B. Hecht) zum sicheren Lösen des Hakens offen zu halten."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::42": {
+    "richtige_antwort": "b",
+    "erklaerung": "Ein Fischschonbezirk ist ein nach Fischereirecht (§ 33 LFischG SH) ausgewiesener Gewässerteil, der für den Fischbestand insgesamt oder für bestimmte Fische, Neunaugen, Krebse oder Muscheln besondere Bedeutung hat."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::43": {
+    "richtige_antwort": "b",
+    "erklaerung": "Ein Laichschonbezirk ist ein fischereirechtlich geschützter Gewässerbereich, der besonders geeignete Laich- und Aufwuchsplätze für Fische bietet und daher besonderen Schutzbestimmungen unterliegt."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::44": {
+    "richtige_antwort": "b",
+    "erklaerung": "Nach der Binnenfischereiverordnung Schleswig-Holstein (BiFVO) dürfen Köderfische in offenen Binnengewässern nur verwendet werden, wenn sie aus demselben Gewässersystem oder aus einer Aquakulturanlage stammen, um die Einschleppung von Krankheiten und fremden Arten zu verhindern."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::45": {
+    "richtige_antwort": "c",
+    "erklaerung": "Für die Nachvollziehbarkeit und Beweiskraft einer Wasserprobe müssen mindestens Gewässer und genaue Entnahmestelle, Datum und Uhrzeit, Name und Anschrift des Probenehmers sowie wichtige Begleitbeobachtungen protokolliert werden."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::46": {
+    "richtige_antwort": "a",
+    "erklaerung": "Beim Raubfischangeln (insbesondere bei Hechtvorkommen) soll zum Schutz vor Schnurbruch durch scharfe Zähne ein unbeschädigtes Stahlvorfach ohne Knickstellen verwendet werden, damit der Fisch nicht mit abgerissenem Köder verludert."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::47": {
+    "richtige_antwort": "a",
+    "erklaerung": "Das schleswig-holsteinische Fischereirecht unterscheidet zwischen Fischschonbezirken und Laichschonbezirken (§ 33 LFischG SH)."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::48": {
+    "richtige_antwort": "b",
+    "erklaerung": "Fischereipachtverträge bedürfen nach § 15 LFischG SH der Schriftform und einer Mindestpachtzeit von 12 Jahren; Ausnahmen von der Mindestpachtdauer kann die obere Fischereibehörde zulassen."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::49": {
+    "richtige_antwort": "c",
+    "erklaerung": "Zur Beweissicherung sollten saubere Glas- oder Plastikflaschen mit etwa 1 Liter Volumen verwendet werden, die frei von Vorinhalten oder Spülmittelresten sind, um die Analyse nicht zu verfälschen."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::50": {
+    "richtige_antwort": "a",
+    "erklaerung": "Nach dem schleswig-holsteinischen Naturschutzrecht ist grundsätzlich die untere Naturschutzbehörde – also der Kreis oder die kreisfreie Stadt – für die Regelung von Geboten und Verboten in Naturschutzgebieten zuständig."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::51": {
+    "richtige_antwort": "a",
+    "erklaerung": "Eine aussagekräftige Fangstatistik zur Bestandsbewertung erfasst Datum, Fischart, Länge, Gewicht bzw. Anzahl der gefangenen Fische sowie den Fischereiaufwand."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::52": {
+    "richtige_antwort": "a",
+    "erklaerung": "Ein Hecht-Schlei-See ist typischerweise ein nährstoffreicher, flacher, stark verkrauteter See mit relativ klarem Wasser, das sowohl dem Sichtjäger Hecht als auch der krautliebenden Schleie ideale Bedingungen bietet."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::53": {
+    "richtige_antwort": "c",
+    "erklaerung": "Ein Maränensee ist ein nährstoffarmer (oligotropher), tiefer und klarer See, der auch in größeren Tiefenschichten ganzjährig ausreichend Sauerstoff für kälteliebende Coregonen (Maränen) aufweist."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::54": {
+    "richtige_antwort": "b",
+    "erklaerung": "Von den genannten Ausprägungen kennzeichnet den Zandersee ein nährstoffreiches, flacheres und vor allem trübes Gewässer (geringe Sichttiefe, in der der lichtempfindliche Zander mit seinem Tapetum lucidum im Vorteil ist)."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::55": {
+    "richtige_antwort": "b",
+    "erklaerung": "Flussbarsch und Zander gehören beide zur Familie der Echten Barsche (Perciden); der Hecht gehört zu den Hechtartigen (Esocidae) und das Rotauge zu den Karpfenfischen (Cyprinidae)."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::56": {
+    "richtige_antwort": "b",
+    "erklaerung": "Graskarpfen, Marmorkarpfen, Silberkarpfen (ostasiatische Arten) und die Schwarzmundgrundel (pontokaspisches Neozoon) sind in Schleswig-Holstein keine ursprünglich heimischen Fischarten."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::57": {
+    "richtige_antwort": "b",
+    "erklaerung": "Katzenhai (Kleingefleckter Katzenhai), Dornhai und Heringshai gehören zu den Haiarten, die regelmäßig in Nord- und Ostsee (vor allem Nordsee und westliche Ostsee/Übergangsbereich) vorkommen."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::58": {
+    "richtige_antwort": "b",
+    "erklaerung": "Typische Symptome der meldepflichtigen Frühlingsvirämie der Karpfen (SVC) sind Glotzaugen (Exophthalmus), ein durch Bauchwassersucht aufgetriebener Körper sowie punkt- bis flächenförmige Blutungen in Organen und Muskulatur."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::59": {
+    "richtige_antwort": "a",
+    "erklaerung": "Bei einem Fischsterben sind unverzüglich die Polizei (Beweissicherung) und die zuständige Wasserbehörde sowie bei Verdacht auf eine meldepflichtige Fischkrankheit auch die Veterinärbehörde zu verständigen."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::60": {
+    "richtige_antwort": "c",
+    "erklaerung": "Nach § 28 LFischG SH können insbesondere rechtskräftige Verurteilungen wegen Fischwilderei, Tierquälerei oder fischereibezogener Fälschungsdelikte zur Versagung oder zum Entzug des Fischereischeins führen."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::61": {
+    "richtige_antwort": "a",
+    "erklaerung": "Die Verwendung eines lebenden Wirbeltieres – und damit des lebenden Köderfisches – als Köder ist nach Tierschutz- und Landesfischereirecht in Schleswig-Holstein verboten."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::62": {
+    "richtige_antwort": "c",
+    "erklaerung": "Der Wattwurm (Arenicola marina) lebt eingegraben in Sand- und Schlickgründen sowohl der Nordsee als auch der salzhaltigeren Bereiche der Ostsee."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::63": {
+    "richtige_antwort": "c",
+    "erklaerung": "Der Fischereischein (sowie ggf. der Erlaubnisschein) ist auf Verlangen der Polizei, Fischereiaufsehern, den Fischereibehörden sowie den Fischereirechtsinhabern und ggf. Fischereipächtern vorzuzeigen."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::64": {
+    "richtige_antwort": "a",
+    "erklaerung": "Nach § 16 LFischG SH sind Fischereipachtverträge sowie deren Änderungen der oberen Fischereibehörde anzuzeigen bzw. zur Genehmigung vorzulegen."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::65": {
+    "richtige_antwort": "c",
+    "erklaerung": "Für die Untersuchung krankheitsverdächtiger Fische und die Tierseuchenbekämpfung ist das örtlich zuständige Veterinäramt zuständig."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::66": {
+    "richtige_antwort": "b",
+    "erklaerung": "Da Aale ausschließlich im Meer (Sargassosee) laichen und durch Querbauwerke sowie rückläufiges Glasaalaufkommen nicht mehr genügend Jungaale aufsteigen können, ist in vielen Binnengewässern ein Aalbesatz erforderlich."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::67": {
+    "richtige_antwort": "a",
+    "erklaerung": "Der Edelkrebs (Astacus astacus) ist die ursprünglich in Schleswig-Holstein heimische Flusskrebsart, während Signal- und Kamberkrebs aus Nordamerika eingeschleppte Neozoen sind."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::68": {
+    "richtige_antwort": "a",
+    "erklaerung": "Die Binnenfischerei unterliegt der Gesetzgebungskompetenz der Länder und ist in Schleswig-Holstein insbesondere durch das Landesfischereigesetz (LFischG) und die Binnenfischereiverordnung (BiFVO) geregelt."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::69": {
+    "richtige_antwort": "b",
+    "erklaerung": "Ein Setzkescher muss zur tierschutzgerechten Hälterung aus knotenlosem textilem Material bestehen, mindestens 3,50 m lang sein und einen Durchmesser von mindestens 0,50 m aufweisen."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::70": {
+    "richtige_antwort": "a",
+    "erklaerung": "Über die speziellen Vorgaben (etwa für Setzkescher) hinaus gibt es keine starren Form- oder Materialvorgaben für jede Hälterung, sie muss jedoch vermeidbare Schädigungen der Fische ausschließen und Stress reduzieren."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::71": {
+    "richtige_antwort": "a",
+    "erklaerung": "Nach § 20 der Küstenfischereiverordnung Schleswig-Holstein (KüFVO) sind Reihen von Stellnetzen an den Enden mit zwei roten und Aalreusen mit zwei schwarzen Flaggen übereinander zu kennzeichnen."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::72": {
+    "richtige_antwort": "a",
+    "erklaerung": "Kranke und verendete Fische sind aus dem Gewässer zu entnehmen und unschädlich zu entsorgen; bei Verdacht auf eine meldepflichtige Fischkrankheit ist zudem die örtlich zuständige Veterinärbehörde zu informieren."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::74": {
+    "richtige_antwort": "b",
+    "erklaerung": "Zur Beweissicherung in Fließgewässern müssen Wasserproben am Ort des Fischsterbens sowie oberhalb und unterhalb aller in der Nähe befindlichen Einleitungen entnommen werden, um den Verursacher einzugrenzen."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::75": {
+    "richtige_antwort": "b",
+    "erklaerung": "Die Mittel aus der Fischereiabgabe sind in Schleswig-Holstein (§ 29 LFischG SH) zweckgebunden für Projekte zur Förderung der Fischerei, der Fischbestände und der Gewässer zu verwenden."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::76": {
+    "richtige_antwort": "c",
+    "erklaerung": "Ein Hegeplan dient der Festlegung nachhaltiger fischereilicher Maßnahmen an einem offenen Binnengewässer unter ökologischen Gesichtspunkten für einen Zeitraum von bis zu fünf Jahren."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::77": {
+    "richtige_antwort": "c",
+    "erklaerung": "Um Laich, Brut und Jungfische nicht zu zerstören oder zu stören, muss die Krautung von Fließgewässern vor und während der Schon- und Laichzeiten der jeweils vorkommenden Fischarten unterbleiben."
+  },
+  "Landesspezifische Fragen (LsF) Schleswig-Holstein; Stand Januar 2026::78": {
+    "richtige_antwort": "a",
+    "erklaerung": "Karpfen und Brassen (Blei) nutzen weitgehend dieselbe Bodennahrung (z. B. Zuckmückenlarven, Tubifex) und stehen daher in starker Nahrungskonkurrenz zueinander."
+  }
+}

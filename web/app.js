@@ -1,10 +1,16 @@
-/* Open Fischerprüfung – Hessen (Lernen, Üben & Probeklausur) */
+/* Open Fischerprüfung – Multi-Bundesland (Lernen, Üben & Probeklausur) */
 
-const STORAGE_KEY = "fischerpruefung_hessen_progress_v1";
-const LEGACY_STORAGE_KEY = "fk_hessen_progress_v1";
+const PROGRESS_STORAGE_KEY = "fischerpruefung_progress_v2";
+const LEARN_DONE_STORAGE_KEY = "fischerpruefung_learn_done_v2";
+const ACTIVE_STATE_STORAGE_KEY = "fischerpruefung_active_state_v2";
+const VIEW_STORAGE_KEY = "fischerpruefung_view_v2";
 const THEME_STORAGE_KEY = "fischerpruefung_hessen_theme";
-const LEARN_DONE_STORAGE_KEY = "fischerpruefung_hessen_learn_done_v1";
-const VIEW_STORAGE_KEY = "fischerpruefung_hessen_view_v1";
+const ACCESS_STORAGE_KEY = "fischerpruefung_access_granted";
+
+const LEGACY_PROGRESS_KEYS = ["fischerpruefung_hessen_progress_v1", "fk_hessen_progress_v1"];
+const LEGACY_LEARN_DONE_KEY = "fischerpruefung_hessen_learn_done_v1";
+const LEGACY_VIEW_KEY = "fischerpruefung_hessen_view_v1";
+
 const VALID_VIEWS = new Set(["learn", "practice", "exam"]);
 const VIEW_TO_SLUG = { learn: "lernen", practice: "ueben", exam: "probeklausur" };
 const SLUG_TO_VIEW = {
@@ -16,14 +22,122 @@ const SLUG_TO_VIEW = {
   probepruefung: "exam",
   exam: "exam",
 };
-const EXAM_DURATION_SECONDS = 120 * 60; // 120 Minuten nach HFischV
-const EXAM_QUESTIONS_PER_CAT = 12;      // 12 Fragen * 5 Sachgebiete = 60 Fragen
-const EXAM_MIN_TOTAL = 45;              // Mindestens 45/60 gesamt
-const EXAM_MIN_PER_CAT = 9;             // Mindestens 9/12 pro Sachgebiet
+
+const DEFAULT_BUNDESLAND = "hessen";
+const STATE_CODES = {
+  "baden-wuerttemberg": "BW",
+  bayern: "BY",
+  berlin: "BE",
+  brandenburg: "BB",
+  bremen: "HB",
+  hamburg: "HH",
+  hessen: "HE",
+  "mecklenburg-vorpommern": "MV",
+  niedersachsen: "NI",
+  "nordrhein-westfalen": "NW",
+  "rheinland-pfalz": "RP",
+  saarland: "SL",
+  sachsen: "SN",
+  "sachsen-anhalt": "ST",
+  "schleswig-holstein": "SH",
+  thueringen: "TH",
+};
+
+const DEFAULT_CATEGORY_SLUGS = {
+  "1. Allgemeine Fischkunde (AFk)": "afk",
+  "2. Gewässerökologie (GeÖ)": "geoe",
+  "3. Rechtskunde (Rk)": "rk",
+  "4. Gerätekunde (Gk)": "gk",
+  "5. Spezielle Fischkunde": "sfk",
+};
+
+const REPO_URL = "https://github.com/stefanseeger/open-fischerpruefung";
+
+const lazyLoadCache = {
+  index: null,
+  questions: new Map(),
+  learn: new Map(),
+};
+
+function migrateLegacyStorageOnce() {
+  try {
+    if (!localStorage.getItem(PROGRESS_STORAGE_KEY)) {
+      let legacyRaw = null;
+      for (const key of LEGACY_PROGRESS_KEYS) {
+        const val = localStorage.getItem(key);
+        if (val) {
+          legacyRaw = val;
+          break;
+        }
+      }
+      if (legacyRaw) {
+        const parsed = JSON.parse(legacyRaw);
+        if (parsed && typeof parsed === "object") {
+          const migrated = {
+            version: 2,
+            byState: {
+              [DEFAULT_BUNDESLAND]: {
+                examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory : [],
+                questionStatus:
+                  parsed.questionStatus && typeof parsed.questionStatus === "object"
+                    ? parsed.questionStatus
+                    : {},
+              },
+            },
+          };
+          localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(migrated));
+        }
+      }
+    }
+
+    if (!localStorage.getItem(LEARN_DONE_STORAGE_KEY)) {
+      const legacyLearn = localStorage.getItem(LEGACY_LEARN_DONE_KEY);
+      if (legacyLearn) {
+        const parsed = JSON.parse(legacyLearn);
+        if (Array.isArray(parsed)) {
+          localStorage.setItem(
+            LEARN_DONE_STORAGE_KEY,
+            JSON.stringify({
+              version: 2,
+              byState: { [DEFAULT_BUNDESLAND]: parsed },
+            })
+          );
+        }
+      }
+    }
+
+    if (!localStorage.getItem(VIEW_STORAGE_KEY)) {
+      const legacyView = localStorage.getItem(LEGACY_VIEW_KEY);
+      if (legacyView && VALID_VIEWS.has(legacyView)) {
+        localStorage.setItem(VIEW_STORAGE_KEY, legacyView);
+      }
+    }
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function loadInitialActiveState() {
+  try {
+    const saved = localStorage.getItem(ACTIVE_STATE_STORAGE_KEY);
+    if (saved && typeof saved === "string") return saved;
+  } catch {
+    // Ignore storage errors
+  }
+  return DEFAULT_BUNDESLAND;
+}
+
+function saveActiveState(slug) {
+  try {
+    localStorage.setItem(ACTIVE_STATE_STORAGE_KEY, slug);
+  } catch {
+    // Ignore storage errors
+  }
+}
 
 function loadInitialView() {
   try {
-    const saved = localStorage.getItem(VIEW_STORAGE_KEY);
+    const saved = localStorage.getItem(VIEW_STORAGE_KEY) || localStorage.getItem(LEGACY_VIEW_KEY);
     if (saved && VALID_VIEWS.has(saved)) return saved;
   } catch {
     // Ignore storage errors
@@ -31,16 +145,107 @@ function loadInitialView() {
   return "learn";
 }
 
+function readProgressStore() {
+  try {
+    const raw = localStorage.getItem(PROGRESS_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object" && parsed.byState && typeof parsed.byState === "object") {
+        return { version: 2, byState: parsed.byState };
+      }
+    }
+  } catch {
+    // Ignore corrupted storage
+  }
+  return { version: 2, byState: {} };
+}
+
+function writeProgressStore(store) {
+  try {
+    localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(store));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function loadProgress(bundesland = DEFAULT_BUNDESLAND) {
+  const store = readProgressStore();
+  const entry = store.byState?.[bundesland];
+  if (entry && typeof entry === "object") {
+    return {
+      examHistory: Array.isArray(entry.examHistory) ? entry.examHistory : [],
+      questionStatus:
+        entry.questionStatus && typeof entry.questionStatus === "object"
+          ? { ...entry.questionStatus }
+          : {},
+    };
+  }
+  return { examHistory: [], questionStatus: {} };
+}
+
+function saveProgress(bundesland = state.bundesland) {
+  const store = readProgressStore();
+  store.byState[bundesland] = {
+    examHistory: (state.progress.examHistory || []).slice(0, 10),
+    questionStatus: state.progress.questionStatus || {},
+  };
+  writeProgressStore(store);
+  syncAllProgressViews();
+}
+
+function readLearnDoneStore() {
+  try {
+    const raw = localStorage.getItem(LEARN_DONE_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object" && parsed.byState && typeof parsed.byState === "object") {
+        return { version: 2, byState: parsed.byState };
+      }
+    }
+  } catch {
+    // Ignore corrupted storage
+  }
+  return { version: 2, byState: {} };
+}
+
+function loadLearnDone(bundesland = DEFAULT_BUNDESLAND) {
+  const store = readLearnDoneStore();
+  const arr = store.byState?.[bundesland];
+  return new Set(Array.isArray(arr) ? arr : []);
+}
+
+function saveLearnDone(bundesland = state.bundesland) {
+  try {
+    const store = readLearnDoneStore();
+    store.byState[bundesland] = [...state.learn.doneTopics];
+    localStorage.setItem(LEARN_DONE_STORAGE_KEY, JSON.stringify(store));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+migrateLegacyStorageOnce();
+const initialBundeland = loadInitialActiveState();
+
 const state = {
+  indexData: null,
+  states: [],
+  stateMap: new Map(),
+  bundesland: initialBundeland,
   activeView: loadInitialView(),
+  loaded: {
+    questions: false,
+    learn: false,
+  },
+  loadedQuestionsMeta: null,
   questions: [],
   categories: [],
-  progress: loadProgress(),
+  progress: loadProgress(initialBundeland),
   learn: {
     categories: [],
     activeCat: "all",
     query: "",
-    doneTopics: loadLearnDone(),
+    doneTopics: loadLearnDone(initialBundeland),
     modalQuestion: null,
     modalAnsweredKey: null,
   },
@@ -54,10 +259,12 @@ const state = {
   exam: {
     active: false,
     items: [],
+    groups: [],
+    rules: null,
     answers: {},
     flagged: new Set(),
     currentIdx: 0,
-    remainingSeconds: EXAM_DURATION_SECONDS,
+    remainingSeconds: 120 * 60,
     timerId: null,
     results: null,
     activeHistoryIdx: null,
@@ -70,16 +277,168 @@ const state = {
 let isApplyingRoute = false;
 let lastAppliedHash = "";
 
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function slugifyCategory(str) {
+  return String(str || "")
+    .toLowerCase()
+    .replace(/ä/g, "ae")
+    .replace(/ö/g, "oe")
+    .replace(/ü/g, "ue")
+    .replace(/ß/g, "ss")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function getActiveStateMeta(slug = state.bundesland) {
+  return state.stateMap.get(slug) || {
+    bundesland: slug === "hessen" ? "Hessen" : slug,
+    slug,
+    verfuegbar: true,
+    lernen_verfuegbar: slug === "hessen",
+    loesungen_enthalten: slug === "hessen",
+    loesungen_status: slug === "hessen" ? "amtlich" : "nicht_verfuegbar",
+    anzahl_fragen: 0,
+    kategorien: [],
+    quellen: { seite: "", dateien: [] },
+  };
+}
+
+function getStateCode(slug) {
+  return STATE_CODES[slug] || String(slug || "DE").slice(0, 2).toUpperCase();
+}
+
+function getStateSolutionsStatus(meta = getActiveStateMeta()) {
+  if (meta?.loesungen_status) return meta.loesungen_status;
+  if (!meta?.verfuegbar) return "nicht_verfuegbar";
+  if (meta.loesungen_enthalten) return "amtlich";
+  return "ki_geschaetzt";
+}
+
+function isAiSolutionsState(meta = getActiveStateMeta()) {
+  if (!meta?.verfuegbar) return false;
+  const loadedStatus = state.loadedQuestionsMeta?.loesungen_status;
+  const status = loadedStatus || getStateSolutionsStatus(meta);
+  if (status === "ki_geschaetzt") return true;
+  if (status === "amtlich") return false;
+  return !meta.loesungen_enthalten;
+}
+
+function isAiQuestion(q) {
+  return Boolean(q && (q.ki_generiert || q.antwort_quelle === "ki_geschaetzt"));
+}
+
+function isBildfrageOhneAbbildung(q) {
+  return Boolean(q && q.bildfrage_ohne_abbildung);
+}
+
+function isOriginalImageQuestion(q) {
+  return Boolean(q && (q.enthaelt_bild || q.bildfrage_ohne_abbildung));
+}
+
+function getQuestionCatalogLink(q) {
+  const meta = getActiveStateMeta();
+  const loaded = state.loadedQuestionsMeta || {};
+  const dateien = loaded?.quellen?.dateien || meta?.quellen?.dateien || [];
+  const katLower = String(q?.kategorie || "").trim().toLowerCase();
+  let chosen = null;
+  if (Array.isArray(dateien) && dateien.length > 0) {
+    chosen =
+      (katLower && dateien.find((f) => f?.url && String(f.titel || "").toLowerCase().includes(katLower))) ||
+      dateien.find((f) => f?.url) ||
+      null;
+  }
+  const url = chosen?.url || loaded?.quelle || meta?.quelle || loaded?.quellen?.seite || meta?.quellen?.seite || "";
+  if (!/^https?:\/\//i.test(url)) return null;
+  const label = chosen?.titel || `Öffentlicher Fragenkatalog (${meta?.bundesland || "Originalquelle"})`;
+  return { url, label };
+}
+
+function renderImageCopyrightNoticeHtml(q) {
+  if (!isOriginalImageQuestion(q)) return "";
+  const baseText = q.richtige_antwort
+    ? `<strong>Hinweis zum Bild:</strong> Diese Frage enthielt ursprünglich eine Abbildung, die aus urheberrechtlichen Gründen nicht angezeigt werden kann. Die richtige Antwort wurde daher direkt ausgewählt.`
+    : `<strong>Hinweis zum Bild:</strong> Diese Frage enthielt ursprünglich eine Abbildung, die aus urheberrechtlichen Gründen nicht angezeigt werden kann. Da für dieses Bundesland kein amtlicher Lösungsschlüssel vorliegt, kann ohne Abbildung keine Antwort bestimmt werden.`;
+  const link = getQuestionCatalogLink(q);
+  const linkHtml = link
+    ? ` <a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(link.label)}">Öffentlichen Fragenkatalog öffnen ↗</a>`
+    : "";
+  return `${baseText}${linkHtml}`;
+}
+
+function renderQuestionBadgesHtml(q, { includeAi = true, includeBild = true } = {}) {
+  const parts = [];
+  if (includeAi && isAiQuestion(q)) {
+    parts.push(`<span class="badge badge-warning">KI-Vorschlag</span>`);
+  }
+  if (includeBild && isOriginalImageQuestion(q)) {
+    parts.push(`<span class="badge badge-bildfrage">Bild urheberrechtlich geschützt</span>`);
+  }
+  return parts.join(" ");
+}
+
+function getPruefungsordnung(meta = getActiveStateMeta()) {
+  const po = state.loadedQuestionsMeta?.pruefungsordnung || meta?.pruefungsordnung;
+  if (po && Array.isArray(po.sachgebiete) && po.sachgebiete.length > 0) {
+    return po;
+  }
+  const cats = state.categories.length > 0 ? state.categories : (meta?.kategorien || []);
+  const perGroup = cats.length === 6 ? 10 : 12;
+  const count = cats.length > 0 ? cats.length * perGroup : 60;
+  return {
+    rechtsgrundlage: meta?.bundesland ? `Prüfungsordnung ${meta.bundesland}` : "Prüfungsordnung",
+    anzahl_fragen: count,
+    zeitlimit_minuten: 120,
+    mindestpunktzahl_gesamt: 45,
+    mindestpunktzahl_pro_sachgebiet: cats.length === 6 ? 6 : 9,
+    praxispruefung: null,
+    sachgebiete: cats.map((c) => ({ titel: c, anzahl: perGroup, kategorien: [c] })),
+  };
+}
+
+function findGroupTitleForKategorie(kategorie, rules = getPruefungsordnung()) {
+  const match = rules.sachgebiete?.find((g) => (g.kategorien || []).includes(kategorie));
+  return match ? match.titel : kategorie;
+}
+
 function getCatIdByKategorie(kategorie) {
-  return state.learn.categories.find((c) => c.kategorie === kategorie)?.id || null;
+  const fromLearn = state.learn.categories.find((c) => c.kategorie === kategorie)?.id;
+  if (fromLearn) return fromLearn;
+  if (state.bundesland === DEFAULT_BUNDESLAND && DEFAULT_CATEGORY_SLUGS[kategorie]) {
+    return DEFAULT_CATEGORY_SLUGS[kategorie];
+  }
+  return slugifyCategory(kategorie) || null;
 }
 
 function getKategorieByCatId(catId) {
-  return state.learn.categories.find((c) => c.id === catId)?.kategorie || null;
+  if (!catId) return null;
+  const fromLearn = state.learn.categories.find((c) => c.id === catId)?.kategorie;
+  if (fromLearn) return fromLearn;
+  if (state.bundesland === DEFAULT_BUNDESLAND) {
+    const legacy = Object.entries(DEFAULT_CATEGORY_SLUGS).find(([, s]) => s === catId)?.[0];
+    if (legacy) return legacy;
+  }
+  const metaCats = getActiveStateMeta()?.kategorien || [];
+  const pool = state.categories.length > 0 ? state.categories : metaCats;
+  return pool.find((k) => slugifyCategory(k) === catId) || null;
 }
 
 function updateDocumentTitle() {
-  const base = "Open Fischerprüfung (Hessen)";
+  const meta = getActiveStateMeta();
+  const base = `Open Fischerprüfung (${meta.bundesland})`;
+  if (!meta.verfuegbar) {
+    document.title = `${meta.bundesland} – Katalog nicht verfügbar | Open Fischerprüfung`;
+    return;
+  }
   if (state.activeView === "learn") {
     const cat = state.learn.categories.find((c) => c.id === state.learn.activeCat);
     document.title = cat ? `Lernen – ${cat.shortTitle} | ${base}` : `Lernen | ${base}`;
@@ -93,7 +452,11 @@ function updateDocumentTitle() {
     }
     const catFilter = document.getElementById("catalogCategoryFilter")?.value;
     const cat = state.learn.categories.find((c) => c.kategorie === catFilter);
-    document.title = cat ? `Üben – ${cat.shortTitle} | ${base}` : `Üben | ${base}`;
+    document.title = cat
+      ? `Üben – ${cat.shortTitle} | ${base}`
+      : catFilter && catFilter !== "all"
+      ? `Üben – ${catFilter} | ${base}`
+      : `Üben | ${base}`;
     return;
   }
   if (state.exam.active) {
@@ -109,31 +472,36 @@ function updateDocumentTitle() {
 }
 
 function buildCurrentRouteHash() {
+  const meta = getActiveStateMeta();
+  const prefix = `#/${state.bundesland}`;
+  if (!meta.verfuegbar) {
+    return prefix;
+  }
   if (state.activeView === "learn") {
     if (state.learn.activeCat && state.learn.activeCat !== "all") {
-      return `#/${VIEW_TO_SLUG.learn}/${state.learn.activeCat}`;
+      return `${prefix}/${VIEW_TO_SLUG.learn}/${state.learn.activeCat}`;
     }
-    return `#/${VIEW_TO_SLUG.learn}`;
+    return `${prefix}/${VIEW_TO_SLUG.learn}`;
   }
   if (state.activeView === "practice") {
     const randomScreen = document.getElementById("randomPracticeScreen");
     if (randomScreen && !randomScreen.classList.contains("hidden")) {
-      return `#/${VIEW_TO_SLUG.practice}/runde`;
+      return `${prefix}/${VIEW_TO_SLUG.practice}/runde`;
     }
     const catFilter = document.getElementById("catalogCategoryFilter")?.value;
     const catId = catFilter && catFilter !== "all" ? getCatIdByKategorie(catFilter) : null;
-    return catId ? `#/${VIEW_TO_SLUG.practice}/${catId}` : `#/${VIEW_TO_SLUG.practice}`;
+    return catId ? `${prefix}/${VIEW_TO_SLUG.practice}/${catId}` : `${prefix}/${VIEW_TO_SLUG.practice}`;
   }
   if (state.exam.active) {
-    return `#/${VIEW_TO_SLUG.exam}/aktiv`;
+    return `${prefix}/${VIEW_TO_SLUG.exam}/aktiv`;
   }
   const resultsScreen = document.getElementById("examResultsScreen");
   if (resultsScreen && !resultsScreen.classList.contains("hidden")) {
     return state.exam.activeHistoryIdx !== null && state.exam.activeHistoryIdx !== undefined
-      ? `#/${VIEW_TO_SLUG.exam}/auswertung/${state.exam.activeHistoryIdx}`
-      : `#/${VIEW_TO_SLUG.exam}/auswertung`;
+      ? `${prefix}/${VIEW_TO_SLUG.exam}/auswertung/${state.exam.activeHistoryIdx}`
+      : `${prefix}/${VIEW_TO_SLUG.exam}/auswertung`;
   }
-  return `#/${VIEW_TO_SLUG.exam}`;
+  return `${prefix}/${VIEW_TO_SLUG.exam}`;
 }
 
 function pushRoute(hash, replace = false) {
@@ -158,67 +526,128 @@ function parseRouteHash(rawHash = window.location.hash || "") {
   const cleaned = rawHash.replace(/^#\/?/, "").trim();
   if (!cleaned) return null;
   const parts = cleaned.split("/").filter(Boolean);
-  const view = SLUG_TO_VIEW[(parts[0] || "").toLowerCase()];
-  if (!view) return null;
-  return {
-    type: "route",
-    view,
-    sub1: parts[1] || null,
-    sub2: parts[2] || null,
-  };
+  if (parts.length === 0) return null;
+
+  const firstLower = parts[0].toLowerCase();
+  if (state.stateMap.has(firstLower)) {
+    const view = parts[1] ? SLUG_TO_VIEW[parts[1].toLowerCase()] || null : null;
+    return {
+      type: "route",
+      bundesland: firstLower,
+      view,
+      sub1: parts[2] || null,
+      sub2: parts[3] || null,
+      hadStatePrefix: true,
+    };
+  }
+
+  const legacyView = SLUG_TO_VIEW[firstLower];
+  if (legacyView) {
+    return {
+      type: "route",
+      bundesland: DEFAULT_BUNDESLAND,
+      view: legacyView,
+      sub1: parts[1] || null,
+      sub2: parts[2] || null,
+      hadStatePrefix: false,
+    };
+  }
+
+  return null;
 }
 
-function applyRouteFromHash({ replaceInvalid = false, scroll = true } = {}) {
+async function applyRouteFromHash({ replaceInvalid = false, scroll = true } = {}) {
   const rawHash = window.location.hash || "";
   if (rawHash.startsWith("#sync=")) {
-    checkIncomingSync();
+    await checkIncomingSync();
     return;
   }
 
   const parsed = parseRouteHash(rawHash);
   if (!parsed) {
-    switchView(state.activeView, { force: true, scroll: false, updateHistory: false });
+    const meta = getActiveStateMeta();
+    if (!meta.verfuegbar) {
+      await renderUnavailableStateView(meta);
+    } else {
+      await loadActiveViewData();
+      switchView(state.activeView, { force: true, scroll: false, updateHistory: false });
+    }
     if (replaceInvalid || rawHash) {
       pushRoute(buildCurrentRouteHash(), true);
     }
     return;
   }
 
+  const targetSlug = parsed.bundesland;
+  const targetMeta = getActiveStateMeta(targetSlug);
+  const targetView = parsed.view || (targetMeta.verfuegbar ? state.activeView : "learn");
+
   if (
     state.exam.active &&
-    !(parsed.view === "exam" && parsed.sub1 === "aktiv") &&
-    !confirm("Eine Probeklausur läuft gerade (Timer läuft im Hintergrund weiter). Trotzdem den Bereich wechseln?")
+    (targetSlug !== state.bundesland || !(targetView === "exam" && parsed.sub1 === "aktiv")) &&
+    !confirm(
+      "Eine Probeklausur läuft gerade (Timer läuft im Hintergrund weiter). Trotzdem den Bereich bzw. das Bundesland wechseln?"
+    )
   ) {
-    lastAppliedHash = `#/${VIEW_TO_SLUG.exam}/aktiv`;
+    lastAppliedHash = `#/${state.bundesland}/${VIEW_TO_SLUG.exam}/aktiv`;
     history.pushState(null, "", lastAppliedHash);
     updateDocumentTitle();
     return;
   }
 
+  if (targetSlug !== state.bundesland) {
+    resetStateWorkspace(targetSlug);
+  }
+
+  if (!targetMeta.verfuegbar) {
+    await renderUnavailableStateView(targetMeta);
+    const canonical = `#/${targetSlug}`;
+    lastAppliedHash = canonical;
+    updateDocumentTitle();
+    if (replaceInvalid && rawHash !== canonical) {
+      history.replaceState(null, "", canonical);
+    }
+    return;
+  }
+
+  showAvailableWorkspace();
+
+  if (targetView === "learn") {
+    if (targetMeta.lernen_verfuegbar) {
+      await ensureLearnDataLoaded(targetSlug);
+    }
+  } else {
+    await ensureQuestionsLoaded(targetSlug);
+  }
+
   isApplyingRoute = true;
   try {
-    if (parsed.view === "learn") {
+    if (targetView === "learn") {
       switchView("learn", { force: true, scroll: false, updateHistory: false });
-      const validCat = parsed.sub1 && getKategorieByCatId(parsed.sub1) ? parsed.sub1 : null;
-      state.learn.activeCat = validCat || "all";
-      renderLearnCategoryPills();
-      renderLearnSidebar();
-      renderLearnContent();
+      if (!targetMeta.lernen_verfuegbar) {
+        renderLearnUnavailableCard(targetMeta);
+      } else {
+        const validCat = parsed.sub1 && getKategorieByCatId(parsed.sub1) ? parsed.sub1 : null;
+        state.learn.activeCat = validCat || "all";
+        renderLearnCategoryPills();
+        renderLearnSidebar();
+        renderLearnContent();
 
-      const topicEl = validCat && parsed.sub2 ? document.getElementById(`topic-${parsed.sub2}`) : null;
-      if (topicEl) {
-        topicEl.open = true;
-        if (scroll) topicEl.scrollIntoView({ behavior: "smooth", block: "start" });
-      } else if (validCat) {
-        if (scroll) scrollToLearnCategory(validCat);
-      } else if (scroll) {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
+        const topicEl = validCat && parsed.sub2 ? document.getElementById(`topic-${parsed.sub2}`) : null;
+        if (topicEl) {
+          topicEl.open = true;
+          if (scroll) topicEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else if (validCat) {
+          if (scroll) scrollToLearnCategory(validCat);
+        } else if (scroll) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
 
-      if (replaceInvalid && ((parsed.sub1 && !validCat) || (parsed.sub2 && !topicEl))) {
-        history.replaceState(null, "", buildCurrentRouteHash());
+        if (replaceInvalid && ((parsed.sub1 && !validCat) || (parsed.sub2 && !topicEl))) {
+          history.replaceState(null, "", buildCurrentRouteHash());
+        }
       }
-    } else if (parsed.view === "practice") {
+    } else if (targetView === "practice") {
       switchView("practice", { force: true, scroll: false, updateHistory: false });
       if (parsed.sub1 === "runde" && state.random.items.length > 0) {
         document.getElementById("practiceHomeScreen").classList.add("hidden");
@@ -240,11 +669,11 @@ function applyRouteFromHash({ replaceInvalid = false, scroll = true } = {}) {
         renderCatalogResults(false);
 
         if (replaceInvalid && parsed.sub1 && !kat) {
-          history.replaceState(null, "", `#/${VIEW_TO_SLUG.practice}`);
+          history.replaceState(null, "", `#/${targetSlug}/${VIEW_TO_SLUG.practice}`);
         }
       }
       if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
-    } else if (parsed.view === "exam") {
+    } else if (targetView === "exam") {
       switchView("exam", { force: true, scroll: false, updateHistory: false });
       if (parsed.sub1 === "aktiv" && state.exam.active) {
         document.getElementById("examStartScreen").classList.add("hidden");
@@ -264,7 +693,7 @@ function applyRouteFromHash({ replaceInvalid = false, scroll = true } = {}) {
           document.getElementById("examResultsScreen").classList.add("hidden");
           document.getElementById("examStartScreen").classList.remove("hidden");
           if (replaceInvalid) {
-            history.replaceState(null, "", `#/${VIEW_TO_SLUG.exam}`);
+            history.replaceState(null, "", `#/${targetSlug}/${VIEW_TO_SLUG.exam}`);
           }
         }
       } else {
@@ -272,10 +701,14 @@ function applyRouteFromHash({ replaceInvalid = false, scroll = true } = {}) {
         document.getElementById("examResultsScreen").classList.add("hidden");
         document.getElementById("examStartScreen").classList.remove("hidden");
         if (replaceInvalid && parsed.sub1) {
-          history.replaceState(null, "", `#/${VIEW_TO_SLUG.exam}`);
+          history.replaceState(null, "", `#/${targetSlug}/${VIEW_TO_SLUG.exam}`);
         }
       }
       if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    if (replaceInvalid && (!parsed.hadStatePrefix || !parsed.view)) {
+      history.replaceState(null, "", buildCurrentRouteHash());
     }
   } finally {
     isApplyingRoute = false;
@@ -296,35 +729,701 @@ function handleRouteChange() {
   applyRouteFromHash({ replaceInvalid: true, scroll: true });
 }
 
-function loadProgress() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      return {
-        examHistory: parsed.examHistory || [],
-        questionStatus: parsed.questionStatus || {},
-      };
-    }
-  } catch {
-    // Ignore corrupted storage
+function resetStateWorkspace(newSlug) {
+  if (state.exam.timerId) {
+    clearInterval(state.exam.timerId);
+    state.exam.timerId = null;
   }
-  return {
-    examHistory: [],
-    questionStatus: {},
+  state.bundesland = newSlug;
+  saveActiveState(newSlug);
+
+  state.loaded.questions = false;
+  state.loaded.learn = false;
+  state.loadedQuestionsMeta = null;
+  state.questions = [];
+  state.categories = [];
+  state.progress = loadProgress(newSlug);
+
+  state.learn.categories = [];
+  state.learn.activeCat = "all";
+  state.learn.query = "";
+  state.learn.doneTopics = loadLearnDone(newSlug);
+  state.learn.modalQuestion = null;
+  state.learn.modalAnsweredKey = null;
+
+  state.random = {
+    items: [],
+    pos: 0,
+    score: 0,
+    answered: false,
+    selectedKey: null,
   };
+
+  const rules = getPruefungsordnung(getActiveStateMeta(newSlug));
+  state.exam = {
+    active: false,
+    items: [],
+    groups: [],
+    rules,
+    answers: {},
+    flagged: new Set(),
+    currentIdx: 0,
+    remainingSeconds: rules.zeitlimit_minuten * 60,
+    timerId: null,
+    results: null,
+    activeHistoryIdx: null,
+    reviewFilter: "all",
+    reviewCat: "all",
+    promptedAllAnswered: false,
+  };
+
+  selectedCatalogQuestion = null;
+  catalogAnsweredKey = null;
+  catalogMatches = [];
+  catalogVirtualSpacer = null;
+
+  const catalogCatEl = document.getElementById("catalogCategoryFilter");
+  if (catalogCatEl) catalogCatEl.innerHTML = '<option value="all">Alle Sachgebiete</option>';
+  const reviewCatEl = document.getElementById("reviewCategoryFilter");
+  if (reviewCatEl) reviewCatEl.innerHTML = '<option value="all">Alle Sachgebiete</option>';
+
+  const catalogSearchEl = document.getElementById("catalogSearchInput");
+  if (catalogSearchEl) catalogSearchEl.value = "";
+  const catalogStatusEl = document.getElementById("catalogStatusFilter");
+  if (catalogStatusEl) catalogStatusEl.value = "all";
+  const learnSearchEl = document.getElementById("learnSearchInput");
+  if (learnSearchEl) learnSearchEl.value = "";
+  const randomIncludeImagesEl = document.getElementById("randomIncludeImages");
+  if (randomIncludeImagesEl) randomIncludeImagesEl.checked = false;
+  const selectedBox = document.getElementById("catalogSelectedQuestion");
+  if (selectedBox) {
+    selectedBox.classList.add("hidden");
+    selectedBox.innerHTML = "";
+  }
+  const resultsList = document.getElementById("catalogResultsList");
+  if (resultsList) resultsList.innerHTML = "";
+  const learnContainer = document.getElementById("learnSectionsContainer");
+  if (learnContainer) learnContainer.innerHTML = "";
+  const learnTree = document.getElementById("learnTree");
+  if (learnTree) learnTree.innerHTML = "";
+
+  document.getElementById("randomPracticeScreen")?.classList.add("hidden");
+  document.getElementById("practiceHomeScreen")?.classList.remove("hidden");
+  document.getElementById("examActiveScreen")?.classList.add("hidden");
+  document.getElementById("examResultsScreen")?.classList.add("hidden");
+  document.getElementById("examStartScreen")?.classList.remove("hidden");
+
+  updateTopbarUi();
+  updateExamRulesUi();
+  renderFooter();
+  renderExamHistory();
+  updateModeGuideMeta();
 }
 
-function saveProgress() {
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify({
-      examHistory: state.progress.examHistory.slice(0, 10),
-      questionStatus: state.progress.questionStatus,
-    })
-  );
-  syncAllProgressViews();
+function showAvailableWorkspace() {
+  document.getElementById("unavailableStateCard")?.classList.add("hidden");
+  updateAiBanner();
+  updateModeGuideVisibility();
 }
+
+async function renderUnavailableStateView(meta) {
+  let enriched = { ...meta };
+  if ((!enriched.zustaendige_stelle || !enriched.pruefungsdetails) && enriched.slug) {
+    try {
+      const payload = await fetchQuestionsPayload(enriched.slug);
+      if (payload && typeof payload === "object") {
+        enriched = { ...enriched, ...payload };
+      }
+    } catch {
+      // Ignore metadata enrichment failure
+    }
+  }
+
+  document.getElementById("aiSolutionsBanner")?.classList.add("hidden");
+  document.getElementById("modeGuide")?.classList.add("hidden");
+  document.getElementById("view-learn")?.classList.remove("active");
+  document.getElementById("view-practice")?.classList.remove("active");
+  document.getElementById("view-exam")?.classList.remove("active");
+
+  const card = document.getElementById("unavailableStateCard");
+  if (!card) return;
+  card.classList.remove("hidden");
+
+  const isCopyright = enriched.status === "urheberrechtlich_geschuetzt";
+  const badgeText = isCopyright
+    ? "Urheberrechtlich geschützt"
+    : "Öffentlich nicht zugänglich";
+  const badgeClass = isCopyright ? "badge-warning" : "badge-muted";
+
+  const details = enriched.pruefungsdetails || {};
+  const detailItems = [];
+  if (details.anzahl_katalogfragen_ca) {
+    detailItems.push(`ca. ${details.anzahl_katalogfragen_ca} Katalogfragen`);
+  }
+  if (details.pruefungsfragen) {
+    detailItems.push(`${details.pruefungsfragen} Prüfungsfragen`);
+  }
+  if (details.sachgebiete) {
+    detailItems.push(`${details.sachgebiete} Sachgebiete`);
+  }
+
+  const quellen = enriched.quellen || {};
+  const fileLinks = Array.isArray(quellen.dateien)
+    ? quellen.dateien
+        .map(
+          (f) => `
+            <div>
+              <a href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer">
+                ${escapeHtml(f.titel || f.url)}
+              </a>
+              ${f.hinweis ? `<div class="muted small">${escapeHtml(f.hinweis)}</div>` : ""}
+            </div>
+          `
+        )
+        .join("")
+    : "";
+
+  const availableStates = state.states.filter((s) => s.verfuegbar);
+  const switchButtonsHtml = availableStates
+    .map(
+      (s) => `
+        <button type="button" class="btn btn-secondary small" data-switch-state="${escapeHtml(s.slug)}">
+          ${escapeHtml(s.bundesland)} (${s.anzahl_fragen} Fragen)
+        </button>
+      `
+    )
+    .join("");
+
+  card.innerHTML = `
+    <div>
+      <span class="badge ${badgeClass}">${escapeHtml(badgeText)}</span>
+      <h1>${escapeHtml(enriched.bundesland)}: Fragenkatalog nicht verfügbar</h1>
+    </div>
+    <p>${escapeHtml(enriched.hinweis || "Dieser Fragenkatalog steht nicht als offener Download zur Verfügung.")}</p>
+
+    <div class="unavailable-meta-grid">
+      ${
+        enriched.zustaendige_stelle
+          ? `<div class="unavailable-meta-item">
+               <div class="unavailable-meta-label">Zuständige Stelle / Verband</div>
+               <div>${escapeHtml(enriched.zustaendige_stelle)}</div>
+             </div>`
+          : ""
+      }
+      ${
+        detailItems.length > 0
+          ? `<div class="unavailable-meta-item">
+               <div class="unavailable-meta-label">Prüfungsdetails</div>
+               <div>${escapeHtml(detailItems.join(" · "))}</div>
+             </div>`
+          : ""
+      }
+      ${
+        enriched.lizenz_hinweis
+          ? `<div class="unavailable-meta-item">
+               <div class="unavailable-meta-label">Rechtlicher Hinweis</div>
+               <div class="small muted">${escapeHtml(enriched.lizenz_hinweis)}</div>
+             </div>`
+          : ""
+      }
+    </div>
+
+    <div class="unavailable-sources">
+      <div class="unavailable-meta-label">Offizielle Quellen &amp; Informationen</div>
+      ${
+        quellen.seite || enriched.quelle
+          ? `<div>
+               <strong>Webseite:</strong>
+               <a href="${escapeHtml(quellen.seite || enriched.quelle)}" target="_blank" rel="noopener noreferrer">
+                 ${escapeHtml(quellen.seite || enriched.quelle)}
+               </a>
+             </div>`
+          : ""
+      }
+      ${fileLinks}
+    </div>
+
+    <div>
+      <div class="unavailable-meta-label" style="margin-bottom:8px;">Zu einem verfügbaren Bundesland wechseln</div>
+      <div class="unavailable-switch-grid">
+        ${switchButtonsHtml}
+        <button type="button" class="btn btn-primary small" id="unavailableOpenPickerBtn">Alle 16 Bundesländer anzeigen</button>
+      </div>
+    </div>
+  `;
+
+  card.querySelectorAll("[data-switch-state]").forEach((btn) => {
+    btn.addEventListener("click", () => selectBundesland(btn.dataset.switchState));
+  });
+  card.querySelector("#unavailableOpenPickerBtn")?.addEventListener("click", openStatePickerModal);
+
+  updateTopbarUi();
+  renderFooter(enriched);
+  updateDocumentTitle();
+}
+
+function updateTopbarUi() {
+  const meta = getActiveStateMeta();
+  const rules = getPruefungsordnung(meta);
+  const status = getStateSolutionsStatus(meta);
+
+  const badgeEl = document.getElementById("brandBadge");
+  if (badgeEl) badgeEl.textContent = getStateCode(meta.slug);
+
+  const subEl = document.getElementById("brandSub");
+  if (subEl) {
+    const rightPart = meta.verfuegbar
+      ? rules?.rechtsgrundlage || "Lernen, Üben & Probeklausur"
+      : "Offizielle Quelleninfo";
+    subEl.textContent = `${meta.bundesland} · ${rightPart}`;
+  }
+
+  const pickerLabel = document.getElementById("statePickerLabel");
+  if (pickerLabel) pickerLabel.textContent = meta.bundesland;
+
+  const pickerBadge = document.getElementById("statePickerBadge");
+  if (pickerBadge) {
+    pickerBadge.classList.remove("badge-success", "badge-warning", "badge-muted");
+    if (!meta.verfuegbar) {
+      pickerBadge.textContent = "Nicht verfügbar";
+      pickerBadge.classList.add("badge-muted");
+    } else if (status === "amtlich") {
+      pickerBadge.textContent = "Amtlich";
+      pickerBadge.classList.add("badge-success");
+    } else if (status === "ki_geschaetzt") {
+      pickerBadge.textContent = "KI-Lösungen";
+      pickerBadge.classList.add("badge-warning");
+    } else {
+      pickerBadge.textContent = "Ohne Lösungen";
+      pickerBadge.classList.add("badge-muted");
+    }
+  }
+
+  updateCatalogStat();
+}
+
+function updateAiBanner() {
+  const banner = document.getElementById("aiSolutionsBanner");
+  if (!banner) return;
+  const meta = getActiveStateMeta();
+  if (!meta.verfuegbar || !isAiSolutionsState(meta)) {
+    banner.classList.add("hidden");
+    return;
+  }
+  const titleEl = document.getElementById("aiSolutionsBannerTitle");
+  if (titleEl) {
+    titleEl.textContent = `Hinweis zu KI-Antwortvorschlägen (${meta.bundesland})`;
+  }
+  banner.classList.remove("hidden");
+}
+
+function renderFooter(overrideMeta = null) {
+  const footer = document.getElementById("siteFooterInner");
+  if (!footer) return;
+  const meta = overrideMeta || { ...getActiveStateMeta(), ...(state.loadedQuestionsMeta || {}) };
+  const quellen = meta.quellen || {};
+  const pageUrl = quellen.seite || meta.quelle || "";
+  const files = Array.isArray(quellen.dateien) ? quellen.dateien : [];
+  const standParts = [];
+  if (meta.stand) standParts.push(meta.stand);
+  if (meta.katalog_version) standParts.push(`Version ${meta.katalog_version}`);
+  else if (meta.katalog_datum) standParts.push(`Datum ${meta.katalog_datum}`);
+
+  const lines = [];
+  if (pageUrl) {
+    const label = meta.zustaendige_stelle || pageUrl;
+    lines.push(
+      `<p><strong>Quelle (${escapeHtml(meta.bundesland)}):</strong> <a href="${escapeHtml(
+        pageUrl
+      )}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a></p>`
+    );
+  }
+  if (files.length > 0) {
+    const links = files
+      .map(
+        (f) =>
+          `<a href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(
+            f.titel || f.url
+          )}</a>`
+      )
+      .join(" · ");
+    lines.push(`<p><strong>Offizielle Dateien:</strong> ${links}</p>`);
+  }
+  if (standParts.length > 0) {
+    lines.push(`<p><strong>Stand / Version:</strong> ${escapeHtml(standParts.join(" · "))}</p>`);
+  }
+  if (meta.verfuegbar && isAiSolutionsState(meta)) {
+    lines.push(
+      `<p><strong>Lösungshinweis:</strong> Für ${escapeHtml(
+        meta.bundesland
+      )} liegen amtlich keine Lösungen vor; Antwortvorschläge und Erklärungen sind KI-generiert (<code>KI-Vorschlag</code>).</p>`
+    );
+  }
+  if (meta.lizenz_hinweis) {
+    lines.push(`<p class="small">${escapeHtml(meta.lizenz_hinweis)}</p>`);
+  }
+  lines.push(
+    `<p><strong>Open-Source-Repository:</strong> <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">github.com/stefanseeger/open-fischerpruefung</a></p>`
+  );
+  lines.push(
+    `<p><a href="#legal-impressum" data-legal-section="legal-impressum">Impressum</a> · <a href="#legal-datenschutz" data-legal-section="legal-datenschutz">Datenschutzerklärung</a> · <a href="#legal-quellen" data-legal-section="legal-quellen">Quellen &amp; rechtliche Hinweise</a></p>`
+  );
+  footer.innerHTML = lines.join("");
+}
+
+function initLegalInformation() {
+  const modal = document.getElementById("legalModal");
+  const footer = document.getElementById("siteFooterInner");
+  const closeButton = document.getElementById("closeLegalModalBtn");
+  if (!modal || !footer || !closeButton) return;
+
+  const close = () => modal.classList.add("hidden");
+  const openSection = (sectionId) => {
+    const section = document.getElementById(sectionId);
+    if (!section) return;
+    modal.classList.remove("hidden");
+    closeButton.focus();
+    section.scrollIntoView({ block: "start" });
+  };
+
+  footer.addEventListener("click", (event) => {
+    const trigger = event.target.closest("[data-legal-section]");
+    if (!trigger) return;
+    event.preventDefault();
+    openSection(trigger.dataset.legalSection);
+  });
+
+  closeButton.addEventListener("click", close);
+  modal.addEventListener("click", (event) => {
+    const navLink = event.target.closest('a[href^="#legal-"]');
+    if (navLink) {
+      event.preventDefault();
+      openSection(navLink.getAttribute("href").slice(1));
+      return;
+    }
+    if (event.target === modal) close();
+  });
+}
+
+function renderLegalSources() {
+  const container = document.getElementById("legalSourcesByState");
+  if (!container) return;
+
+  const entries = [...state.states].sort((a, b) =>
+    String(a.bundesland || "").localeCompare(String(b.bundesland || ""), "de")
+  );
+  if (entries.length === 0) {
+    container.innerHTML = '<p class="muted small">Keine Quelleninformationen verfügbar.</p>';
+    return;
+  }
+
+  container.innerHTML = `<ul>${entries
+    .map((entry) => {
+      const sourceInfo = entry.quellen || {};
+      const sourceLinks = new Map();
+      const addSource = (url, title) => {
+        if (typeof url !== "string" || !/^https?:\/\//i.test(url)) return;
+        sourceLinks.set(url, title);
+      };
+      if (sourceInfo.seite) addSource(sourceInfo.seite, "Offizielle Informationsseite");
+      if (entry.quelle) addSource(entry.quelle, "Quelle des Fragenkatalogs");
+      if (Array.isArray(sourceInfo.dateien)) {
+        sourceInfo.dateien.forEach((file) => {
+          if (!file?.url) return;
+          addSource(file.url, file.titel || file.url);
+        });
+      }
+
+      const stand = entry.stand || entry.katalog_datum || entry.katalog_version;
+      const details = [];
+      if (stand) details.push(`Stand: ${stand}`);
+      if (entry.verfuegbar === false) {
+        details.push("Fragenkatalog nicht öffentlich verfügbar");
+      } else if (entry.loesungen_enthalten) {
+        details.push("mit amtlichen Lösungen");
+      } else if (entry.ki_loesungen_enthalten) {
+        details.push("ohne amtliche Lösungen; KI-Lösungsvorschläge");
+      } else if (entry.verfuegbar) {
+        details.push("ohne amtliche Lösungen");
+      }
+
+      const sources = [...sourceLinks].map(
+        ([url, title]) =>
+          `<li><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(
+            title
+          )}</a></li>`
+      );
+      return `<li><strong>${escapeHtml(entry.bundesland || "Unbekanntes Bundesland")}</strong>${
+        details.length > 0
+          ? ` <span class="muted">(${escapeHtml(details.join("; "))})</span>`
+          : ""
+      }${
+        sources.length > 0
+          ? `<ul>${sources.join("")}</ul>`
+          : '<p class="muted small">Keine Quellenlinks hinterlegt.</p>'
+      }</li>`;
+    })
+    .join("")}</ul>`;
+}
+
+function updateExamRulesUi() {
+  const meta = getActiveStateMeta();
+  const rules = getPruefungsordnung(meta);
+  const groups = rules.sachgebiete || [];
+  const groupCounts = groups.map((g) => g.anzahl);
+  const uniformCount =
+    groupCounts.length > 0 && groupCounts.every((c) => c === groupCounts[0])
+      ? groupCounts[0]
+      : null;
+
+  const modeDescExam = document.getElementById("modeDescExam");
+  if (modeDescExam) {
+    modeDescExam.textContent = `${rules.anzahl_fragen} Fragen in ${rules.zeitlimit_minuten} Min. unter Echtbedingungen – Bewertung erst nach Abgabe.`;
+  }
+
+  const modeDescLearn = document.getElementById("modeDescLearn");
+  if (modeDescLearn) {
+    modeDescLearn.textContent = meta.lernen_verfuegbar
+      ? `KI-generiertes Kompaktwissen zu allen ${meta.anzahl_fragen || ""} Fragen thematisch nachlesen – ohne Zeitdruck.`.replace(/\s+/g, " ")
+      : `Kompaktwissen für ${meta.bundesland} noch nicht verfügbar – nutze Üben & Probeklausur.`;
+  }
+  document.getElementById("modeAiBadgeLearn")?.classList.toggle("hidden", !meta.lernen_verfuegbar);
+
+  const badgeEl = document.getElementById("examStartBadge");
+  if (badgeEl) {
+    badgeEl.textContent = `Schritt 3 · Offizielle Prüfungsordnung ${meta.bundesland} (${rules.rechtsgrundlage})`;
+  }
+
+  const descEl = document.getElementById("examStartDesc");
+  if (descEl) {
+    descEl.textContent = `Simuliere die staatliche Fischerprüfung in ${meta.bundesland} mit ${rules.zeitlimit_minuten} Minuten Zeitlimit. Anders als beim Üben gibt es während der Klausur kein Sofort-Feedback – die offizielle Auswertung erfolgt erst nach Abgabe.`;
+  }
+
+  const qVal = document.getElementById("ruleQuestionsVal");
+  const qLabel = document.getElementById("ruleQuestionsLabel");
+  if (qVal) qVal.textContent = `${rules.anzahl_fragen} Fragen`;
+  if (qLabel) {
+    const poolCount = state.questions.length || meta.anzahl_fragen || rules.anzahl_fragen;
+    const dist = uniformCount
+      ? `${groups.length} Sachgebiete × ${uniformCount} Fragen`
+      : `${groups.length} Sachgebiete`;
+    qLabel.textContent = `${dist} (Zufallsauswahl aus ${poolCount} Fragen)`;
+  }
+
+  const tVal = document.getElementById("ruleTimeVal");
+  const tLabel = document.getElementById("ruleTimeLabel");
+  if (tVal) tVal.textContent = `${rules.zeitlimit_minuten} Min.`;
+  if (tLabel) tLabel.textContent = "Offizielles Zeitlimit mit automatischer Abgabe";
+
+  const minTotalVal = document.getElementById("ruleMinTotalVal");
+  const minTotalLabel = document.getElementById("ruleMinTotalLabel");
+  if (minTotalVal) minTotalVal.textContent = `≥ ${rules.mindestpunktzahl_gesamt} / ${rules.anzahl_fragen}`;
+  if (minTotalLabel) {
+    minTotalLabel.textContent = `Mindestens ${rules.mindestpunktzahl_gesamt} richtige Antworten insgesamt`;
+  }
+
+  const minCatVal = document.getElementById("ruleMinCatVal");
+  const minCatLabel = document.getElementById("ruleMinCatLabel");
+  if (rules.mindestpunktzahl_pro_sachgebiet > 0) {
+    if (minCatVal) {
+      minCatVal.textContent = uniformCount
+        ? `≥ ${rules.mindestpunktzahl_pro_sachgebiet} / ${uniformCount}`
+        : `≥ ${rules.mindestpunktzahl_pro_sachgebiet}`;
+    }
+    if (minCatLabel) {
+      minCatLabel.textContent = `Mindestens ${rules.mindestpunktzahl_pro_sachgebiet} Richtige in jedem der ${groups.length} Sachgebiete`;
+    }
+  } else {
+    if (minCatVal) minCatVal.textContent = "Keine Grenze";
+    if (minCatLabel) {
+      minCatLabel.textContent = `Keine Mindestgrenze pro Sachgebiet (${groups.length} Sachgebiete)`;
+    }
+  }
+
+  const praxisEl = document.getElementById("examPraxisNote");
+  if (praxisEl) {
+    if (rules.praxispruefung) {
+      praxisEl.innerHTML = `<strong>Hinweis zur praktischen Prüfung (${escapeHtml(
+        meta.bundesland
+      )}):</strong> ${escapeHtml(rules.praxispruefung)}`;
+      praxisEl.classList.remove("hidden");
+    } else {
+      praxisEl.classList.add("hidden");
+      praxisEl.innerHTML = "";
+    }
+  }
+
+  if (!state.exam.active) {
+    const timerEl = document.getElementById("examTimer");
+    if (timerEl) timerEl.textContent = formatTime(rules.zeitlimit_minuten * 60);
+  }
+}
+
+function renderLearnUnavailableCard(meta = getActiveStateMeta()) {
+  const card = document.getElementById("learnUnavailableCard");
+  const layout = document.getElementById("learnLayout");
+  if (!card || !layout) return;
+  layout.classList.add("hidden");
+  card.classList.remove("hidden");
+  card.innerHTML = `
+    <div>
+      <span class="badge badge-info">Kompaktwissen in Vorbereitung</span>
+      <h2 style="margin:10px 0 6px;">Lernen-Bereich für ${escapeHtml(meta.bundesland)} noch nicht verfügbar</h2>
+      <p class="muted">
+        Für ${escapeHtml(meta.bundesland)} liegt noch kein thematisch aufbereitetes Kompaktwissen vor.
+        Du kannst jedoch alle ${meta.anzahl_fragen || ""} offiziellen Fragen direkt im Modus <strong>Üben</strong> oder in der <strong>Probeklausur</strong> trainieren.
+      </p>
+    </div>
+    <div class="unavailable-switch-grid">
+      <button type="button" class="btn btn-primary" id="learnGoPracticeBtn">Zu „Üben“ wechseln</button>
+      <button type="button" class="btn btn-secondary" id="learnGoExamBtn">Zur Probeklausur</button>
+    </div>
+  `;
+  card.querySelector("#learnGoPracticeBtn")?.addEventListener("click", () => switchView("practice"));
+  card.querySelector("#learnGoExamBtn")?.addEventListener("click", () => switchView("exam"));
+}
+
+function showLearnLayout() {
+  document.getElementById("learnUnavailableCard")?.classList.add("hidden");
+  document.getElementById("learnLayout")?.classList.remove("hidden");
+}
+
+function renderStatePickerModal() {
+  const container = document.getElementById("statePickerGroups");
+  if (!container) return;
+
+  const amtlich = [];
+  const ki = [];
+  const unavailable = [];
+  state.states.forEach((s) => {
+    if (!s.verfuegbar) {
+      unavailable.push(s);
+    } else if (getStateSolutionsStatus(s) === "amtlich") {
+      amtlich.push(s);
+    } else {
+      ki.push(s);
+    }
+  });
+
+  const renderGroup = (title, badgeHtml, items) => {
+    if (items.length === 0) return "";
+    const cards = items
+      .map((s) => {
+        const isActive = s.slug === state.bundesland;
+        const status = getStateSolutionsStatus(s);
+        let metaBadges = "";
+        if (!s.verfuegbar) {
+          metaBadges =
+            s.status === "urheberrechtlich_geschuetzt"
+              ? `<span class="badge badge-warning state-picker-mini-badge">Urheberrechtlich geschützt</span>`
+              : `<span class="badge badge-muted state-picker-mini-badge">Nicht verfügbar</span>`;
+        } else {
+          metaBadges = `<span>${s.anzahl_fragen} Fragen</span>`;
+          if (status === "ki_geschaetzt") {
+            metaBadges += `<span class="badge badge-warning state-picker-mini-badge">KI-Lösungen</span>`;
+          }
+          if (s.lernen_verfuegbar) {
+            metaBadges += `<span class="badge badge-accent state-picker-mini-badge">Lernen</span>`;
+          }
+        }
+        return `
+          <button
+            type="button"
+            class="state-picker-item ${isActive ? "active" : ""} ${!s.verfuegbar ? "unavailable" : ""}"
+            data-picker-slug="${escapeHtml(s.slug)}"
+          >
+            <span class="state-code-pill">${escapeHtml(getStateCode(s.slug))}</span>
+            <span class="state-picker-item-info">
+              <span class="state-picker-item-name">${escapeHtml(s.bundesland)}</span>
+              <span class="state-picker-item-meta">${metaBadges}</span>
+            </span>
+          </button>
+        `;
+      })
+      .join("");
+
+    return `
+      <div class="state-picker-group">
+        <h3 class="state-picker-group-title">${escapeHtml(title)} ${badgeHtml}</h3>
+        <div class="state-picker-grid">${cards}</div>
+      </div>
+    `;
+  };
+
+  container.innerHTML = [
+    renderGroup(
+      `Amtliche Lösungen (${amtlich.length})`,
+      `<span class="badge badge-success state-picker-mini-badge">Offiziell</span>`,
+      amtlich
+    ),
+    renderGroup(
+      `KI-Antwortvorschläge (${ki.length})`,
+      `<span class="badge badge-warning state-picker-mini-badge">KI-Lösungen</span>`,
+      ki
+    ),
+    renderGroup(
+      `Nicht verfügbar (${unavailable.length})`,
+      `<span class="badge badge-muted state-picker-mini-badge">Urheberrecht / Kein Download</span>`,
+      unavailable
+    ),
+  ].join("");
+
+  container.querySelectorAll("[data-picker-slug]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const slug = btn.dataset.pickerSlug;
+      closeStatePickerModal();
+      selectBundesland(slug);
+    });
+  });
+}
+
+function openStatePickerModal() {
+  renderStatePickerModal();
+  const modal = document.getElementById("statePickerModal");
+  modal?.classList.remove("hidden");
+  document.getElementById("statePickerBtn")?.setAttribute("aria-expanded", "true");
+}
+
+function closeStatePickerModal() {
+  document.getElementById("statePickerModal")?.classList.add("hidden");
+  document.getElementById("statePickerBtn")?.setAttribute("aria-expanded", "false");
+}
+
+function initStatePicker() {
+  document.getElementById("statePickerBtn")?.addEventListener("click", openStatePickerModal);
+  document.getElementById("closeStatePickerModalBtn")?.addEventListener("click", closeStatePickerModal);
+  document.getElementById("statePickerModal")?.addEventListener("click", (e) => {
+    if (e.target.id === "statePickerModal") closeStatePickerModal();
+  });
+}
+
+async function selectBundesland(newSlug, { updateHistory = true, targetView = null } = {}) {
+  if (!state.stateMap.has(newSlug)) return;
+  if (
+    state.exam.active &&
+    newSlug !== state.bundesland &&
+    !confirm("Eine Probeklausur läuft gerade. Trotzdem das Bundesland wechseln?")
+  ) {
+    return;
+  }
+
+  if (newSlug !== state.bundesland) {
+    resetStateWorkspace(newSlug);
+  }
+
+  const meta = getActiveStateMeta(newSlug);
+  if (!meta.verfuegbar) {
+    await renderUnavailableStateView(meta);
+    if (updateHistory) pushRoute(`#/${newSlug}`);
+    return;
+  }
+
+  showAvailableWorkspace();
+  const viewToOpen = targetView && VALID_VIEWS.has(targetView) ? targetView : state.activeView;
+  await switchView(viewToOpen, { force: true, scroll: true, updateHistory });
+}
+
+/* ---------------- Progress & Learn Sync Helpers ---------------- */
 
 function syncQuestionStatusFromExamHistory() {
   if (state.questions.length === 0 || !Array.isArray(state.progress.examHistory)) {
@@ -371,19 +1470,62 @@ function getTopicQuestionStats(cat, topic) {
 }
 
 function getCategoryQuestionStats(kategorie) {
-  const catQuestions = state.questions.filter((q) => q.kategorie === kategorie);
+  if (state.questions.length > 0) {
+    const catQuestions = state.questions.filter((q) => q.kategorie === kategorie);
+    let correct = 0;
+    let wrong = 0;
+    catQuestions.forEach((q) => {
+      const status = state.progress.questionStatus[questionUid(q)];
+      if (status === "correct") correct += 1;
+      else if (status === "wrong") wrong += 1;
+    });
+    return {
+      total: catQuestions.length,
+      correct,
+      wrong,
+      open: catQuestions.length - correct - wrong,
+    };
+  }
+  const learnCat = state.learn.categories.find((c) => c.kategorie === kategorie);
+  const uids = new Set();
+  if (learnCat) {
+    learnCat.topics.forEach((topic) => {
+      topic.facts.forEach((f) => f.q.forEach((num) => uids.add(`${kategorie}::${num}`)));
+    });
+  }
   let correct = 0;
   let wrong = 0;
-  catQuestions.forEach((q) => {
-    const status = state.progress.questionStatus[questionUid(q)];
+  uids.forEach((uid) => {
+    const status = state.progress.questionStatus[uid];
     if (status === "correct") correct += 1;
     else if (status === "wrong") wrong += 1;
   });
   return {
-    total: catQuestions.length,
+    total: uids.size,
     correct,
     wrong,
-    open: catQuestions.length - correct - wrong,
+    open: uids.size - correct - wrong,
+  };
+}
+
+function getProgressCountsFallback() {
+  const meta = getActiveStateMeta();
+  if (state.questions.length > 0) {
+    const totalQuestions = state.questions.length;
+    let correctCount = 0;
+    let wrongCount = 0;
+    state.questions.forEach((q) => {
+      const st = state.progress.questionStatus[questionUid(q)];
+      if (st === "correct") correctCount += 1;
+      else if (st === "wrong") wrongCount += 1;
+    });
+    return { totalQuestions, correctCount, wrongCount };
+  }
+  const statuses = Object.values(state.progress.questionStatus || {});
+  return {
+    totalQuestions: meta.anzahl_fragen || 0,
+    correctCount: statuses.filter((v) => v === "correct").length,
+    wrongCount: statuses.filter((v) => v === "wrong").length,
   };
 }
 
@@ -413,10 +1555,7 @@ function syncLearnProgressUi() {
     (acc, c) => acc + c.topics.filter((t) => state.learn.doneTopics.has(t.id)).length,
     0
   );
-  const totalQuestions = state.questions.length || 563;
-  const totalCorrect = state.questions.filter(
-    (q) => state.progress.questionStatus[questionUid(q)] === "correct"
-  ).length;
+  const { totalQuestions, correctCount: totalCorrect } = getProgressCountsFallback();
 
   const summaryEl = document.getElementById("learnProgressSummary");
   if (summaryEl) {
@@ -464,6 +1603,11 @@ function syncLearnProgressUi() {
 function updateModeGuideVisibility() {
   const guide = document.getElementById("modeGuide");
   if (!guide) return;
+  const meta = getActiveStateMeta();
+  if (!meta.verfuegbar) {
+    guide.classList.add("hidden");
+    return;
+  }
   const randomScreen = document.getElementById("randomPracticeScreen");
   const randomActive = Boolean(randomScreen && !randomScreen.classList.contains("hidden"));
   const hideGuide =
@@ -473,6 +1617,7 @@ function updateModeGuideVisibility() {
 }
 
 function updateModeGuideMeta() {
+  const meta = getActiveStateMeta();
   const totalTopics = state.learn.categories.reduce((acc, c) => acc + c.topics.length, 0);
   const doneTopics = state.learn.categories.reduce(
     (acc, c) => acc + c.topics.filter((t) => state.learn.doneTopics.has(t.id)).length,
@@ -480,17 +1625,15 @@ function updateModeGuideMeta() {
   );
   const metaLearn = document.getElementById("modeMetaLearn");
   if (metaLearn) {
-    metaLearn.textContent =
-      totalTopics > 0 ? `${doneTopics} / ${totalTopics} Themen gelernt` : "Kompaktwissen";
+    if (!meta.lernen_verfuegbar) {
+      metaLearn.textContent = "Noch nicht verfügbar";
+    } else {
+      metaLearn.textContent =
+        totalTopics > 0 ? `${doneTopics} / ${totalTopics} Themen gelernt` : "Kompaktwissen";
+    }
   }
 
-  const totalQuestions = state.questions.length || 563;
-  const correctCount = state.questions.filter(
-    (q) => state.progress.questionStatus[questionUid(q)] === "correct"
-  ).length;
-  const wrongCount = state.questions.filter(
-    (q) => state.progress.questionStatus[questionUid(q)] === "wrong"
-  ).length;
+  const { totalQuestions, correctCount, wrongCount } = getProgressCountsFallback();
   const metaPractice = document.getElementById("modeMetaPractice");
   if (metaPractice) {
     metaPractice.textContent =
@@ -531,46 +1674,32 @@ function syncAllProgressViews() {
   }
 }
 
-function loadLearnDone() {
-  try {
-    const raw = localStorage.getItem(LEARN_DONE_STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) return new Set(parsed);
-    }
-  } catch {
-    // Ignore corrupted storage
-  }
-  return new Set();
-}
-
-function saveLearnDone() {
-  localStorage.setItem(
-    LEARN_DONE_STORAGE_KEY,
-    JSON.stringify([...state.learn.doneTopics])
-  );
-}
-
-function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-
 function updateCatalogStat() {
   const el = document.getElementById("catalogStat");
-  if (!el || state.questions.length === 0) return;
-  const correct = state.questions.filter(
-    (q) => state.progress.questionStatus[questionUid(q)] === "correct"
-  ).length;
-  const wrong = state.questions.filter(
-    (q) => state.progress.questionStatus[questionUid(q)] === "wrong"
-  ).length;
-  const open = state.questions.length - correct - wrong;
-  el.textContent = `Richtig: ${correct} · Falsch: ${wrong} · Offen: ${open}`;
+  if (!el) return;
+  const meta = getActiveStateMeta();
+  if (!meta.verfuegbar) {
+    el.textContent = "Katalog nicht verfügbar";
+    return;
+  }
+  if (state.loaded.questions && state.questions.length > 0) {
+    const correct = state.questions.filter(
+      (q) => state.progress.questionStatus[questionUid(q)] === "correct"
+    ).length;
+    const wrong = state.questions.filter(
+      (q) => state.progress.questionStatus[questionUid(q)] === "wrong"
+    ).length;
+    const open = state.questions.length - correct - wrong;
+    el.textContent = `Richtig: ${correct} · Falsch: ${wrong} · Offen: ${open}`;
+    return;
+  }
+  const { totalQuestions, correctCount, wrongCount } = getProgressCountsFallback();
+  if (correctCount > 0 || wrongCount > 0) {
+    const open = Math.max(0, totalQuestions - correctCount - wrongCount);
+    el.textContent = `Richtig: ${correctCount} · Falsch: ${wrongCount} · Offen: ${open}`;
+  } else {
+    el.textContent = `Fragenkatalog: ${meta.anzahl_fragen} Fragen`;
+  }
 }
 
 function optionNum(key) {
@@ -578,7 +1707,7 @@ function optionNum(key) {
 }
 
 function questionUid(q) {
-  return `${q.kategorie}::${q.nummer}`;
+  return `${q.kategorie}::${String(q.nummer)}`;
 }
 
 function shuffle(arr) {
@@ -599,36 +1728,47 @@ function formatTime(sec) {
 function populateReviewCategories() {
   const reviewSelect = document.getElementById("reviewCategoryFilter");
   const catalogSelect = document.getElementById("catalogCategoryFilter");
-  state.categories.forEach((cat) => {
-    const opt = document.createElement("option");
-    opt.value = cat;
-    opt.textContent = cat;
-    reviewSelect.appendChild(opt);
+  if (reviewSelect) reviewSelect.innerHTML = '<option value="all">Alle Sachgebiete</option>';
+  if (catalogSelect) catalogSelect.innerHTML = '<option value="all">Alle Sachgebiete</option>';
 
-    const opt2 = document.createElement("option");
-    opt2.value = cat;
-    opt2.textContent = cat;
-    catalogSelect.appendChild(opt2);
+  state.categories.forEach((cat) => {
+    if (reviewSelect) {
+      const opt = document.createElement("option");
+      opt.value = cat;
+      opt.textContent = cat;
+      reviewSelect.appendChild(opt);
+    }
+    if (catalogSelect) {
+      const opt2 = document.createElement("option");
+      opt2.value = cat;
+      opt2.textContent = cat;
+      catalogSelect.appendChild(opt2);
+    }
   });
 }
+
+/* ---------------- Exam Mode ---------------- */
 
 function renderExamHistory() {
   const box = document.getElementById("examHistoryBox");
   const list = document.getElementById("examHistoryList");
-  const history = state.progress.examHistory;
+  if (!box || !list) return;
+  const history = state.progress.examHistory || [];
   updateModeGuideMeta();
   if (!history.length) {
     box.classList.add("hidden");
     return;
   }
+  const rules = getPruefungsordnung();
   box.classList.remove("hidden");
   list.innerHTML = "";
   history.forEach((h, idx) => {
+    const totalQs = h.totalQuestions || (Array.isArray(h.items) && h.items.length) || rules.anzahl_fragen;
     const row = document.createElement("div");
     row.className = "history-item";
     row.innerHTML = `
-      <span>${h.date} · Dauer: ${formatTime(h.elapsedSeconds)}</span>
-      <span><strong>${h.totalCorrect} / 60</strong></span>
+      <span>${escapeHtml(h.date)} · Dauer: ${formatTime(h.elapsedSeconds)}</span>
+      <span><strong>${h.totalCorrect} / ${totalQs}</strong></span>
       <span class="badge ${h.passed ? "badge-success" : "badge-danger"}">
         ${h.passed ? "Bestanden" : "Nicht bestanden"}
       </span>
@@ -644,28 +1784,58 @@ function renderExamHistory() {
   });
 }
 
+function buildExamGroupsFromItems(items, rules = getPruefungsordnung()) {
+  const groups = [];
+  let current = null;
+  items.forEach((q, idx) => {
+    const titel = q.examCat || findGroupTitleForKategorie(q.kategorie, rules);
+    if (!current || current.titel !== titel) {
+      current = { titel, start: idx, count: 1 };
+      groups.push(current);
+    } else {
+      current.count += 1;
+    }
+  });
+  return groups;
+}
+
 function openSavedExam(historyIdx, { updateHistory = true } = {}) {
   const entry = state.progress.examHistory[historyIdx];
   if (!entry || !Array.isArray(entry.items)) return;
 
+  const rules = getPruefungsordnung();
   const qByUid = new Map(state.questions.map((q) => [questionUid(q), q]));
   const items = [];
   const answers = {};
-  entry.items.forEach((saved, idx) => {
-    const fullQ = qByUid.get(`${saved.k}::${saved.n}`);
+  entry.items.forEach((saved) => {
+    const fullQ = qByUid.get(`${saved.k}::${String(saved.n)}`);
     if (fullQ) {
-      items.push(fullQ);
-      if (saved.u) answers[idx] = saved.u;
+      const itemIdx = items.length;
+      items.push({
+        ...fullQ,
+        examCat: saved.ec || findGroupTitleForKategorie(fullQ.kategorie, rules),
+      });
+      if (saved.u) answers[itemIdx] = saved.u;
     }
   });
 
   state.exam.items = items;
+  state.exam.groups = buildExamGroupsFromItems(items, rules);
+  state.exam.rules = rules;
   state.exam.answers = answers;
   state.exam.activeHistoryIdx = historyIdx;
   state.exam.reviewFilter = "all";
   state.exam.reviewCat = "all";
   state.exam.results = {
     totalCorrect: entry.totalCorrect,
+    totalQuestions: entry.totalQuestions || items.length || rules.anzahl_fragen,
+    minTotal: entry.minTotal ?? rules.mindestpunktzahl_gesamt,
+    minPerGroup: entry.minPerGroup ?? rules.mindestpunktzahl_pro_sachgebiet,
+    durationSeconds: entry.durationSeconds ?? rules.zeitlimit_minuten * 60,
+    groupOrder:
+      Array.isArray(entry.groupOrder) && entry.groupOrder.length > 0
+        ? entry.groupOrder
+        : Object.keys(entry.perCategory || {}),
     perCategory: entry.perCategory,
     failedCategories: entry.failedCategories || [],
     passed: entry.passed,
@@ -678,26 +1848,52 @@ function openSavedExam(historyIdx, { updateHistory = true } = {}) {
   renderExamResults();
   updateModeGuideVisibility();
   if (updateHistory) {
-    pushRoute(`#/${VIEW_TO_SLUG.exam}/auswertung/${historyIdx}`);
+    pushRoute(`#/${state.bundesland}/${VIEW_TO_SLUG.exam}/auswertung/${historyIdx}`);
   }
 }
 
 function startExam() {
+  if (!state.loaded.questions || state.questions.length === 0) return;
+
+  const rules = getPruefungsordnung();
   const items = [];
-  state.categories.forEach((cat) => {
-    const catPool = state.questions.filter((q) => q.kategorie === cat);
-    items.push(...shuffle(catPool).slice(0, EXAM_QUESTIONS_PER_CAT));
+  const groups = [];
+
+  (rules.sachgebiete || []).forEach((group) => {
+    const catSet = new Set(group.kategorien || []);
+    const allCat = state.questions.filter(
+      (q) => catSet.has(q.kategorie) && Boolean(q.richtige_antwort) && !isBildfrageOhneAbbildung(q)
+    );
+    const textOnly = allCat.filter((q) => !q.enthaelt_bild);
+    const catPool = textOnly.length >= group.anzahl ? textOnly : allCat;
+    const picked = shuffle(catPool)
+      .slice(0, group.anzahl)
+      .map((q) => ({ ...q, examCat: group.titel }));
+    groups.push({ titel: group.titel, start: items.length, count: picked.length });
+    items.push(...picked);
   });
 
+  if (items.length === 0) return;
+
   if (state.exam.timerId) clearInterval(state.exam.timerId);
+
+  const durationSeconds = (rules.zeitlimit_minuten || 120) * 60;
+  const initialAnswers = {};
+  items.forEach((q, idx) => {
+    if (isOriginalImageQuestion(q) && q.richtige_antwort) {
+      initialAnswers[idx] = q.richtige_antwort;
+    }
+  });
 
   state.exam = {
     active: true,
     items,
-    answers: {},
+    groups,
+    rules,
+    answers: initialAnswers,
     flagged: new Set(),
     currentIdx: 0,
-    remainingSeconds: EXAM_DURATION_SECONDS,
+    remainingSeconds: durationSeconds,
     timerId: null,
     results: null,
     activeHistoryIdx: null,
@@ -710,7 +1906,7 @@ function startExam() {
   document.getElementById("examResultsScreen").classList.add("hidden");
   document.getElementById("examActiveScreen").classList.remove("hidden");
   updateModeGuideVisibility();
-  pushRoute(`#/${VIEW_TO_SLUG.exam}/aktiv`);
+  pushRoute(`#/${state.bundesland}/${VIEW_TO_SLUG.exam}/aktiv`);
 
   updateTimerDisplay();
   state.exam.timerId = setInterval(() => {
@@ -727,6 +1923,7 @@ function startExam() {
 
 function updateTimerDisplay() {
   const el = document.getElementById("examTimer");
+  if (!el) return;
   el.textContent = formatTime(Math.max(0, state.exam.remainingSeconds));
   el.classList.toggle("urgent", state.exam.remainingSeconds <= 600);
 }
@@ -734,13 +1931,26 @@ function updateTimerDisplay() {
 function renderExamQuestion() {
   const { items, currentIdx, answers, flagged } = state.exam;
   const q = items[currentIdx];
+  if (!q) return;
   const answeredCount = Object.keys(answers).length;
 
   document.getElementById("examQuestionCounter").textContent = `Frage ${currentIdx + 1} / ${items.length}`;
   document.getElementById("examAnsweredCounter").textContent = `${answeredCount} / ${items.length} beantwortet`;
-  document.getElementById("examCurrentCategory").textContent = q.kategorie;
+  document.getElementById("examCurrentCategory").textContent =
+    q.examCat && q.examCat !== q.kategorie ? `${q.examCat} · ${q.kategorie}` : q.kategorie;
   document.getElementById("examCatalogNumber").textContent = `Katalog-Nr. ${q.nummer}`;
   document.getElementById("examQuestionText").textContent = q.frage;
+
+  const isImg = isOriginalImageQuestion(q);
+  const bildBadge = document.getElementById("examBildfrageBadge");
+  if (bildBadge) {
+    bildBadge.classList.toggle("hidden", !isImg);
+  }
+  const examImgNotice = document.getElementById("examImageNotice");
+  if (examImgNotice) {
+    examImgNotice.innerHTML = isImg ? renderImageCopyrightNoticeHtml(q) : "";
+    examImgNotice.classList.toggle("hidden", !isImg);
+  }
 
   const flagBtn = document.getElementById("flagExamQuestionBtn");
   flagBtn.textContent = flagged.has(currentIdx) ? "★ Markierung entfernen" : "☆ Markieren";
@@ -759,7 +1969,8 @@ function renderExamQuestion() {
     const btn = document.createElement("button");
     btn.className = "option-btn";
     if (answers[currentIdx] === key) btn.classList.add("selected");
-    btn.innerHTML = `<span class="option-key">${optionNum(key)}</span><span>${text}</span>`;
+    if (isImg) btn.disabled = true;
+    btn.innerHTML = `<span class="option-key">${escapeHtml(optionNum(key))}</span><span>${escapeHtml(text)}</span>`;
     btn.addEventListener("click", () => {
       state.exam.answers[currentIdx] = key;
       renderExamQuestion();
@@ -770,7 +1981,11 @@ function renderExamQuestion() {
       ) {
         state.exam.promptedAllAnswered = true;
         setTimeout(() => {
-          if (confirm("Alle 60 Fragen sind beantwortet! Möchtest du die Klausur jetzt abgeben?")) {
+          if (
+            confirm(
+              `Alle ${state.exam.items.length} Fragen sind beantwortet! Möchtest du die Klausur jetzt abgeben?`
+            )
+          ) {
             finishExam(false);
           }
         }, 50);
@@ -782,20 +1997,25 @@ function renderExamQuestion() {
 
 function renderExamNavigator() {
   const grid = document.getElementById("examNavGrid");
+  if (!grid) return;
   grid.innerHTML = "";
 
-  state.categories.forEach((cat, catIdx) => {
+  const groups =
+    state.exam.groups && state.exam.groups.length > 0
+      ? state.exam.groups
+      : buildExamGroupsFromItems(state.exam.items);
+
+  groups.forEach((group) => {
     const wrapper = document.createElement("div");
     const label = document.createElement("div");
     label.className = "nav-cat-label";
-    label.textContent = cat;
+    label.textContent = group.titel;
     wrapper.appendChild(label);
 
     const cells = document.createElement("div");
     cells.className = "nav-cat-cells";
 
-    const start = catIdx * EXAM_QUESTIONS_PER_CAT;
-    for (let i = start; i < start + EXAM_QUESTIONS_PER_CAT; i++) {
+    for (let i = group.start; i < group.start + group.count; i++) {
       const cell = document.createElement("button");
       cell.className = "nav-cell";
       cell.textContent = String(i + 1);
@@ -820,40 +2040,67 @@ function finishExam(autoSubmitted = false) {
   if (!state.exam.active) return;
   if (!autoSubmitted) {
     const unanswered = state.exam.items.length - Object.keys(state.exam.answers).length;
-    if (unanswered > 0 && !confirm(`Es sind noch ${unanswered} Fragen unbeantwortet. Klausur jetzt abgeben?`)) {
+    if (
+      unanswered > 0 &&
+      !confirm(`Es sind noch ${unanswered} Fragen unbeantwortet. Klausur jetzt abgeben?`)
+    ) {
       return;
     }
   }
 
   clearInterval(state.exam.timerId);
+  state.exam.timerId = null;
   state.exam.active = false;
 
-  const elapsedSeconds = EXAM_DURATION_SECONDS - Math.max(0, state.exam.remainingSeconds);
+  const rules = state.exam.rules || getPruefungsordnung();
+  const durationSeconds = (rules.zeitlimit_minuten || 120) * 60;
+  const elapsedSeconds = durationSeconds - Math.max(0, state.exam.remainingSeconds);
+  const totalQuestions = state.exam.items.length;
+  const minTotal = rules.mindestpunktzahl_gesamt ?? 45;
+  const minPerGroup = rules.mindestpunktzahl_pro_sachgebiet ?? 0;
+
+  const groupOrder = (rules.sachgebiete || []).map((g) => g.titel);
   const perCategory = {};
-  state.categories.forEach((cat) => {
-    perCategory[cat] = { correct: 0, total: EXAM_QUESTIONS_PER_CAT };
+  (rules.sachgebiete || []).forEach((g) => {
+    perCategory[g.titel] = { correct: 0, total: 0 };
+  });
+
+  state.exam.items.forEach((q) => {
+    const groupTitle = q.examCat || findGroupTitleForKategorie(q.kategorie, rules);
+    if (!perCategory[groupTitle]) {
+      perCategory[groupTitle] = { correct: 0, total: 0 };
+      groupOrder.push(groupTitle);
+    }
+    perCategory[groupTitle].total += 1;
   });
 
   let totalCorrect = 0;
   state.exam.items.forEach((q, idx) => {
     const userAns = state.exam.answers[idx];
     const uid = questionUid(q);
+    const groupTitle = q.examCat || findGroupTitleForKategorie(q.kategorie, rules);
     if (userAns === q.richtige_antwort) {
       totalCorrect += 1;
-      perCategory[q.kategorie].correct += 1;
+      perCategory[groupTitle].correct += 1;
       state.progress.questionStatus[uid] = "correct";
     } else if (userAns !== undefined) {
       state.progress.questionStatus[uid] = "wrong";
     }
   });
 
-  const failedCategories = state.categories.filter(
-    (cat) => perCategory[cat].correct < EXAM_MIN_PER_CAT
-  );
-  const passed = totalCorrect >= EXAM_MIN_TOTAL && failedCategories.length === 0;
+  const failedCategories =
+    minPerGroup > 0
+      ? groupOrder.filter((titel) => perCategory[titel].correct < minPerGroup)
+      : [];
+  const passed = totalCorrect >= minTotal && failedCategories.length === 0;
 
   state.exam.results = {
     totalCorrect,
+    totalQuestions,
+    minTotal,
+    minPerGroup,
+    durationSeconds,
+    groupOrder,
     perCategory,
     failedCategories,
     passed,
@@ -864,6 +2111,11 @@ function finishExam(autoSubmitted = false) {
   state.progress.examHistory.unshift({
     date: new Date().toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" }),
     totalCorrect,
+    totalQuestions,
+    minTotal,
+    minPerGroup,
+    durationSeconds,
+    groupOrder,
     passed,
     elapsedSeconds,
     autoSubmitted,
@@ -872,6 +2124,7 @@ function finishExam(autoSubmitted = false) {
     items: state.exam.items.map((q, idx) => ({
       k: q.kategorie,
       n: q.nummer,
+      ec: q.examCat || null,
       u: state.exam.answers[idx] ?? null,
     })),
   });
@@ -880,30 +2133,54 @@ function finishExam(autoSubmitted = false) {
   renderExamHistory();
   renderExamResults();
   updateModeGuideVisibility();
-  pushRoute(`#/${VIEW_TO_SLUG.exam}/auswertung/0`, true);
+  pushRoute(`#/${state.bundesland}/${VIEW_TO_SLUG.exam}/auswertung/0`, true);
 }
 
 function renderExamResults() {
   document.getElementById("examActiveScreen").classList.add("hidden");
   document.getElementById("examResultsScreen").classList.remove("hidden");
 
-  const { totalCorrect, perCategory, failedCategories, passed, elapsedSeconds, autoSubmitted } =
-    state.exam.results;
-  const pct = Math.round((totalCorrect / 60) * 100);
+  const results = state.exam.results;
+  const rules = state.exam.rules || getPruefungsordnung();
+  const {
+    totalCorrect,
+    perCategory,
+    failedCategories = [],
+    passed,
+    elapsedSeconds,
+    autoSubmitted,
+  } = results;
+  const totalQuestions = results.totalQuestions || state.exam.items.length || rules.anzahl_fragen || 60;
+  const minTotal = results.minTotal ?? rules.mindestpunktzahl_gesamt ?? 45;
+  const minPerGroup = results.minPerGroup ?? rules.mindestpunktzahl_pro_sachgebiet ?? 0;
+  const durationSeconds = results.durationSeconds ?? (rules.zeitlimit_minuten || 120) * 60;
+  const groupKeys =
+    Array.isArray(results.groupOrder) && results.groupOrder.length > 0
+      ? results.groupOrder.filter((k) => perCategory[k])
+      : Object.keys(perCategory || {});
+
+  const pct = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
 
   let reason = "";
   if (passed) {
-    reason = `Glückwunsch! Du hast ${totalCorrect} von 60 Fragen richtig (mind. 45 erforderlich) und in allen 5 Sachgebieten mindestens 9 von 12 Punkten erreicht.`;
+    if (minPerGroup > 0) {
+      reason = `Glückwunsch! Du hast ${totalCorrect} von ${totalQuestions} Fragen richtig (mind. ${minTotal} erforderlich) und in allen ${groupKeys.length} Sachgebieten mindestens ${minPerGroup} Punkte erreicht.`;
+    } else {
+      reason = `Glückwunsch! Du hast ${totalCorrect} von ${totalQuestions} Fragen richtig (mind. ${minTotal} erforderlich; keine Mindestgrenze pro Sachgebiet).`;
+    }
   } else {
     const reasons = [];
-    if (totalCorrect < EXAM_MIN_TOTAL) {
-      reasons.push(`Gesamtpunktzahl ${totalCorrect}/60 (mind. 45 erforderlich)`);
+    if (totalCorrect < minTotal) {
+      reasons.push(`Gesamtpunktzahl ${totalCorrect}/${totalQuestions} (mind. ${minTotal} erforderlich)`);
     }
     if (failedCategories.length > 0) {
-      reasons.push(`unter 9/12 in: ${failedCategories.join(", ")}`);
+      reasons.push(`unter ${minPerGroup} in: ${failedCategories.join(", ")}`);
     }
     reason = `Nicht bestanden (${reasons.join(" · ")}).`;
   }
+
+  const usedAiAnswers =
+    state.exam.items.some((q) => isAiQuestion(q)) || isAiSolutionsState();
 
   const banner = document.getElementById("resultBanner");
   banner.className = `card result-banner ${passed ? "pass" : "fail"}`;
@@ -911,32 +2188,62 @@ function renderExamResults() {
     <span class="badge ${passed ? "badge-success" : "badge-danger"}">
       ${passed ? "PRÜFUNG BESTANDEN" : "NICHT BESTANDEN"}
     </span>
-    <h1>${totalCorrect} / 60 Fragen richtig (${pct} %)</h1>
-    <p>${reason}</p>
+    <h1>${totalCorrect} / ${totalQuestions} Fragen richtig (${pct} %)</h1>
+    <p>${escapeHtml(reason)}</p>
     <p class="muted small">
-      Benötigte Zeit: ${formatTime(elapsedSeconds)} von 120:00
+      Benötigte Zeit: ${formatTime(elapsedSeconds)} von ${formatTime(durationSeconds)}
       ${autoSubmitted ? " · (Zeit abgelaufen – automatisch abgegeben)" : ""}
     </p>
+    ${
+      usedAiAnswers
+        ? `<p class="small" style="margin-top:8px;"><span class="badge badge-warning">KI-Vorschlag</span> Hinweis: Diese Auswertung basiert auf KI-geschätzten Lösungsvorschlägen (kein amtlicher Lösungsschlüssel vorhanden).</p>`
+        : ""
+    }
   `;
 
+  const catHeading = document.getElementById("examCategoryResultsHeading");
+  if (catHeading) {
+    catHeading.textContent =
+      minPerGroup > 0
+        ? `Auswertung nach Sachgebieten (mind. ${minPerGroup} je Sachgebiet erforderlich)`
+        : "Auswertung nach Sachgebieten (Keine Mindestgrenze pro Sachgebiet)";
+  }
+
+  const reviewHeading = document.getElementById("examReviewHeading");
+  if (reviewHeading) {
+    reviewHeading.textContent = `Detailauswertung aller ${state.exam.items.length} Fragen`;
+  }
+  const allBtn = document.getElementById("reviewFilterAllBtn");
+  if (allBtn) {
+    allBtn.textContent = `Alle (${state.exam.items.length})`;
+  }
+
   const catGrid = document.getElementById("categoryResultsGrid");
-  catGrid.innerHTML = state.categories
+  catGrid.innerHTML = groupKeys
     .map((cat) => {
       const { correct, total } = perCategory[cat];
-      const catPass = correct >= EXAM_MIN_PER_CAT;
-      const catPct = Math.round((correct / total) * 100);
+      const catPass = minPerGroup > 0 ? correct >= minPerGroup : true;
+      const catPct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const badgeHtml =
+        minPerGroup > 0
+          ? `<span class="badge ${catPass ? "badge-success" : "badge-danger"}">${
+              catPass ? "Bestanden" : `Unter ${minPerGroup}`
+            }</span>`
+          : `<span class="badge badge-info">Ohne Mindestgrenze</span>`;
+      const subText =
+        minPerGroup > 0
+          ? `${correct} von ${total} richtig (mind. ${minPerGroup} erforderlich)`
+          : `${correct} von ${total} richtig (keine Mindestgrenze pro Sachgebiet)`;
       return `
         <div class="cat-result-card ${catPass ? "pass" : "fail"}">
           <div class="review-item-head">
-            <strong>${cat}</strong>
-            <span class="badge ${catPass ? "badge-success" : "badge-danger"}">
-              ${catPass ? "Bestanden" : "Unter 9"}
-            </span>
+            <strong>${escapeHtml(cat)}</strong>
+            ${badgeHtml}
           </div>
           <div class="progress-track">
             <div class="progress-fill ${catPass ? "" : "fail"}" style="width: ${catPct}%"></div>
           </div>
-          <div class="muted small">${correct} von ${total} richtig (mind. 9 erforderlich)</div>
+          <div class="muted small">${escapeHtml(subText)}</div>
         </div>
       `;
     })
@@ -945,19 +2252,21 @@ function renderExamResults() {
   document.querySelectorAll("[data-review-filter]").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.reviewFilter === state.exam.reviewFilter);
   });
-  document.getElementById("reviewCategoryFilter").value = state.exam.reviewCat;
+  const reviewSelect = document.getElementById("reviewCategoryFilter");
+  if (reviewSelect) reviewSelect.value = state.exam.reviewCat;
 
   renderExamReviewList();
 }
 
 function renderExamReviewList() {
   const list = document.getElementById("examReviewList");
+  if (!list) return;
   const { items, answers, reviewFilter, reviewCat } = state.exam;
 
   const filtered = items
     .map((q, idx) => ({ q, idx, userAns: answers[idx] }))
     .filter(({ q, userAns }) => {
-      if (reviewCat !== "all" && q.kategorie !== reviewCat) return false;
+      if (reviewCat !== "all" && q.kategorie !== reviewCat && q.examCat !== reviewCat) return false;
       if (reviewFilter === "correct" && userAns !== q.richtige_antwort) return false;
       if (reviewFilter === "wrong" && userAns === q.richtige_antwort) return false;
       return true;
@@ -971,21 +2280,31 @@ function renderExamReviewList() {
   list.innerHTML = filtered
     .map(({ q, idx, userAns }) => {
       const isOk = userAns === q.richtige_antwort;
-      const userText = userAns ? `${optionNum(userAns)}) ${q.antwortmoeglichkeiten[userAns]}` : "Keine Antwort";
-      const rightText = `${optionNum(q.richtige_antwort)}) ${q.richtige_antwort_text}`;
+      const userText = userAns
+        ? `${optionNum(userAns)}) ${q.antwortmoeglichkeiten[userAns] ?? ""}`
+        : "Keine Antwort";
+      const rightText = `${optionNum(q.richtige_antwort)}) ${q.richtige_antwort_text ?? ""}`;
+      const extraBadges = renderQuestionBadgesHtml(q);
       return `
         <div class="review-item ${isOk ? "ok" : "err"}">
           <div class="review-item-head">
-            <span class="badge badge-info">Frage ${idx + 1} · ${q.kategorie}</span>
+            <div class="review-item-badges">
+              <span class="badge badge-info">Frage ${idx + 1} · ${escapeHtml(q.kategorie)}</span>
+              ${extraBadges}
+            </div>
             <span class="badge ${isOk ? "badge-success" : "badge-danger"}">
               ${isOk ? "Richtig" : "Falsch"}
             </span>
           </div>
-          <div><strong>${q.nummer}. ${q.frage}</strong></div>
+          <div><strong>${escapeHtml(q.nummer)}. ${escapeHtml(q.frage)}</strong></div>
           <div class="review-answers">
-            <div>Deine Antwort: <span class="${isOk ? "" : "muted"}">${userText}</span></div>
-            ${!isOk ? `<div>Richtige Antwort: <strong>${rightText}</strong></div>` : ""}
-            ${!isOk && q.erklaerung ? `<div class="explanation-text"><strong>Erklärung:</strong> ${q.erklaerung}</div>` : ""}
+            <div>Deine Antwort: <span class="${isOk ? "" : "muted"}">${escapeHtml(userText)}</span></div>
+            ${!isOk ? `<div>Richtige Antwort: <strong>${escapeHtml(rightText)}</strong></div>` : ""}
+            ${
+              !isOk && q.erklaerung
+                ? `<div class="explanation-text"><strong>Erklärung:</strong> ${escapeHtml(q.erklaerung)}</div>`
+                : ""
+            }
           </div>
         </div>
       `;
@@ -1002,7 +2321,7 @@ function initExamControls() {
     state.exam.activeHistoryIdx = null;
     updateRandomPromptCounts();
     updateModeGuideVisibility();
-    pushRoute(`#/${VIEW_TO_SLUG.exam}`);
+    pushRoute(`#/${state.bundesland}/${VIEW_TO_SLUG.exam}`);
   });
   document.getElementById("submitExamBtn").addEventListener("click", () => finishExam(false));
 
@@ -1019,7 +2338,6 @@ function initExamControls() {
     if (total === 0) return;
     const cur = state.exam.currentIdx;
 
-    // 1. Next unanswered question (wrapping around)
     for (let offset = 1; offset < total; offset++) {
       const idx = (cur + offset) % total;
       if (state.exam.answers[idx] === undefined) {
@@ -1030,7 +2348,6 @@ function initExamControls() {
       }
     }
 
-    // 2. If no other unanswered questions exist, next flagged question (wrapping around)
     for (let offset = 1; offset < total; offset++) {
       const idx = (cur + offset) % total;
       if (state.exam.flagged.has(idx)) {
@@ -1041,7 +2358,6 @@ function initExamControls() {
       }
     }
 
-    // 3. Fallback: simple wrap-around to next question
     state.exam.currentIdx = (cur + 1) % total;
     renderExamQuestion();
     renderExamNavigator();
@@ -1091,7 +2407,7 @@ function recomputeCatalogOffsets() {
 
 function renderCatalogVirtualWindow() {
   const listEl = document.getElementById("catalogResultsList");
-  if (!catalogVirtualSpacer || catalogMatches.length === 0) return;
+  if (!listEl || !catalogVirtualSpacer || catalogMatches.length === 0) return;
 
   const scrollTop = listEl.scrollTop;
   const viewHeight = listEl.clientHeight || 440;
@@ -1120,7 +2436,7 @@ function renderCatalogVirtualWindow() {
     if (
       selectedCatalogQuestion &&
       selectedCatalogQuestion.kategorie === q.kategorie &&
-      selectedCatalogQuestion.nummer === q.nummer
+      String(selectedCatalogQuestion.nummer) === String(q.nummer)
     ) {
       btn.classList.add("active");
     }
@@ -1131,13 +2447,27 @@ function renderCatalogVirtualWindow() {
         : status === "wrong"
         ? `<span class="badge badge-danger">Falsch</span>`
         : "";
+    const aiBadge = isAiQuestion(q) ? `<span class="badge badge-warning">KI-Vorschlag</span>` : "";
+    const bildBadge = isOriginalImageQuestion(q)
+      ? `<span class="badge badge-bildfrage">Bildfrage</span>`
+      : "";
     btn.innerHTML = `
-      <span class="catalog-result-title">${q.nummer}. ${q.frage}</span>
-      <span class="catalog-result-cat">${statusBadge} ${q.kategorie}</span>
+      <span class="catalog-result-title">${escapeHtml(q.nummer)}. ${escapeHtml(q.frage)}</span>
+      <span class="catalog-result-cat catalog-result-badges">${statusBadge}${aiBadge}${bildBadge}<span>${escapeHtml(
+        q.kategorie
+      )}</span></span>
     `;
     btn.addEventListener("click", () => {
       selectedCatalogQuestion = q;
-      catalogAnsweredKey = null;
+      if (isOriginalImageQuestion(q) && q.richtige_antwort) {
+        catalogAnsweredKey = q.richtige_antwort;
+        if (state.progress.questionStatus[questionUid(q)] !== "correct") {
+          state.progress.questionStatus[questionUid(q)] = "correct";
+          saveProgress();
+        }
+      } else {
+        catalogAnsweredKey = null;
+      }
       renderSelectedCatalogQuestion();
       renderCatalogVirtualWindow();
     });
@@ -1165,18 +2495,24 @@ function renderCatalogVirtualWindow() {
 }
 
 function renderCatalogResults(resetScroll = true) {
-  const query = document.getElementById("catalogSearchInput").value.trim().toLowerCase();
-  const cat = document.getElementById("catalogCategoryFilter").value;
-  const statusFilter = document.getElementById("catalogStatusFilter").value;
+  const queryEl = document.getElementById("catalogSearchInput");
+  const catEl = document.getElementById("catalogCategoryFilter");
+  const statusEl = document.getElementById("catalogStatusFilter");
   const listEl = document.getElementById("catalogResultsList");
   const countEl = document.getElementById("catalogMatchCount");
+  if (!queryEl || !catEl || !statusEl || !listEl || !countEl) return;
+
+  const query = queryEl.value.trim().toLowerCase();
+  const cat = catEl.value;
+  const statusFilter = statusEl.value;
 
   catalogMatches = state.questions.filter((q) => {
     if (cat !== "all" && q.kategorie !== cat) return false;
     const status = state.progress.questionStatus[questionUid(q)] || "unanswered";
     if (statusFilter !== "all" && status !== statusFilter) return false;
     if (!query) return true;
-    const inNum = String(q.nummer) === query || `#${q.nummer}` === query;
+    const numLower = String(q.nummer).toLowerCase();
+    const inNum = numLower === query || `#${numLower}` === query;
     const inQuestion = q.frage.toLowerCase().includes(query);
     const inOptions = Object.values(q.antwortmoeglichkeiten).some((t) =>
       t.toLowerCase().includes(query)
@@ -1209,6 +2545,7 @@ function renderCatalogResults(resetScroll = true) {
 
 function renderSelectedCatalogQuestion() {
   const box = document.getElementById("catalogSelectedQuestion");
+  if (!box) return;
   const q = selectedCatalogQuestion;
   if (!q) {
     box.classList.add("hidden");
@@ -1217,19 +2554,33 @@ function renderSelectedCatalogQuestion() {
   }
 
   box.classList.remove("hidden");
+  const hasAnswer = Boolean(q.richtige_antwort);
+  const isImg = isOriginalImageQuestion(q);
+  if (isImg && hasAnswer && catalogAnsweredKey !== q.richtige_antwort) {
+    catalogAnsweredKey = q.richtige_antwort;
+    if (state.progress.questionStatus[questionUid(q)] !== "correct") {
+      state.progress.questionStatus[questionUid(q)] = "correct";
+      saveProgress();
+    }
+  }
   const answered = catalogAnsweredKey !== null;
   const isRevealed = catalogAnsweredKey === "__revealed__";
-  const isOk = catalogAnsweredKey === q.richtige_antwort;
+  const isOk = hasAnswer && catalogAnsweredKey === q.richtige_antwort;
+  const badges = renderQuestionBadgesHtml(q);
 
   box.innerHTML = `
     <div class="catalog-selected-head">
-      <span class="badge badge-accent">${q.kategorie} · Nr. ${q.nummer}</span>
+      <div class="question-meta-badges">
+        <span class="badge badge-accent">${escapeHtml(q.kategorie)} · Nr. ${escapeHtml(q.nummer)}</span>
+        ${badges}
+      </div>
       <div>
-        <button class="btn btn-ghost small" id="catalogShowAnswerBtn">Lösung anzeigen</button>
+        ${hasAnswer && !isImg ? '<button class="btn btn-ghost small" id="catalogShowAnswerBtn">Lösung anzeigen</button>' : ""}
         <button class="btn btn-ghost small" id="catalogCloseBtn">✕ Schließen</button>
       </div>
     </div>
-    <div class="question-text">${q.nummer}. ${q.frage}</div>
+    <div class="question-text">${escapeHtml(q.nummer)}. ${escapeHtml(q.frage)}</div>
+    ${isImg ? `<div class="image-copyright-notice">${renderImageCopyrightNoticeHtml(q)}</div>` : ""}
     <div class="options-list" id="catalogOptionsList"></div>
     <div id="catalogFeedbackSlot"></div>
   `;
@@ -1238,13 +2589,14 @@ function renderSelectedCatalogQuestion() {
   Object.entries(q.antwortmoeglichkeiten).forEach(([key, text]) => {
     const btn = document.createElement("button");
     btn.className = "option-btn";
-    btn.disabled = answered;
-    if (answered) {
+    btn.disabled = answered || !hasAnswer;
+    if (answered && hasAnswer) {
       if (key === q.richtige_antwort) btn.classList.add("correct");
       else if (key === catalogAnsweredKey) btn.classList.add("wrong");
     }
-    btn.innerHTML = `<span class="option-key">${optionNum(key)}</span><span>${text}</span>`;
+    btn.innerHTML = `<span class="option-key">${escapeHtml(optionNum(key))}</span><span>${escapeHtml(text)}</span>`;
     btn.addEventListener("click", () => {
+      if (!hasAnswer) return;
       catalogAnsweredKey = key;
       state.progress.questionStatus[questionUid(q)] =
         key === q.richtige_antwort ? "correct" : "wrong";
@@ -1259,28 +2611,38 @@ function renderSelectedCatalogQuestion() {
     optContainer.appendChild(btn);
   });
 
-  if (answered) {
+  if (!hasAnswer) {
+    document.getElementById("catalogFeedbackSlot").innerHTML = q.erklaerung
+      ? `<div class="quiz-feedback"><div><strong>Hinweis:</strong> ${escapeHtml(q.erklaerung)}</div></div>`
+      : "";
+  } else if (answered) {
+    const aiTag = isAiQuestion(q) ? ` <span class="badge badge-warning">KI-Vorschlag</span>` : "";
+    const statusText = isImg
+      ? `Richtige Antwort (direkt ausgewählt, da das Originalbild urheberrechtlich geschützt ist): <strong>${escapeHtml(
+          optionNum(q.richtige_antwort)
+        )})</strong> ${escapeHtml(q.richtige_antwort_text)}${aiTag}`
+      : isOk
+      ? `Richtig!${aiTag}`
+      : isRevealed
+      ? `Richtige Antwort: <strong>${escapeHtml(optionNum(q.richtige_antwort))})</strong> ${escapeHtml(
+          q.richtige_antwort_text
+        )}${aiTag}`
+      : `Leider falsch. Richtig ist <strong>${escapeHtml(
+          optionNum(q.richtige_antwort)
+        )})</strong> ${escapeHtml(q.richtige_antwort_text)}${aiTag}`;
     document.getElementById("catalogFeedbackSlot").innerHTML = `
-      <div class="quiz-feedback ${isOk ? "ok" : isRevealed ? "ok" : "err"}">
-        <div>
-          ${
-            isOk
-              ? "Richtig!"
-              : isRevealed
-              ? `Richtige Antwort: <strong>${optionNum(q.richtige_antwort)})</strong> ${q.richtige_antwort_text}`
-              : `Leider falsch. Richtig ist <strong>${optionNum(q.richtige_antwort)})</strong> ${q.richtige_antwort_text}`
-          }
-        </div>
+      <div class="quiz-feedback ${isOk || isRevealed ? "ok" : "err"}">
+        <div>${statusText}</div>
         ${
-          !isOk && q.erklaerung
-            ? `<div class="explanation-text"><strong>Erklärung:</strong> ${q.erklaerung}</div>`
+          (!isOk || isImg) && q.erklaerung
+            ? `<div class="explanation-text"><strong>Erklärung:</strong> ${escapeHtml(q.erklaerung)}</div>`
             : ""
         }
       </div>
     `;
   }
 
-  document.getElementById("catalogShowAnswerBtn").addEventListener("click", () => {
+  document.getElementById("catalogShowAnswerBtn")?.addEventListener("click", () => {
     catalogAnsweredKey = "__revealed__";
     renderSelectedCatalogQuestion();
   });
@@ -1299,7 +2661,11 @@ function initCatalogSearch() {
     renderCatalogResults(true);
     const catId = e.target.value !== "all" ? getCatIdByKategorie(e.target.value) : null;
     if (state.activeView === "practice") {
-      pushRoute(catId ? `#/${VIEW_TO_SLUG.practice}/${catId}` : `#/${VIEW_TO_SLUG.practice}`);
+      pushRoute(
+        catId
+          ? `#/${state.bundesland}/${VIEW_TO_SLUG.practice}/${catId}`
+          : `#/${state.bundesland}/${VIEW_TO_SLUG.practice}`
+      );
     }
   });
   document.getElementById("catalogStatusFilter").addEventListener("change", () => renderCatalogResults(true));
@@ -1326,9 +2692,26 @@ function initCatalogSearch() {
   });
 }
 
+/* ---------------- Random Practice ---------------- */
+
 function getSelectedRandomCategories() {
   return [...document.querySelectorAll('#randomCategoryCheckboxes input[type="checkbox"]:checked')].map(
     (cb) => cb.value
+  );
+}
+
+function shouldIncludeRandomImages() {
+  return Boolean(document.getElementById("randomIncludeImages")?.checked);
+}
+
+function getRandomEligibleQuestions(selectedCats) {
+  const includeImages = shouldIncludeRandomImages();
+  return state.questions.filter(
+    (q) =>
+      selectedCats.has(q.kategorie) &&
+      Boolean(q.richtige_antwort) &&
+      !isBildfrageOhneAbbildung(q) &&
+      (includeImages || !isOriginalImageQuestion(q))
   );
 }
 
@@ -1337,7 +2720,35 @@ function updateRandomPromptCounts() {
     ...document.querySelectorAll('#randomCategoryCheckboxes input[type="checkbox"]'),
   ];
   const selectedCats = new Set(allCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value));
-  const catPool = state.questions.filter((q) => selectedCats.has(q.kategorie));
+  const includeImages = shouldIncludeRandomImages();
+  const catPool = getRandomEligibleQuestions(selectedCats);
+
+  const totalImgCount = state.questions.filter(
+    (q) => Boolean(q.richtige_antwort) && !isBildfrageOhneAbbildung(q) && isOriginalImageQuestion(q)
+  ).length;
+  const selectedImgCount = state.questions.filter(
+    (q) =>
+      selectedCats.has(q.kategorie) &&
+      Boolean(q.richtige_antwort) &&
+      !isBildfrageOhneAbbildung(q) &&
+      isOriginalImageQuestion(q)
+  ).length;
+
+  const imgCb = document.getElementById("randomIncludeImages");
+  const imgLabel = document.getElementById("randomIncludeImagesLabel");
+  const imgText = document.getElementById("randomIncludeImagesText");
+  if (imgCb) {
+    imgCb.disabled = totalImgCount === 0;
+    if (totalImgCount === 0) imgCb.checked = false;
+  }
+  if (imgLabel) imgLabel.classList.toggle("is-disabled", totalImgCount === 0);
+  if (imgText) {
+    imgText.textContent =
+      totalImgCount > 0
+        ? `Bildfragen einbeziehen (${selectedImgCount})`
+        : "Bildfragen einbeziehen (keine vorhanden)";
+  }
+
   const unansweredCount = catPool.filter(
     (q) => !state.progress.questionStatus[questionUid(q)]
   ).length;
@@ -1345,12 +2756,12 @@ function updateRandomPromptCounts() {
     (q) => state.progress.questionStatus[questionUid(q)] === "wrong"
   ).length;
 
-  document.getElementById("randomModeUnanswered").textContent =
-    `Nur offene Fragen (${unansweredCount})`;
-  document.getElementById("randomModeWrong").textContent =
-    `Nur falsch beantwortete (${wrongCount})`;
-  document.getElementById("randomModeAll").textContent =
-    `Alle Fragen (${catPool.length})`;
+  const uBtn = document.getElementById("randomModeUnanswered");
+  const wBtn = document.getElementById("randomModeWrong");
+  const aBtn = document.getElementById("randomModeAll");
+  if (uBtn) uBtn.textContent = `Nur offene Fragen (${unansweredCount})`;
+  if (wBtn) wBtn.textContent = `Nur falsch beantwortete (${wrongCount})`;
+  if (aBtn) aBtn.textContent = `Alle Fragen (${catPool.length})`;
 
   const toggleAllBtn = document.getElementById("randomToggleAllCatsBtn");
   if (toggleAllBtn && allCheckboxes.length > 0) {
@@ -1360,18 +2771,27 @@ function updateRandomPromptCounts() {
 
   const msgEl = document.getElementById("randomPromptMsg");
   if (msgEl && selectedCats.size > 0) {
-    msgEl.textContent = "Wähle den gewünschten Fragen-Pool aus:";
-    msgEl.style.color = "";
+    if (catPool.length === 0 && selectedImgCount > 0 && !includeImages) {
+      msgEl.textContent =
+        "Die gewählten Sachgebiete enthalten nur Bildfragen – aktiviere bei Bedarf „Bildfragen einbeziehen“.";
+      msgEl.style.color = "var(--warning)";
+    } else {
+      msgEl.textContent = "Wähle den gewünschten Fragen-Pool aus:";
+      msgEl.style.color = "";
+    }
   }
 }
 
 function renderRandomCategoryCheckboxes() {
   const container = document.getElementById("randomCategoryCheckboxes");
+  if (!container) return;
   container.innerHTML = "";
   state.categories.forEach((cat) => {
     const label = document.createElement("label");
     label.className = "random-cat-chip";
-    label.innerHTML = `<input type="checkbox" value="${cat}" checked /><span>${cat}</span>`;
+    label.innerHTML = `<input type="checkbox" value="${escapeHtml(cat)}" checked /><span>${escapeHtml(
+      cat
+    )}</span>`;
     label.querySelector("input").addEventListener("change", updateRandomPromptCounts);
     container.appendChild(label);
   });
@@ -1380,6 +2800,8 @@ function renderRandomCategoryCheckboxes() {
 function initRandomPractice() {
   const msgEl = document.getElementById("randomPromptMsg");
   const toggleAllBtn = document.getElementById("randomToggleAllCatsBtn");
+
+  document.getElementById("randomIncludeImages")?.addEventListener("change", updateRandomPromptCounts);
 
   toggleAllBtn?.addEventListener("click", () => {
     const checkboxes = [
@@ -1402,7 +2824,8 @@ function initRandomPractice() {
       }
 
       const mode = btn.dataset.randomMode;
-      let pool = state.questions.filter((q) => selectedCats.has(q.kategorie));
+      const basePool = getRandomEligibleQuestions(selectedCats);
+      let pool = basePool;
       if (mode === "unanswered") {
         pool = pool.filter((q) => !state.progress.questionStatus[questionUid(q)]);
       } else if (mode === "wrong") {
@@ -1412,10 +2835,15 @@ function initRandomPractice() {
       }
 
       if (pool.length === 0) {
-        msgEl.textContent =
-          mode === "wrong"
-            ? "Du hast aktuell keine falsch beantworteten Fragen."
-            : "Du hast bereits alle Fragen beantwortet.";
+        if (basePool.length === 0 && !shouldIncludeRandomImages()) {
+          msgEl.textContent =
+            "Keine Textfragen in der Auswahl – aktiviere bei Bedarf „Bildfragen einbeziehen“.";
+        } else {
+          msgEl.textContent =
+            mode === "wrong"
+              ? "Du hast aktuell keine falsch beantworteten Fragen."
+              : "Du hast bereits alle Fragen beantwortet.";
+        }
         msgEl.style.color = "var(--warning)";
         return;
       }
@@ -1431,7 +2859,7 @@ function initRandomPractice() {
       document.getElementById("randomPracticeScreen").classList.remove("hidden");
       updateModeGuideVisibility();
       renderRandomQuestion();
-      pushRoute(`#/${VIEW_TO_SLUG.practice}/runde`);
+      pushRoute(`#/${state.bundesland}/${VIEW_TO_SLUG.practice}/runde`);
     });
   });
 
@@ -1453,14 +2881,23 @@ function initRandomPractice() {
 }
 
 function renderRandomQuestion() {
-  const { items, pos, score, answered, selectedKey } = state.random;
   const nextBtn = document.getElementById("randomNextBtn");
   const feedbackSlot = document.getElementById("randomFeedbackSlot");
   const optContainer = document.getElementById("randomOptionsList");
+  const aiBadge = document.getElementById("randomAiBadge");
+  const bildBadge = document.getElementById("randomBildfrageBadge");
+  const imgNotice = document.getElementById("randomImageNotice");
 
-  if (pos >= items.length) {
-    const pct = Math.round((score / items.length) * 100);
+  if (state.random.pos >= state.random.items.length) {
+    const { items, score } = state.random;
+    const pct = items.length > 0 ? Math.round((score / items.length) * 100) : 0;
     document.getElementById("randomCategoryBadge").textContent = "Abgeschlossen";
+    if (aiBadge) aiBadge.classList.add("hidden");
+    if (bildBadge) bildBadge.classList.add("hidden");
+    if (imgNotice) {
+      imgNotice.innerHTML = "";
+      imgNotice.classList.add("hidden");
+    }
     document.getElementById("randomProgressText").textContent = `${items.length} / ${items.length}`;
     document.getElementById("randomQuestionText").textContent =
       `Runde beendet: ${score} von ${items.length} Fragen richtig (${pct} %).`;
@@ -1471,8 +2908,26 @@ function renderRandomQuestion() {
     return;
   }
 
-  const q = items[pos];
+  const q = state.random.items[state.random.pos];
+  const isImg = isOriginalImageQuestion(q);
+  if (isImg && q.richtige_antwort && !state.random.answered) {
+    state.random.answered = true;
+    state.random.selectedKey = q.richtige_antwort;
+    state.random.score += 1;
+    if (state.progress.questionStatus[questionUid(q)] !== "correct") {
+      state.progress.questionStatus[questionUid(q)] = "correct";
+      saveProgress();
+    }
+  }
+
+  const { items, pos, score, answered, selectedKey } = state.random;
   document.getElementById("randomCategoryBadge").textContent = q.kategorie;
+  if (aiBadge) aiBadge.classList.toggle("hidden", !isAiQuestion(q));
+  if (bildBadge) bildBadge.classList.toggle("hidden", !isImg);
+  if (imgNotice) {
+    imgNotice.innerHTML = isImg ? renderImageCopyrightNoticeHtml(q) : "";
+    imgNotice.classList.toggle("hidden", !isImg);
+  }
   document.getElementById("randomProgressText").textContent =
     `Frage ${pos + 1} / ${items.length} · Richtig: ${score}`;
   document.getElementById("randomQuestionText").textContent = `${q.nummer}. ${q.frage}`;
@@ -1487,7 +2942,9 @@ function renderRandomQuestion() {
       if (key === q.richtige_antwort) btn.classList.add("correct");
       else if (key === selectedKey) btn.classList.add("wrong");
     }
-    btn.innerHTML = `<span class="option-key">${optionNum(key)}</span><span>${text}</span>`;
+    btn.innerHTML = `<span class="option-key">${escapeHtml(optionNum(key))}</span><span>${escapeHtml(
+      text
+    )}</span>`;
     btn.addEventListener("click", () => {
       if (state.random.answered) return;
       state.random.answered = true;
@@ -1503,18 +2960,25 @@ function renderRandomQuestion() {
 
   if (answered) {
     const isOk = selectedKey === q.richtige_antwort;
+    const badges = renderQuestionBadgesHtml(q);
+    const headline = isImg
+      ? `Richtige Antwort (direkt ausgewählt): <strong>${escapeHtml(
+          optionNum(q.richtige_antwort)
+        )})</strong> ${escapeHtml(q.richtige_antwort_text)}`
+      : isOk
+      ? "Richtig!"
+      : `Leider falsch. Richtig ist <strong>${escapeHtml(
+          optionNum(q.richtige_antwort)
+        )})</strong> ${escapeHtml(q.richtige_antwort_text)}`;
     feedbackSlot.innerHTML = `
       <div class="quiz-feedback ${isOk ? "ok" : "err"}">
         <div>
-          ${
-            isOk
-              ? "Richtig!"
-              : `Leider falsch. Richtig ist <strong>${optionNum(q.richtige_antwort)})</strong> ${q.richtige_antwort_text}`
-          }
+          ${headline}
+          ${badges ? ` ${badges}` : ""}
         </div>
         ${
-          !isOk && q.erklaerung
-            ? `<div class="explanation-text"><strong>Erklärung:</strong> ${q.erklaerung}</div>`
+          (!isOk || isImg) && q.erklaerung
+            ? `<div class="explanation-text"><strong>Erklärung:</strong> ${escapeHtml(q.erklaerung)}</div>`
             : ""
         }
       </div>
@@ -1526,6 +2990,8 @@ function renderRandomQuestion() {
     nextBtn.classList.add("hidden");
   }
 }
+
+/* ---------------- Sync & QR Code ---------------- */
 
 function toBase64Url(bytes) {
   let bin = "";
@@ -1545,35 +3011,45 @@ function fromBase64Url(str) {
   return bytes;
 }
 
-function packExamItems(items) {
+function packExamItemsV3(items) {
   const indexByUid = new Map(state.questions.map((q, idx) => [questionUid(q), idx]));
   const ansToCode = { a: 1, b: 2, c: 3 };
-  const vals = [];
-
+  const bytes = [];
   items.forEach((item) => {
-    const qIdx = indexByUid.get(`${item.k}::${item.n}`);
+    const qIdx = indexByUid.get(`${item.k}::${String(item.n)}`);
     if (qIdx === undefined) return;
     const ansCode = ansToCode[item.u] || 0;
-    vals.push((qIdx << 2) | ansCode);
+    const val = (qIdx << 2) | ansCode;
+    bytes.push((val >> 8) & 255);
+    bytes.push(val & 255);
   });
-
-  const bytes = [];
-  for (let i = 0; i < vals.length; i += 2) {
-    const v0 = vals[i];
-    if (i + 1 < vals.length) {
-      const v1 = vals[i + 1];
-      bytes.push(v0 >> 4);
-      bytes.push(((v0 & 15) << 4) | (v1 >> 8));
-      bytes.push(v1 & 255);
-    } else {
-      bytes.push(v0 >> 4);
-      bytes.push((v0 & 15) << 4);
-    }
-  }
   return toBase64Url(new Uint8Array(bytes));
 }
 
-function unpackExamItems(encoded) {
+function unpackExamItemsV3(encoded, questions) {
+  if (!encoded || typeof encoded !== "string") return [];
+  const codeToAns = [null, "a", "b", "c"];
+  const bytes = fromBase64Url(encoded);
+  const items = [];
+  const rules = getPruefungsordnung();
+  for (let i = 0; i + 1 < bytes.length; i += 2) {
+    const val = (bytes[i] << 8) | bytes[i + 1];
+    const qIdx = val >> 2;
+    const ansCode = val & 3;
+    const q = questions[qIdx];
+    if (q) {
+      items.push({
+        k: q.kategorie,
+        n: q.nummer,
+        ec: findGroupTitleForKategorie(q.kategorie, rules),
+        u: codeToAns[ansCode],
+      });
+    }
+  }
+  return items;
+}
+
+function unpackExamItemsLegacy(encoded, questions) {
   if (!encoded || typeof encoded !== "string") return [];
   const codeToAns = [null, "a", "b", "c"];
   const bytes = fromBase64Url(encoded);
@@ -1594,7 +3070,7 @@ function unpackExamItems(encoded) {
   vals.forEach((val) => {
     const qIdx = val >> 2;
     const ansCode = val & 3;
-    const q = state.questions[qIdx];
+    const q = questions[qIdx];
     if (q) {
       items.push({ k: q.kategorie, n: q.nummer, u: codeToAns[ansCode] });
     }
@@ -1626,6 +3102,7 @@ function unpackDoneTopics(raw) {
   if (Array.isArray(raw)) return raw;
   if (typeof raw !== "string" || raw.length === 0) return [];
   const topicIds = getAllLearnTopicIds();
+  if (topicIds.length === 0) return [];
   const packed = fromBase64Url(raw);
   const restored = [];
   topicIds.forEach((id, idx) => {
@@ -1637,6 +3114,8 @@ function unpackDoneTopics(raw) {
 }
 
 function encodeSyncUrl() {
+  const rules = getPruefungsordnung();
+  const groupDefs = rules.sachgebiete || [];
   const byteLen = Math.ceil((state.questions.length * 2) / 8);
   const packed = new Uint8Array(byteLen);
   state.questions.forEach((q, idx) => {
@@ -1646,19 +3125,20 @@ function encodeSyncUrl() {
     packed[bitPos >> 3] |= code << (bitPos & 7);
   });
 
-  const compactExams = state.progress.examHistory.slice(0, 5).map((h) => [
+  const compactExams = (state.progress.examHistory || []).slice(0, 5).map((h) => [
     h.date,
     h.totalCorrect,
     h.passed ? 1 : 0,
     h.elapsedSeconds,
-    state.categories.map((cat) => h.perCategory?.[cat]?.correct ?? 0),
-    Array.isArray(h.items) && h.items.length > 0 ? packExamItems(h.items) : "",
+    groupDefs.map((g) => h.perCategory?.[g.titel]?.correct ?? 0),
+    Array.isArray(h.items) && h.items.length > 0 ? packExamItemsV3(h.items) : "",
     h.autoSubmitted ? 1 : 0,
   ]);
 
   const jsonBytes = new TextEncoder().encode(
     JSON.stringify({
-      v: 1,
+      v: 3,
+      s: state.bundesland,
       q: toBase64Url(packed),
       e: compactExams,
       d: packDoneTopics(),
@@ -1668,12 +3148,22 @@ function encodeSyncUrl() {
   return `${window.location.origin}${window.location.pathname}#sync=${token}`;
 }
 
-function decodeSyncToken(token) {
+function peekSyncPayload(token) {
   try {
     const jsonBytes = fromBase64Url(token);
     const payload = JSON.parse(new TextDecoder().decode(jsonBytes));
-    if (!payload || payload.v !== 1 || !payload.q) return null;
+    if (!payload || !payload.q) return null;
+    if (payload.v !== 1 && payload.v !== 2 && payload.v !== 3) return null;
+    const targetState = payload.v === 3 && payload.s ? String(payload.s).toLowerCase() : DEFAULT_BUNDESLAND;
+    return { payload, targetState };
+  } catch {
+    return null;
+  }
+}
 
+function decodeSyncPayload(payload, targetState) {
+  try {
+    const rules = getPruefungsordnung(getActiveStateMeta(targetState));
     const packed = fromBase64Url(payload.q);
     const questionStatus = {};
     state.questions.forEach((q, idx) => {
@@ -1683,17 +3173,31 @@ function decodeSyncToken(token) {
       else if (code === 2) questionStatus[questionUid(q)] = "wrong";
     });
 
+    const isV3 = payload.v === 3;
+    const groupDefs = isV3
+      ? rules.sachgebiete || []
+      : state.categories.map((c) => ({ titel: c, anzahl: 12 }));
+    const minPerGroup = rules.mindestpunktzahl_pro_sachgebiet ?? 0;
+
     const examHistory = (payload.e || []).map((row) => {
       const perCategory = {};
       const failedCategories = [];
-      state.categories.forEach((cat, catIdx) => {
+      const groupOrder = [];
+      groupDefs.forEach((g, catIdx) => {
+        const titel = g.titel;
         const correct = row[4]?.[catIdx] ?? 0;
-        perCategory[cat] = { correct, total: EXAM_QUESTIONS_PER_CAT };
-        if (correct < EXAM_MIN_PER_CAT) failedCategories.push(cat);
+        perCategory[titel] = { correct, total: g.anzahl || 12 };
+        groupOrder.push(titel);
+        if (minPerGroup > 0 && correct < minPerGroup) failedCategories.push(titel);
       });
       const entry = {
         date: row[0],
         totalCorrect: row[1],
+        totalQuestions: rules.anzahl_fragen || 60,
+        minTotal: rules.mindestpunktzahl_gesamt ?? 45,
+        minPerGroup,
+        durationSeconds: (rules.zeitlimit_minuten || 120) * 60,
+        groupOrder,
         passed: Boolean(row[2]),
         elapsedSeconds: row[3],
         perCategory,
@@ -1701,14 +3205,15 @@ function decodeSyncToken(token) {
         autoSubmitted: Boolean(row[6]),
       };
       if (typeof row[5] === "string" && row[5].length > 0) {
-        entry.items = unpackExamItems(row[5]);
+        entry.items = isV3
+          ? unpackExamItemsV3(row[5], state.questions)
+          : unpackExamItemsLegacy(row[5], state.questions);
       }
       return entry;
     });
 
     const doneTopics = unpackDoneTopics(payload.d);
-
-    return { questionStatus, examHistory, doneTopics };
+    return { targetState, questionStatus, examHistory, doneTopics };
   } catch {
     return null;
   }
@@ -1720,7 +3225,18 @@ function initShareAndSync() {
   const urlInput = document.getElementById("syncUrlInput");
   const copyFeedback = document.getElementById("copySyncFeedback");
 
-  document.getElementById("shareProgressBtn").addEventListener("click", () => {
+  document.getElementById("shareProgressBtn").addEventListener("click", async () => {
+    const meta = getActiveStateMeta();
+    if (!meta.verfuegbar) {
+      alert(`Für ${meta.bundesland} ist kein Fragenkatalog verfügbar – Lernstand-Sync ist nur für verfügbare Bundesländer möglich.`);
+      return;
+    }
+    const loads = [ensureQuestionsLoaded(state.bundesland)];
+    if (meta.lernen_verfuegbar) {
+      loads.push(ensureLearnDataLoaded(state.bundesland));
+    }
+    await Promise.all(loads);
+
     const syncUrl = encodeSyncUrl();
     urlInput.value = syncUrl;
     copyFeedback.textContent = "";
@@ -1735,7 +3251,7 @@ function initShareAndSync() {
         rendered = true;
         break;
       } catch {
-        // Retry with lower error correction if payload exceeds ECC-M capacity
+        // Retry with lower error correction
       }
     }
     if (!rendered) {
@@ -1763,10 +3279,29 @@ function initShareAndSync() {
   });
 }
 
-function checkIncomingSync() {
+async function checkIncomingSync() {
   const hash = window.location.hash || "";
   if (!hash.startsWith("#sync=")) return;
-  const incoming = decodeSyncToken(hash.slice(6));
+
+  const peeked = peekSyncPayload(hash.slice(6));
+  if (!peeked) return;
+
+  const { payload, targetState } = peeked;
+  const targetMeta = getActiveStateMeta(targetState);
+  if (!targetMeta.verfuegbar) return;
+
+  if (targetState !== state.bundesland) {
+    resetStateWorkspace(targetState);
+  }
+  showAvailableWorkspace();
+
+  const loads = [ensureQuestionsLoaded(targetState)];
+  if (targetMeta.lernen_verfuegbar) {
+    loads.push(ensureLearnDataLoaded(targetState));
+  }
+  await Promise.all(loads);
+
+  const incoming = decodeSyncPayload(payload, targetState);
   if (!incoming) return;
 
   const correctCount = Object.values(incoming.questionStatus).filter((v) => v === "correct").length;
@@ -1775,7 +3310,7 @@ function checkIncomingSync() {
 
   const banner = document.getElementById("syncImportBanner");
   document.getElementById("syncImportSummary").textContent =
-    `Richtig: ${correctCount} · Falsch: ${wrongCount} · Klausuren: ${examCount}. Möchtest du diesen Stand übernehmen?`;
+    `Bundesland: ${targetMeta.bundesland} · Richtig: ${correctCount} · Falsch: ${wrongCount} · Klausuren: ${examCount}. Möchtest du diesen Stand übernehmen?`;
   banner.classList.remove("hidden");
 
   const finishSync = () => {
@@ -1833,14 +3368,22 @@ function checkIncomingSync() {
   };
 }
 
+/* ---------------- Keyboard Shortcuts & Theme ---------------- */
+
 function initKeyboardShortcuts() {
   document.addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
 
     const shareModalOpen = !document.getElementById("shareModal").classList.contains("hidden");
     const learnModalOpen = !document.getElementById("learnQuestionModal").classList.contains("hidden");
+    const pickerModalOpen = !document.getElementById("statePickerModal").classList.contains("hidden");
+    const legalModalOpen = !document.getElementById("legalModal").classList.contains("hidden");
 
     if (e.key === "Escape") {
+      if (pickerModalOpen) {
+        closeStatePickerModal();
+        return;
+      }
       if (learnModalOpen) {
         closeLearnQuestionModal();
         return;
@@ -1849,11 +3392,15 @@ function initKeyboardShortcuts() {
         document.getElementById("shareModal").classList.add("hidden");
         return;
       }
+      if (legalModalOpen) {
+        document.getElementById("legalModal").classList.add("hidden");
+        return;
+      }
     }
 
     const tag = document.activeElement?.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-    if (shareModalOpen) return;
+    if (shareModalOpen || pickerModalOpen || legalModalOpen) return;
 
     if (learnModalOpen) {
       if (e.key === "1" || e.key === "2" || e.key === "3") {
@@ -1862,6 +3409,8 @@ function initKeyboardShortcuts() {
       }
       return;
     }
+
+    if (!getActiveStateMeta().verfuegbar) return;
 
     if (state.activeView === "exam") {
       const examVisible = !document.getElementById("examActiveScreen").classList.contains("hidden");
@@ -1935,45 +3484,205 @@ function initTheme() {
   });
 }
 
-async function fetchQuestions() {
-  try {
-    const res = await fetch("/api/questions");
-    if (res.ok) return await res.json();
-  } catch {
-    // Fall back to static JSON when running on GitHub Pages
+/* ---------------- Lazy Data Loading ---------------- */
+
+async function ensureIndexLoaded() {
+  if (state.indexData && state.states.length > 0) {
+    return state.indexData;
   }
-  const fallbackRes = await fetch("./data/hessen_pruefungsfragen.json");
-  return await fallbackRes.json();
+  if (!lazyLoadCache.index) {
+    lazyLoadCache.index = (async () => {
+      try {
+        const res = await fetch("./data/index.json", { cache: "no-cache" });
+        if (res.ok) {
+          const data = await res.json();
+          const list = Array.isArray(data?.bundeslaender) ? data.bundeslaender : [];
+          state.indexData = data;
+          state.states = list;
+          state.stateMap = new Map(list.map((entry) => [entry.slug, entry]));
+          if (!state.stateMap.has(state.bundesland)) {
+            state.bundesland = DEFAULT_BUNDESLAND;
+            saveActiveState(DEFAULT_BUNDESLAND);
+            state.progress = loadProgress(DEFAULT_BUNDESLAND);
+            state.learn.doneTopics = loadLearnDone(DEFAULT_BUNDESLAND);
+          }
+          return data;
+        }
+      } catch {
+        // Fallback below if index.json cannot be read
+      }
+      const fallback = [getActiveStateMeta(DEFAULT_BUNDESLAND)];
+      state.indexData = { bundeslaender: fallback };
+      state.states = fallback;
+      state.stateMap = new Map(fallback.map((e) => [e.slug, e]));
+      return state.indexData;
+    })();
+  }
+  return lazyLoadCache.index;
 }
 
-async function fetchLearnData() {
+async function fetchQuestionsPayload(bundesland = state.bundesland) {
   try {
-    const res = await fetch("./data/lernwissen.json");
-    if (res.ok) return await res.json();
+    const res = await fetch(`./data/${encodeURIComponent(bundesland)}/fragen.json`, { cache: "no-cache" });
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data)) {
+        return { meta: null, fragen: data };
+      }
+      const { fragen = [], ...meta } = data || {};
+      return { meta, fragen: Array.isArray(fragen) ? fragen : [] };
+    }
+  } catch {
+    // Fallback to local API if needed
+  }
+  if (bundesland === DEFAULT_BUNDESLAND) {
+    try {
+      const apiRes = await fetch("/api/questions");
+      if (apiRes.ok) {
+        const apiData = await apiRes.json();
+        const fragen = Array.isArray(apiData) ? apiData : apiData?.fragen || [];
+        return { meta: null, fragen };
+      }
+    } catch {
+      // Ignore API fallback failure
+    }
+  }
+  return { meta: null, fragen: [] };
+}
+
+async function fetchLearnData(bundesland = state.bundesland) {
+  try {
+    const res = await fetch(`./data/${encodeURIComponent(bundesland)}/lernen.json`, { cache: "no-cache" });
+    if (res.ok) {
+      const data = await res.json();
+      return Array.isArray(data) ? data : data?.kategorien || [];
+    }
   } catch {
     // Ignore fetch error; UI will show empty state
   }
   return [];
 }
 
-function switchView(viewName, options = {}) {
+async function ensureQuestionsLoaded(bundesland = state.bundesland) {
+  if (state.loaded.questions && state.bundesland === bundesland) {
+    return state.questions;
+  }
+  let promise = lazyLoadCache.questions.get(bundesland);
+  if (!promise) {
+    promise = fetchQuestionsPayload(bundesland).catch((err) => {
+      lazyLoadCache.questions.delete(bundesland);
+      throw err;
+    });
+    lazyLoadCache.questions.set(bundesland, promise);
+  }
+  const payload = await promise;
+  if (state.bundesland !== bundesland) {
+    return payload.fragen || [];
+  }
+
+  state.loadedQuestionsMeta = payload.meta || null;
+  state.questions = payload.fragen || [];
+  state.categories = [...new Set(state.questions.map((q) => q.kategorie))];
+  state.loaded.questions = true;
+
+  if (syncQuestionStatusFromExamHistory()) {
+    saveProgress();
+  }
+  autoMarkCompletedLearnTopics();
+  updateTopbarUi();
+  updateAiBanner();
+  updateExamRulesUi();
+  renderFooter();
+  populateReviewCategories();
+  renderRandomCategoryCheckboxes();
+  renderExamHistory();
+  renderCatalogResults(false);
+  syncLearnProgressUi();
+  updateModeGuideMeta();
+  return state.questions;
+}
+
+async function ensureLearnDataLoaded(bundesland = state.bundesland) {
+  const meta = getActiveStateMeta(bundesland);
+  if (!meta.lernen_verfuegbar) {
+    return [];
+  }
+  if (state.loaded.learn && state.bundesland === bundesland) {
+    return state.learn.categories;
+  }
+  let promise = lazyLoadCache.learn.get(bundesland);
+  if (!promise) {
+    promise = fetchLearnData(bundesland).catch((err) => {
+      lazyLoadCache.learn.delete(bundesland);
+      throw err;
+    });
+    lazyLoadCache.learn.set(bundesland, promise);
+  }
+  const learnData = await promise;
+  if (state.bundesland !== bundesland) {
+    return Array.isArray(learnData) ? learnData : [];
+  }
+
+  state.learn.categories = Array.isArray(learnData) ? learnData : [];
+  state.loaded.learn = true;
+  showLearnLayout();
+  autoMarkCompletedLearnTopics();
+  renderLearnCategoryPills();
+  renderLearnSidebar();
+  renderLearnContent();
+  updateModeGuideMeta();
+  updateDocumentTitle();
+  return state.learn.categories;
+}
+
+async function loadActiveViewData() {
+  const meta = getActiveStateMeta();
+  if (!meta.verfuegbar) return;
+  if (state.activeView === "learn") {
+    if (meta.lernen_verfuegbar) {
+      await ensureLearnDataLoaded(state.bundesland);
+    } else {
+      renderLearnUnavailableCard(meta);
+    }
+  } else {
+    await ensureQuestionsLoaded(state.bundesland);
+  }
+}
+
+/* ---------------- Navigation ---------------- */
+
+async function switchView(viewName, options = {}) {
   const { force = false, scroll = true, updateHistory = true } =
     typeof options === "boolean" ? { force: options } : options;
   if (!VALID_VIEWS.has(viewName)) return;
+
+  const meta = getActiveStateMeta();
+  if (!meta.verfuegbar) {
+    await renderUnavailableStateView(meta);
+    return;
+  }
+
   if (!force && viewName === state.activeView) return;
   if (
     !force &&
     state.exam.active &&
     state.activeView === "exam" &&
     viewName !== "exam" &&
-    !confirm("Eine Probeklausur läuft gerade (Timer läuft im Hintergrund weiter). Trotzdem den Bereich wechseln?")
+    !confirm(
+      "Eine Probeklausur läuft gerade (Timer läuft im Hintergrund weiter). Trotzdem den Bereich wechseln?"
+    )
   ) {
     return;
   }
 
   state.activeView = viewName;
-  localStorage.setItem(VIEW_STORAGE_KEY, viewName);
+  try {
+    localStorage.setItem(VIEW_STORAGE_KEY, viewName);
+  } catch {
+    // Ignore storage errors
+  }
 
+  document.getElementById("unavailableStateCard")?.classList.add("hidden");
   document.getElementById("view-learn").classList.toggle("active", viewName === "learn");
   document.getElementById("view-practice").classList.toggle("active", viewName === "practice");
   document.getElementById("view-exam").classList.toggle("active", viewName === "exam");
@@ -1982,16 +3691,39 @@ function switchView(viewName, options = {}) {
     card.classList.toggle("active", card.dataset.view === viewName);
   });
 
-  if (viewName === "practice") {
-    updateRandomPromptCounts();
-    renderCatalogResults(false);
-    if (selectedCatalogQuestion) {
-      renderSelectedCatalogQuestion();
+  if (viewName === "practice" || viewName === "exam") {
+    if (!state.loaded.questions) {
+      const resultsEl = document.getElementById("catalogResultsList");
+      if (resultsEl && !resultsEl.children.length) {
+        resultsEl.innerHTML = '<div class="muted small" style="padding:12px;">Lade Fragenkatalog...</div>';
+      }
+      await ensureQuestionsLoaded(state.bundesland);
+    } else if (viewName === "practice") {
+      updateRandomPromptCounts();
+      renderCatalogResults(false);
+      if (selectedCatalogQuestion) {
+        renderSelectedCatalogQuestion();
+      }
     }
   } else if (viewName === "learn") {
-    syncLearnProgressUi();
+    if (!meta.lernen_verfuegbar) {
+      renderLearnUnavailableCard(meta);
+    } else if (!state.loaded.learn) {
+      showLearnLayout();
+      const learnEl = document.getElementById("learnSectionsContainer");
+      if (learnEl && !learnEl.children.length) {
+        learnEl.innerHTML = '<div class="muted small" style="padding:12px;">Lade Kompaktwissen...</div>';
+      }
+      await ensureLearnDataLoaded(state.bundesland);
+    } else {
+      showLearnLayout();
+      syncLearnProgressUi();
+    }
   }
 
+  updateTopbarUi();
+  updateAiBanner();
+  updateExamRulesUi();
   updateModeGuideVisibility();
   updateDocumentTitle();
   if (updateHistory) {
@@ -2008,10 +3740,12 @@ function initNavigation() {
   });
 }
 
+/* ---------------- Learn View ---------------- */
+
 function getFilteredLearnData() {
   const query = state.learn.query.trim().toLowerCase();
   const numQuery = query.replace(/^#/, "");
-  const isNumSearch = /^\d+$/.test(numQuery);
+  const isNumSearch = Boolean(numQuery) && (query.startsWith("#") || /^[a-z]?\d+(\.\d+)?$/i.test(numQuery));
   const activeCat = state.learn.activeCat;
 
   return state.learn.categories
@@ -2029,7 +3763,8 @@ function getFilteredLearnData() {
             const textMatch =
               f.label.toLowerCase().includes(query) ||
               f.text.toLowerCase().includes(query);
-            const refMatch = isNumSearch && f.q.includes(Number(numQuery));
+            const refMatch =
+              isNumSearch && f.q.some((n) => String(n).toLowerCase() === numQuery);
             return textMatch || refMatch;
           });
           if (matchedFacts.length === 0) return null;
@@ -2066,7 +3801,7 @@ function renderLearnCategoryPills() {
     renderLearnSidebar();
     renderLearnContent();
     scrollToLearnCategory(null);
-    pushRoute(`#/${VIEW_TO_SLUG.learn}`);
+    pushRoute(`#/${state.bundesland}/${VIEW_TO_SLUG.learn}`);
   });
   container.appendChild(allBtn);
 
@@ -2080,7 +3815,7 @@ function renderLearnCategoryPills() {
       renderLearnSidebar();
       renderLearnContent();
       scrollToLearnCategory(cat.id);
-      pushRoute(`#/${VIEW_TO_SLUG.learn}/${cat.id}`);
+      pushRoute(`#/${state.bundesland}/${VIEW_TO_SLUG.learn}/${cat.id}`);
     });
     container.appendChild(btn);
   });
@@ -2092,10 +3827,7 @@ function renderLearnSidebar() {
     (acc, c) => acc + c.topics.filter((t) => state.learn.doneTopics.has(t.id)).length,
     0
   );
-  const totalQuestions = state.questions.length || 563;
-  const totalCorrect = state.questions.filter(
-    (q) => state.progress.questionStatus[questionUid(q)] === "correct"
-  ).length;
+  const { totalQuestions, correctCount: totalCorrect } = getProgressCountsFallback();
   const summaryEl = document.getElementById("learnProgressSummary");
   if (summaryEl) {
     summaryEl.textContent = `${doneCount} / ${totalTopics} Themen gelernt · ${totalCorrect} / ${totalQuestions} Fragen richtig`;
@@ -2122,8 +3854,8 @@ function renderLearnSidebar() {
       scrollToLearnCategory(state.learn.activeCat !== "all" ? cat.id : null);
       pushRoute(
         state.learn.activeCat === "all"
-          ? `#/${VIEW_TO_SLUG.learn}`
-          : `#/${VIEW_TO_SLUG.learn}/${cat.id}`
+          ? `#/${state.bundesland}/${VIEW_TO_SLUG.learn}`
+          : `#/${state.bundesland}/${VIEW_TO_SLUG.learn}/${cat.id}`
       );
     });
     group.appendChild(catBtn);
@@ -2148,7 +3880,7 @@ function renderLearnSidebar() {
           target.open = true;
           target.scrollIntoView({ behavior: "smooth", block: "start" });
         }
-        pushRoute(`#/${VIEW_TO_SLUG.learn}/${cat.id}/${topic.id}`);
+        pushRoute(`#/${state.bundesland}/${VIEW_TO_SLUG.learn}/${cat.id}/${topic.id}`);
       });
       group.appendChild(tBtn);
     });
@@ -2157,9 +3889,9 @@ function renderLearnSidebar() {
   });
 }
 
-function practiceCategoryFromLearn(kategorie) {
+async function practiceCategoryFromLearn(kategorie) {
   const catId = getCatIdByKategorie(kategorie);
-  switchView("practice", { scroll: false, updateHistory: false });
+  await switchView("practice", { scroll: false, updateHistory: false });
 
   document.getElementById("randomPracticeScreen").classList.add("hidden");
   document.getElementById("practiceHomeScreen").classList.remove("hidden");
@@ -2174,7 +3906,11 @@ function practiceCategoryFromLearn(kategorie) {
     });
   updateRandomPromptCounts();
   renderCatalogResults(false);
-  pushRoute(catId ? `#/${VIEW_TO_SLUG.practice}/${catId}` : `#/${VIEW_TO_SLUG.practice}`);
+  pushRoute(
+    catId
+      ? `#/${state.bundesland}/${VIEW_TO_SLUG.practice}/${catId}`
+      : `#/${state.bundesland}/${VIEW_TO_SLUG.practice}`
+  );
   document.getElementById("randomSetupCard")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -2208,7 +3944,9 @@ function renderLearnContent() {
     header.className = "learn-cat-header";
     header.innerHTML = `
       <div>
-        <span class="badge badge-info learn-cat-qstat" data-cat-id="${escapeHtml(cat.id)}">${escapeHtml(cat.kategorie)}</span>
+        <span class="badge badge-info learn-cat-qstat" data-cat-id="${escapeHtml(cat.id)}">${escapeHtml(
+      cat.kategorie
+    )}</span>
         <h2>${escapeHtml(cat.shortTitle)}</h2>
         <p class="muted small">${escapeHtml(cat.intro)}</p>
       </div>
@@ -2277,10 +4015,12 @@ function renderLearnContent() {
         fact.q.forEach((num) => {
           const chip = document.createElement("button");
           chip.type = "button";
-          const uid = `${cat.kategorie}::${num}`;
+          const uid = `${cat.kategorie}::${String(num)}`;
           const status = state.progress.questionStatus[uid];
           chip.dataset.uid = uid;
-          chip.className = `learn-ref-chip ${status === "correct" ? "is-correct" : status === "wrong" ? "is-wrong" : ""}`;
+          chip.className = `learn-ref-chip ${
+            status === "correct" ? "is-correct" : status === "wrong" ? "is-wrong" : ""
+          }`;
           chip.textContent = `#${num}`;
           chip.title = `Originalfrage Nr. ${num} öffnen`;
           chip.addEventListener("click", () => openLearnQuestionModal(cat.kategorie, num));
@@ -2301,13 +4041,23 @@ function renderLearnContent() {
   syncLearnProgressUi();
 }
 
-function openLearnQuestionModal(kategorie, nummer) {
+async function openLearnQuestionModal(kategorie, nummer) {
+  await ensureQuestionsLoaded(state.bundesland);
   const q = state.questions.find(
-    (item) => item.kategorie === kategorie && item.nummer === nummer
+    (item) => item.kategorie === kategorie && String(item.nummer) === String(nummer)
   );
   if (!q) return;
   state.learn.modalQuestion = q;
-  state.learn.modalAnsweredKey = null;
+  if (isOriginalImageQuestion(q) && q.richtige_antwort) {
+    state.learn.modalAnsweredKey = q.richtige_antwort;
+    if (state.progress.questionStatus[questionUid(q)] !== "correct") {
+      state.progress.questionStatus[questionUid(q)] = "correct";
+      saveProgress();
+      syncLearnProgressUi();
+    }
+  } else {
+    state.learn.modalAnsweredKey = null;
+  }
   renderLearnQuestionModal();
   document.getElementById("learnQuestionModal").classList.remove("hidden");
 }
@@ -2322,13 +4072,25 @@ function renderLearnQuestionModal() {
   const q = state.learn.modalQuestion;
   if (!q) return;
 
+  const hasAnswer = Boolean(q.richtige_antwort);
+  const isImg = isOriginalImageQuestion(q);
   const answeredKey = state.learn.modalAnsweredKey;
   const answered = answeredKey !== null;
   const isRevealed = answeredKey === "__revealed__";
-  const isOk = answeredKey === q.richtige_antwort;
+  const isOk = hasAnswer && answeredKey === q.richtige_antwort;
 
   document.getElementById("learnModalMeta").textContent = `${q.kategorie} · Nr. ${q.nummer}`;
   document.getElementById("learnModalQuestion").textContent = `${q.nummer}. ${q.frage}`;
+
+  const aiBadge = document.getElementById("learnModalAiBadge");
+  if (aiBadge) aiBadge.classList.toggle("hidden", !isAiQuestion(q));
+  const bildBadge = document.getElementById("learnModalBildfrageBadge");
+  if (bildBadge) bildBadge.classList.toggle("hidden", !isImg);
+  const learnImgNotice = document.getElementById("learnModalImageNotice");
+  if (learnImgNotice) {
+    learnImgNotice.innerHTML = isImg ? renderImageCopyrightNoticeHtml(q) : "";
+    learnImgNotice.classList.toggle("hidden", !isImg);
+  }
 
   const savedStatus = state.progress.questionStatus[questionUid(q)];
   const statusBadge = document.getElementById("learnModalStatusBadge");
@@ -2351,13 +4113,16 @@ function renderLearnQuestionModal() {
   Object.entries(q.antwortmoeglichkeiten).forEach(([key, text]) => {
     const btn = document.createElement("button");
     btn.className = "option-btn";
-    btn.disabled = answered;
-    if (answered) {
+    btn.disabled = answered || !hasAnswer;
+    if (answered && hasAnswer) {
       if (key === q.richtige_antwort) btn.classList.add("correct");
       else if (key === answeredKey) btn.classList.add("wrong");
     }
-    btn.innerHTML = `<span class="option-key">${optionNum(key)}</span><span>${escapeHtml(text)}</span>`;
+    btn.innerHTML = `<span class="option-key">${escapeHtml(optionNum(key))}</span><span>${escapeHtml(
+      text
+    )}</span>`;
     btn.addEventListener("click", () => {
+      if (!hasAnswer) return;
       state.learn.modalAnsweredKey = key;
       state.progress.questionStatus[questionUid(q)] =
         key === q.richtige_antwort ? "correct" : "wrong";
@@ -2367,21 +4132,34 @@ function renderLearnQuestionModal() {
     optContainer.appendChild(btn);
   });
 
+  const revealBtn = document.getElementById("learnModalRevealBtn");
+  if (revealBtn) revealBtn.classList.toggle("hidden", !hasAnswer || isImg);
+
   const feedbackEl = document.getElementById("learnModalFeedback");
-  if (answered) {
+  if (!hasAnswer) {
+    feedbackEl.innerHTML = q.erklaerung
+      ? `<div class="quiz-feedback"><div><strong>Hinweis:</strong> ${escapeHtml(q.erklaerung)}</div></div>`
+      : "";
+  } else if (answered) {
+    const aiTag = isAiQuestion(q) ? ` <span class="badge badge-warning">KI-Vorschlag</span>` : "";
+    const headline = isImg
+      ? `Richtige Antwort (direkt ausgewählt, da das Originalbild urheberrechtlich geschützt ist): <strong>${escapeHtml(
+          optionNum(q.richtige_antwort)
+        )})</strong> ${escapeHtml(q.richtige_antwort_text)}${aiTag}`
+      : isOk
+      ? `Richtig!${aiTag}`
+      : isRevealed
+      ? `Richtige Antwort: <strong>${escapeHtml(
+          optionNum(q.richtige_antwort)
+        )})</strong> ${escapeHtml(q.richtige_antwort_text)}${aiTag}`
+      : `Leider falsch. Richtig ist <strong>${escapeHtml(
+          optionNum(q.richtige_antwort)
+        )})</strong> ${escapeHtml(q.richtige_antwort_text)}${aiTag}`;
     feedbackEl.innerHTML = `
       <div class="quiz-feedback ${isOk || isRevealed ? "ok" : "err"}">
-        <div>
-          ${
-            isOk
-              ? "Richtig!"
-              : isRevealed
-              ? `Richtige Antwort: <strong>${optionNum(q.richtige_antwort)})</strong> ${escapeHtml(q.richtige_antwort_text)}`
-              : `Leider falsch. Richtig ist <strong>${optionNum(q.richtige_antwort)})</strong> ${escapeHtml(q.richtige_antwort_text)}`
-          }
-        </div>
+        <div>${headline}</div>
         ${
-          !isOk && q.erklaerung
+          (!isOk || isImg) && q.erklaerung
             ? `<div class="explanation-text"><strong>Erklärung:</strong> ${escapeHtml(q.erklaerung)}</div>`
             : ""
         }
@@ -2422,8 +4200,12 @@ function initLearnView() {
   });
 }
 
+/* ---------------- Bootstrap ---------------- */
+
 async function init() {
   initTheme();
+  initLegalInformation();
+  initStatePicker();
   initNavigation();
   initExamControls();
   initRandomPractice();
@@ -2431,15 +4213,24 @@ async function init() {
   initShareAndSync();
   initLearnView();
   initKeyboardShortcuts();
+
   document.getElementById("resetProgressBtn").addEventListener("click", () => {
-    if (!confirm("Gespeicherten Lernstand (richtige/falsche Fragen, Klausuren & gelernte Themen) wirklich zurücksetzen?")) {
+    const meta = getActiveStateMeta();
+    if (
+      !confirm(
+        `Gespeicherten Lernstand für ${meta.bundesland} (richtige/falsche Fragen, Klausuren & gelernte Themen) wirklich zurücksetzen?`
+      )
+    ) {
       return;
     }
     state.progress = { examHistory: [], questionStatus: {} };
     state.learn.doneTopics = new Set();
-    localStorage.removeItem(STORAGE_KEY);
-    localStorage.removeItem(LEGACY_STORAGE_KEY);
-    localStorage.removeItem(LEARN_DONE_STORAGE_KEY);
+    saveProgress(state.bundesland);
+    saveLearnDone(state.bundesland);
+    if (state.bundesland === DEFAULT_BUNDESLAND) {
+      LEGACY_PROGRESS_KEYS.forEach((k) => localStorage.removeItem(k));
+      localStorage.removeItem(LEGACY_LEARN_DONE_KEY);
+    }
     syncAllProgressViews();
     renderExamHistory();
     renderSelectedCatalogQuestion();
@@ -2447,47 +4238,60 @@ async function init() {
     renderLearnSidebar();
     renderLearnContent();
   });
-  const [questions, learnData] = await Promise.all([fetchQuestions(), fetchLearnData()]);
-  state.questions = questions;
-  state.categories = [...new Set(state.questions.map((q) => q.kategorie))];
-  state.learn.categories = Array.isArray(learnData) ? learnData : [];
-  if (syncQuestionStatusFromExamHistory()) {
-    saveProgress();
-  }
-  autoMarkCompletedLearnTopics();
-  updateCatalogStat();
-  populateReviewCategories();
-  renderRandomCategoryCheckboxes();
-  renderExamHistory();
-  renderCatalogResults();
-  renderLearnCategoryPills();
-  renderLearnSidebar();
-  renderLearnContent();
-  updateModeGuideMeta();
+
+  await ensureIndexLoaded();
+  renderLegalSources();
+  updateTopbarUi();
+  updateExamRulesUi();
+  renderFooter();
+
   const initialHash = window.location.hash || "";
   if (initialHash.startsWith("#sync=")) {
-    switchView(state.activeView, { force: true, scroll: false, updateHistory: false });
-    checkIncomingSync();
+    await checkIncomingSync();
   } else if (initialHash.startsWith("#/")) {
-    applyRouteFromHash({ replaceInvalid: true, scroll: false });
+    await applyRouteFromHash({ replaceInvalid: true, scroll: false });
   } else {
-    switchView(state.activeView, { force: true, scroll: false, updateHistory: false });
+    const meta = getActiveStateMeta();
+    if (!meta.verfuegbar) {
+      await renderUnavailableStateView(meta);
+    } else {
+      showAvailableWorkspace();
+      await loadActiveViewData();
+      await switchView(state.activeView, { force: true, scroll: false, updateHistory: false });
+    }
     pushRoute(buildCurrentRouteHash(), true);
   }
+
+  updateModeGuideMeta();
   window.addEventListener("popstate", handleRouteChange);
   window.addEventListener("hashchange", handleRouteChange);
   window.addEventListener("storage", (e) => {
-    if (e.key === STORAGE_KEY || e.key === LEGACY_STORAGE_KEY) {
-      state.progress = loadProgress();
+    if (e.key === PROGRESS_STORAGE_KEY || LEGACY_PROGRESS_KEYS.includes(e.key)) {
+      state.progress = loadProgress(state.bundesland);
       syncQuestionStatusFromExamHistory();
       renderExamHistory();
       syncAllProgressViews();
-    } else if (e.key === LEARN_DONE_STORAGE_KEY) {
-      state.learn.doneTopics = loadLearnDone();
+    } else if (e.key === LEARN_DONE_STORAGE_KEY || e.key === LEGACY_LEARN_DONE_KEY) {
+      state.learn.doneTopics = loadLearnDone(state.bundesland);
       renderLearnSidebar();
       renderLearnContent();
+    } else if (e.key === ACTIVE_STATE_STORAGE_KEY && e.newValue && state.stateMap.has(e.newValue)) {
+      if (e.newValue !== state.bundesland) {
+        selectBundesland(e.newValue, { updateHistory: false });
+      }
     }
   });
 }
 
+function requirePasswordAccess() {
+  if (localStorage.getItem(ACCESS_STORAGE_KEY) !== "true") {
+    while (window.prompt("Bitte Passwort eingeben:") !== "tester") {
+      // Ask again until the correct password is entered.
+    }
+    localStorage.setItem(ACCESS_STORAGE_KEY, "true");
+  }
+  document.documentElement.classList.add("access-granted");
+}
+
+requirePasswordAccess();
 init();

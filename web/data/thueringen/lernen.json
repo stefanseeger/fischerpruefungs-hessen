@@ -1,0 +1,13 @@
+{
+  "bundesland": "Thüringen",
+  "slug": "thueringen",
+  "verfuegbar": false,
+  "status": "oeffentlich_nicht_zugaenglich",
+  "hinweis": "Der offizielle Fragenkatalog für die Fischerprüfung in Thüringen ist nicht als öffentlich herunterladbare Katalogdatei zugänglich. Die Bereitstellung erfolgt über den interaktiven Online-Trainer des Landesanglerverbands Thüringen (LAVT) sowie über Lehrgänge.",
+  "quelle": "https://www.lavt.de/fischereischein-online-trainer/",
+  "quellen": {
+    "seite": "https://www.lavt.de/fischereischein-online-trainer/",
+    "dateien": []
+  },
+  "kategorien": []
+}

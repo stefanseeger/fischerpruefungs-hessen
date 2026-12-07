@@ -1,0 +1,19 @@
+{
+  "bundesland": "Hamburg",
+  "slug": "hamburg",
+  "verfuegbar": false,
+  "status": "urheberrechtlich_geschuetzt",
+  "hinweis": "Das Handbuch mit den Prüfungsfragen ist beim Anglerverband Hamburg e.V. zwar online abrufbar, enthält jedoch einen ausdrücklichen Urheberrechtsvorbehalt („Nachdruck, Vervielfältigung oder digitale Nutzung nur mit Genehmigung des Anglerverband Hamburg e.V.“). Die Fragen werden daher ohne Genehmigung nicht in dieses Repository übernommen.",
+  "quelle": "https://anglerverband-hh.de/angelpruefung/handbuch-pruefungsvorbereitung",
+  "quellen": {
+    "seite": "https://anglerverband-hh.de/angelpruefung/handbuch-pruefungsvorbereitung",
+    "dateien": [
+      {
+        "titel": "Der Weg zur Angelprüfung – Offizielle Prüfungsfragen Hamburg (PDF, nur zur eigenen Ansicht auf der Verbandsseite)",
+        "url": "https://anglerverband-hh.de/images/pdf/Pruefungsvorbereitung_2020-11-10.pdf",
+        "typ": "pdf"
+      }
+    ]
+  },
+  "kategorien": []
+}
