@@ -1700,9 +1700,6 @@ function switchView(viewName, options = {}) {
   document.getElementById("view-practice").classList.toggle("active", viewName === "practice");
   document.getElementById("view-exam").classList.toggle("active", viewName === "exam");
 
-  document.querySelectorAll(".nav-tab[data-view]").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.view === viewName);
-  });
   document.querySelectorAll(".mode-card[data-view]").forEach((card) => {
     card.classList.toggle("active", card.dataset.view === viewName);
   });
@@ -1724,7 +1721,7 @@ function switchView(viewName, options = {}) {
 }
 
 function initNavigation() {
-  document.querySelectorAll(".nav-tab[data-view], .mode-card[data-view]").forEach((el) => {
+  document.querySelectorAll(".mode-card[data-view]").forEach((el) => {
     el.addEventListener("click", () => switchView(el.dataset.view));
   });
 }
