@@ -312,6 +312,7 @@ body {
   display: flex;
   flex-direction: column;
   padding: 16px;
+  min-width: 0;
 }
 
 .sidebar-header h2 {
@@ -1357,6 +1358,92 @@ body {
   color: #86efac;
 }
 
+/* 3-Mode Orientation Guide */
+.mode-guide {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.mode-card {
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+  box-shadow: var(--shadow);
+}
+
+.mode-card:hover {
+  border-color: var(--primary);
+  background: rgba(45, 212, 191, 0.06);
+}
+
+.mode-card.active {
+  border-color: var(--primary);
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.14), var(--surface));
+}
+
+.mode-step-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: var(--surface-2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.mode-card.active .mode-step-badge {
+  background: var(--primary);
+  color: var(--primary-text);
+  border-color: var(--primary);
+}
+
+.mode-card-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.mode-card-desc {
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.mode-meta {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* Practice View */
+.practice-setup-card {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.practice-cat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
 :root[data-theme="light"] .topbar {
   background: rgba(255, 255, 255, 0.92);
 }
@@ -1432,6 +1519,14 @@ body {
   color: #b91c1c;
 }
 
+:root[data-theme="light"] .mode-card:hover {
+  background: rgba(13, 148, 136, 0.06);
+}
+
+:root[data-theme="light"] .mode-card.active {
+  background: linear-gradient(135deg, rgba(13, 148, 136, 0.1), var(--surface));
+}
+
 @media (max-width: 768px) {
   .topbar-inner {
     padding: 10px 14px;
@@ -1445,6 +1540,9 @@ body {
   .nav-tab {
     flex: 1;
     text-align: center;
+    padding: 8px 4px;
+    font-size: 0.8rem;
+    white-space: nowrap;
   }
 
   .header-stats {
@@ -1553,6 +1651,16 @@ body {
   .learn-fact-refs {
     max-width: none;
     justify-content: flex-start;
+  }
+
+  .mode-guide {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .mode-card {
+    padding: 12px 14px;
   }
 }
 

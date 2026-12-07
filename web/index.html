@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Probeklausur Fischerprüfung Hessen</title>
+  <title>Fischerprüfung Hessen – Lernen, Üben &amp; Probeklausur</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -13,13 +13,14 @@
         <span class="brand-badge">HE</span>
         <div>
           <div class="brand-title">Fischerprüfung Hessen</div>
-          <div class="brand-sub">Probeklausur nach Prüfungsordnung (HFischV)</div>
+          <div class="brand-sub">Lernen, Üben &amp; Probeklausur (HFischV)</div>
         </div>
       </div>
 
       <nav class="nav-tabs" aria-label="Hauptnavigation">
-        <button class="nav-tab active" data-view="exam" id="tabExamBtn">Prüfung &amp; Üben</button>
-        <button class="nav-tab" data-view="learn" id="tabLearnBtn">Lernen</button>
+        <button class="nav-tab active" data-view="learn" id="tabLearnBtn">1. Lernen</button>
+        <button class="nav-tab" data-view="practice" id="tabPracticeBtn">2. Üben</button>
+        <button class="nav-tab" data-view="exam" id="tabExamBtn">3. Probeklausur</button>
       </nav>
 
       <div class="header-stats">
@@ -27,11 +28,11 @@
         <button class="btn btn-ghost small" id="themeToggleBtn" title="Farbschema wechseln">
           ☀️ Hell
         </button>
-        <button class="btn btn-ghost small" id="shareProgressBtn" title="Lernstand per QR-Code teilen">
-          Lernstand teilen
+        <button class="btn btn-ghost small" id="shareProgressBtn" title="Lernstand per QR-Code oder Link teilen">
+          Teilen
         </button>
         <button class="btn btn-ghost small" id="resetProgressBtn" title="Gespeicherten Lernstand löschen">
-          Lernstand zurücksetzen
+          Zurücksetzen
         </button>
       </div>
     </div>
@@ -50,15 +51,168 @@
       </div>
     </div>
 
-    <section id="view-exam" class="view active">
+    <section id="modeGuide" class="mode-guide" aria-label="Modus wählen">
+      <button type="button" class="mode-card active" data-view="learn">
+        <span class="mode-step-badge">1 · Verstehen</span>
+        <strong class="mode-card-title">Lernen</strong>
+        <span class="mode-card-desc">Kompaktwissen zu allen 563 Fragen thematisch nachlesen – ohne Zeitdruck.</span>
+        <span class="mode-meta" id="modeMetaLearn">0 / 34 Themen gelernt</span>
+      </button>
+      <button type="button" class="mode-card" data-view="practice">
+        <span class="mode-step-badge">2 · Trainieren</span>
+        <strong class="mode-card-title">Üben</strong>
+        <span class="mode-card-desc">Fragen zufällig oder gezielt trainieren – mit Sofort-Feedback &amp; Erklärungen.</span>
+        <span class="mode-meta" id="modeMetaPractice">0 / 563 richtig</span>
+      </button>
+      <button type="button" class="mode-card" data-view="exam">
+        <span class="mode-step-badge">3 · Testen</span>
+        <strong class="mode-card-title">Probeklausur</strong>
+        <span class="mode-card-desc">60 Fragen in 120 Min. unter Echtbedingungen – Bewertung erst nach Abgabe.</span>
+        <span class="mode-meta" id="modeMetaExam">Noch keine Klausur</span>
+      </button>
+    </section>
+
+    <section id="view-learn" class="view active">
+      <div class="learn-layout">
+        <aside class="card sidebar">
+          <div class="sidebar-header">
+            <h2>Kompaktwissen</h2>
+            <p class="muted small" id="learnProgressSummary">0 / 34 Themen gelernt · 563 Fragen</p>
+            <input
+              type="search"
+              id="learnSearchInput"
+              class="search-input"
+              placeholder="Stichwort, Fischart, Gesetz oder #Nr. suchen..."
+              autocomplete="off"
+            />
+          </div>
+          <div id="learnTree" class="course-tree"></div>
+        </aside>
+
+        <div class="learn-content">
+          <div class="card learn-hero-card">
+            <div class="learn-hero-head">
+              <div>
+                <span class="badge badge-accent">Schritt 1 · Stoff verstehen</span>
+                <h1>Kompaktwissen zum Nachlesen</h1>
+                <p class="muted small">
+                  Alle prüfungsrelevanten Fakten kurz &amp; bündig zusammengefasst. Klicke auf <strong>#Nr.</strong>,
+                  um die Originalfrage als Stichprobe zu testen.
+                </p>
+              </div>
+            </div>
+            <div id="learnCategoryPills" class="learn-cat-pills"></div>
+            <div class="learn-toolbar">
+              <span class="muted small" id="learnMatchSummary">5 Sachgebiete</span>
+              <div class="learn-toolbar-actions">
+                <button id="learnExpandAllBtn" class="btn btn-ghost small">Alle aufklappen</button>
+                <button id="learnCollapseAllBtn" class="btn btn-ghost small">Alle zuklappen</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="learnSectionsContainer" class="learn-sections"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-practice" class="view">
+      <div id="practiceHomeScreen">
+        <div id="randomSetupCard" class="card practice-setup-card">
+          <div class="exam-hero">
+            <span class="badge badge-accent">Schritt 2 · Ohne Zeitlimit · Sofort-Feedback</span>
+            <h1>Zufällige Fragen trainieren</h1>
+            <p class="muted">
+              Wähle Sachgebiete und Fragen-Pool. Nach jeder Antwort siehst du sofort Lösung und Erklärung.
+            </p>
+          </div>
+
+          <div class="practice-cat-head">
+            <span class="muted small">Sachgebiete auswählen (standardmäßig alle aktiv):</span>
+            <button id="randomToggleAllCatsBtn" class="btn btn-ghost small" type="button">Alle abwählen</button>
+          </div>
+          <div id="randomCategoryCheckboxes" class="random-cat-grid"></div>
+          <p class="muted small" id="randomPromptMsg">Wähle den gewünschten Fragen-Pool aus:</p>
+          <div class="random-prompt-options">
+            <button class="btn btn-secondary" data-random-mode="unanswered" id="randomModeUnanswered">
+              Nur offene Fragen
+            </button>
+            <button class="btn btn-secondary" data-random-mode="wrong" id="randomModeWrong">
+              Nur falsch beantwortete
+            </button>
+            <button class="btn btn-primary" data-random-mode="all" id="randomModeAll">
+              Alle Fragen
+            </button>
+          </div>
+        </div>
+
+        <!-- Searchable Question Catalog -->
+        <div id="catalogSearchSection" class="card catalog-search-card">
+          <div class="catalog-search-header">
+            <div>
+              <h2>Fragenkatalog durchsuchen</h2>
+              <p class="muted small">
+                Suche nach Stichworten, Antworten oder Fragennummern und wähle gezielt einzelne Fragen zum Üben aus.
+              </p>
+            </div>
+            <span class="badge badge-info" id="catalogMatchCount">563 Treffer</span>
+          </div>
+
+          <div class="catalog-search-controls">
+            <input
+              type="search"
+              id="catalogSearchInput"
+              class="search-input"
+              placeholder="Frage, Antwort oder Nummer suchen (z. B. Äsche, Laichzeit, 109)..."
+              autocomplete="off"
+            />
+            <select id="catalogCategoryFilter" class="select-input" aria-label="Sachgebiet filtern">
+              <option value="all">Alle Sachgebiete</option>
+            </select>
+            <select id="catalogStatusFilter" class="select-input" aria-label="Antwortstatus filtern">
+              <option value="all">Alle Status</option>
+              <option value="correct">Richtig beantwortet</option>
+              <option value="wrong">Falsch beantwortet</option>
+              <option value="unanswered">Noch unbeantwortet</option>
+            </select>
+          </div>
+
+          <div id="catalogSelectedQuestion" class="catalog-selected hidden"></div>
+          <div id="catalogResultsList" class="catalog-results-list"></div>
+        </div>
+      </div>
+
+      <!-- Random Practice Screen -->
+      <div id="randomPracticeScreen" class="card random-practice hidden">
+        <div class="random-practice-head">
+          <div class="exam-progress-info">
+            <span class="badge badge-accent" id="randomCategoryBadge">Kategorie</span>
+            <span class="muted" id="randomProgressText">Frage 1 / 10 · Richtig: 0</span>
+          </div>
+          <button id="exitRandomBtn" class="btn btn-ghost">← Zurück zu Üben</button>
+        </div>
+
+        <h2 class="question-text" id="randomQuestionText">Frage...</h2>
+        <div id="randomOptionsList" class="options-list"></div>
+        <div id="randomFeedbackSlot"></div>
+
+        <div class="quiz-footer">
+          <span class="muted small" id="randomCatalogNum">Katalog-Nr.</span>
+          <button id="randomNextBtn" class="btn btn-primary hidden">Nächste Frage →</button>
+        </div>
+        <p class="muted small shortcut-hint">Tastatur: <strong>1–3</strong> Antwort · <strong>Enter</strong> Nächste Frage</p>
+      </div>
+    </section>
+
+    <section id="view-exam" class="view">
       <!-- Exam Start Screen -->
       <div id="examStartScreen" class="card exam-start">
         <div class="exam-hero">
-          <span class="badge badge-accent">Offizielle Prüfungsordnung Hessen (HFischV)</span>
-          <h1>Probeklausur Fischerprüfung Hessen</h1>
+          <span class="badge badge-accent">Schritt 3 · Offizielle Prüfungsordnung Hessen (HFischV)</span>
+          <h1>Probeklausur unter Echtbedingungen</h1>
           <p class="muted">
-            Simuliere eine vollständige Prüfung unter realistischen Bedingungen mit Zeitlimit und
-            offizieller Auswertung nach allen 5 Sachgebieten.
+            Simuliere die staatliche Fischerprüfung mit 120 Minuten Zeitlimit. Anders als beim Üben gibt es
+            während der Klausur kein Sofort-Feedback – die offizielle Auswertung erfolgt erst nach Abgabe.
           </p>
         </div>
 
@@ -83,89 +237,12 @@
 
         <div class="exam-start-actions">
           <button id="startExamBtn" class="btn btn-primary btn-lg">Probeklausur jetzt starten</button>
-          <button id="startRandomBtn" class="btn btn-secondary btn-lg">Zufällige Fragen üben</button>
-          <button id="openLearnFromStartBtn" class="btn btn-ghost btn-lg">Kompaktwissen lernen</button>
-        </div>
-
-        <div id="randomPromptBox" class="random-prompt hidden">
-          <h3>Welche Fragen möchtest du zufällig beantworten?</h3>
-          <p class="muted small">Sachgebiete auswählen (standardmäßig alle aktiv):</p>
-          <div id="randomCategoryCheckboxes" class="random-cat-grid"></div>
-          <p class="muted small" id="randomPromptMsg">Wähle den gewünschten Fragen-Pool aus:</p>
-          <div class="random-prompt-options">
-            <button class="btn btn-secondary" data-random-mode="unanswered" id="randomModeUnanswered">
-              Nur offene Fragen
-            </button>
-            <button class="btn btn-secondary" data-random-mode="wrong" id="randomModeWrong">
-              Nur falsch beantwortete
-            </button>
-            <button class="btn btn-primary" data-random-mode="all" id="randomModeAll">
-              Alle Fragen
-            </button>
-            <button class="btn btn-ghost" id="randomPromptCancel">Abbrechen</button>
-          </div>
         </div>
 
         <div id="examHistoryBox" class="exam-history hidden">
           <h3>Letzte Probeklausuren</h3>
           <div id="examHistoryList" class="history-list"></div>
         </div>
-      </div>
-
-      <!-- Searchable Question Catalog -->
-      <div id="catalogSearchSection" class="card catalog-search-card">
-        <div class="catalog-search-header">
-          <div>
-            <h2>Fragenkatalog durchsuchen</h2>
-            <p class="muted small">
-              Suche nach Stichworten, Antworten oder Fragennummern und wähle gezielt einzelne Fragen zum Üben aus.
-            </p>
-          </div>
-          <span class="badge badge-info" id="catalogMatchCount">563 Treffer</span>
-        </div>
-
-        <div class="catalog-search-controls">
-          <input
-            type="search"
-            id="catalogSearchInput"
-            class="search-input"
-            placeholder="Frage, Antwort oder Nummer suchen (z. B. Äsche, Laichzeit, 109)..."
-            autocomplete="off"
-          />
-          <select id="catalogCategoryFilter" class="select-input" aria-label="Sachgebiet filtern">
-            <option value="all">Alle Sachgebiete</option>
-          </select>
-          <select id="catalogStatusFilter" class="select-input" aria-label="Antwortstatus filtern">
-            <option value="all">Alle Status</option>
-            <option value="correct">Richtig beantwortet</option>
-            <option value="wrong">Falsch beantwortet</option>
-            <option value="unanswered">Noch unbeantwortet</option>
-          </select>
-        </div>
-
-        <div id="catalogSelectedQuestion" class="catalog-selected hidden"></div>
-        <div id="catalogResultsList" class="catalog-results-list"></div>
-      </div>
-
-      <!-- Random Practice Screen -->
-      <div id="randomPracticeScreen" class="card random-practice hidden">
-        <div class="random-practice-head">
-          <div class="exam-progress-info">
-            <span class="badge badge-accent" id="randomCategoryBadge">Kategorie</span>
-            <span class="muted" id="randomProgressText">Frage 1 / 10 · Richtig: 0</span>
-          </div>
-          <button id="exitRandomBtn" class="btn btn-ghost">← Zurück</button>
-        </div>
-
-        <h2 class="question-text" id="randomQuestionText">Frage...</h2>
-        <div id="randomOptionsList" class="options-list"></div>
-        <div id="randomFeedbackSlot"></div>
-
-        <div class="quiz-footer">
-          <span class="muted small" id="randomCatalogNum">Katalog-Nr.</span>
-          <button id="randomNextBtn" class="btn btn-primary hidden">Nächste Frage →</button>
-        </div>
-        <p class="muted small shortcut-hint">Tastatur: <strong>1–3</strong> Antwort · <strong>Enter</strong> Nächste Frage</p>
       </div>
 
       <!-- Exam Active Screen -->
@@ -225,55 +302,11 @@
               <select id="reviewCategoryFilter" class="select-input">
                 <option value="all">Alle Sachgebiete</option>
               </select>
-              <button id="backToStartFromResultsBtn" class="btn btn-ghost">← Startseite</button>
+              <button id="backToStartFromResultsBtn" class="btn btn-ghost">← Zurück zur Übersicht</button>
               <button id="restartExamBtn" class="btn btn-primary">Neue Probeklausur</button>
             </div>
           </div>
           <div id="examReviewList" class="review-list"></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="view-learn" class="view">
-      <div class="learn-layout">
-        <aside class="card sidebar">
-          <div class="sidebar-header">
-            <h2>Kompaktwissen</h2>
-            <p class="muted small" id="learnProgressSummary">0 / 34 Themen gelernt · 563 Fragen</p>
-            <input
-              type="search"
-              id="learnSearchInput"
-              class="search-input"
-              placeholder="Stichwort, Fischart, Gesetz oder #Nr. suchen..."
-              autocomplete="off"
-            />
-          </div>
-          <div id="learnTree" class="course-tree"></div>
-        </aside>
-
-        <div class="learn-content">
-          <div class="card learn-hero-card">
-            <div class="learn-hero-head">
-              <div>
-                <span class="badge badge-accent">Alle 563 Prüfungsfragen &amp; Lösungen</span>
-                <h1>Kompaktwissen Fischerprüfung Hessen</h1>
-                <p class="muted small">
-                  Alle prüfungsrelevanten Fakten aus allen 5 Sachgebieten kurz und bündig zusammengefasst.
-                  Klicke auf eine <strong>#Nr.</strong>-Marke, um die zugehörige Originalfrage direkt zu üben.
-                </p>
-              </div>
-            </div>
-            <div id="learnCategoryPills" class="learn-cat-pills"></div>
-            <div class="learn-toolbar">
-              <span class="muted small" id="learnMatchSummary">5 Sachgebiete</span>
-              <div class="learn-toolbar-actions">
-                <button id="learnExpandAllBtn" class="btn btn-ghost small">Alle aufklappen</button>
-                <button id="learnCollapseAllBtn" class="btn btn-ghost small">Alle zuklappen</button>
-              </div>
-            </div>
-          </div>
-
-          <div id="learnSectionsContainer" class="learn-sections"></div>
         </div>
       </div>
     </section>

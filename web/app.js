@@ -4,13 +4,25 @@ const STORAGE_KEY = "fischerpruefung_hessen_progress_v1";
 const LEGACY_STORAGE_KEY = "fk_hessen_progress_v1";
 const THEME_STORAGE_KEY = "fischerpruefung_hessen_theme";
 const LEARN_DONE_STORAGE_KEY = "fischerpruefung_hessen_learn_done_v1";
+const VIEW_STORAGE_KEY = "fischerpruefung_hessen_view_v1";
+const VALID_VIEWS = new Set(["learn", "practice", "exam"]);
 const EXAM_DURATION_SECONDS = 120 * 60; // 120 Minuten nach HFischV
 const EXAM_QUESTIONS_PER_CAT = 12;      // 12 Fragen * 5 Sachgebiete = 60 Fragen
 const EXAM_MIN_TOTAL = 45;              // Mindestens 45/60 gesamt
 const EXAM_MIN_PER_CAT = 9;             // Mindestens 9/12 pro Sachgebiet
 
+function loadInitialView() {
+  try {
+    const saved = localStorage.getItem(VIEW_STORAGE_KEY);
+    if (saved && VALID_VIEWS.has(saved)) return saved;
+  } catch {
+    // Ignore storage errors
+  }
+  return "learn";
+}
+
 const state = {
-  activeView: "exam",
+  activeView: loadInitialView(),
   questions: [],
   categories: [],
   progress: loadProgress(),
@@ -150,6 +162,7 @@ function syncLearnProgressUi() {
   if (summaryEl) {
     summaryEl.textContent = `${doneCount} / ${totalTopics} Themen gelernt · ${totalCorrect} / ${totalQuestions} Fragen richtig`;
   }
+  updateModeGuideMeta();
 
   document.querySelectorAll(".learn-ref-chip[data-uid]").forEach((chip) => {
     const uid = chip.dataset.uid;
@@ -188,12 +201,64 @@ function syncLearnProgressUi() {
   });
 }
 
+function updateModeGuideVisibility() {
+  const guide = document.getElementById("modeGuide");
+  if (!guide) return;
+  const randomScreen = document.getElementById("randomPracticeScreen");
+  const randomActive = Boolean(randomScreen && !randomScreen.classList.contains("hidden"));
+  const hideGuide =
+    (state.activeView === "exam" && state.exam.active) ||
+    (state.activeView === "practice" && randomActive);
+  guide.classList.toggle("hidden", hideGuide);
+}
+
+function updateModeGuideMeta() {
+  const totalTopics = state.learn.categories.reduce((acc, c) => acc + c.topics.length, 0);
+  const doneTopics = state.learn.categories.reduce(
+    (acc, c) => acc + c.topics.filter((t) => state.learn.doneTopics.has(t.id)).length,
+    0
+  );
+  const metaLearn = document.getElementById("modeMetaLearn");
+  if (metaLearn) {
+    metaLearn.textContent =
+      totalTopics > 0 ? `${doneTopics} / ${totalTopics} Themen gelernt` : "Kompaktwissen";
+  }
+
+  const totalQuestions = state.questions.length || 563;
+  const correctCount = state.questions.filter(
+    (q) => state.progress.questionStatus[questionUid(q)] === "correct"
+  ).length;
+  const wrongCount = state.questions.filter(
+    (q) => state.progress.questionStatus[questionUid(q)] === "wrong"
+  ).length;
+  const metaPractice = document.getElementById("modeMetaPractice");
+  if (metaPractice) {
+    metaPractice.textContent =
+      wrongCount > 0
+        ? `${correctCount} / ${totalQuestions} richtig · ${wrongCount} falsch`
+        : `${correctCount} / ${totalQuestions} richtig`;
+  }
+
+  const metaExam = document.getElementById("modeMetaExam");
+  if (metaExam) {
+    const history = state.progress.examHistory || [];
+    if (history.length === 0) {
+      metaExam.textContent = "Noch keine Klausur";
+    } else {
+      const passedCount = history.filter((h) => h.passed).length;
+      const label = history.length === 1 ? "Klausur" : "Klausuren";
+      metaExam.textContent = `${history.length} ${label} · ${passedCount} bestanden`;
+    }
+  }
+}
+
 function syncAllProgressViews() {
   updateCatalogStat();
   updateRandomPromptCounts();
   syncLearnProgressUi();
+  updateModeGuideMeta();
 
-  if (state.activeView === "exam" && state.questions.length > 0) {
+  if (state.activeView === "practice" && state.questions.length > 0) {
     const statusFilterEl = document.getElementById("catalogStatusFilter");
     if ((statusFilterEl && statusFilterEl.value !== "all") || !catalogVirtualSpacer) {
       renderCatalogResults(false);
@@ -291,6 +356,7 @@ function renderExamHistory() {
   const box = document.getElementById("examHistoryBox");
   const list = document.getElementById("examHistoryList");
   const history = state.progress.examHistory;
+  updateModeGuideMeta();
   if (!history.length) {
     box.classList.add("hidden");
     return;
@@ -346,11 +412,10 @@ function openSavedExam(historyIdx) {
     autoSubmitted: Boolean(entry.autoSubmitted),
   };
 
-  document.getElementById("randomPromptBox").classList.add("hidden");
   document.getElementById("examStartScreen").classList.add("hidden");
-  document.getElementById("catalogSearchSection").classList.add("hidden");
   document.getElementById("examActiveScreen").classList.add("hidden");
   renderExamResults();
+  updateModeGuideVisibility();
 }
 
 function startExam() {
@@ -376,11 +441,10 @@ function startExam() {
     promptedAllAnswered: false,
   };
 
-  document.getElementById("randomPromptBox").classList.add("hidden");
   document.getElementById("examStartScreen").classList.add("hidden");
-  document.getElementById("catalogSearchSection").classList.add("hidden");
   document.getElementById("examResultsScreen").classList.add("hidden");
   document.getElementById("examActiveScreen").classList.remove("hidden");
+  updateModeGuideVisibility();
 
   updateTimerDisplay();
   state.exam.timerId = setInterval(() => {
@@ -548,6 +612,7 @@ function finishExam(autoSubmitted = false) {
   saveProgress();
   renderExamHistory();
   renderExamResults();
+  updateModeGuideVisibility();
 }
 
 function renderExamResults() {
@@ -666,9 +731,8 @@ function initExamControls() {
   document.getElementById("backToStartFromResultsBtn").addEventListener("click", () => {
     document.getElementById("examResultsScreen").classList.add("hidden");
     document.getElementById("examStartScreen").classList.remove("hidden");
-    document.getElementById("catalogSearchSection").classList.remove("hidden");
     updateRandomPromptCounts();
-    renderCatalogResults();
+    updateModeGuideVisibility();
   });
   document.getElementById("submitExamBtn").addEventListener("click", () => finishExam(false));
 
@@ -993,7 +1057,10 @@ function getSelectedRandomCategories() {
 }
 
 function updateRandomPromptCounts() {
-  const selectedCats = new Set(getSelectedRandomCategories());
+  const allCheckboxes = [
+    ...document.querySelectorAll('#randomCategoryCheckboxes input[type="checkbox"]'),
+  ];
+  const selectedCats = new Set(allCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value));
   const catPool = state.questions.filter((q) => selectedCats.has(q.kategorie));
   const unansweredCount = catPool.filter(
     (q) => !state.progress.questionStatus[questionUid(q)]
@@ -1008,6 +1075,12 @@ function updateRandomPromptCounts() {
     `Nur falsch beantwortete (${wrongCount})`;
   document.getElementById("randomModeAll").textContent =
     `Alle Fragen (${catPool.length})`;
+
+  const toggleAllBtn = document.getElementById("randomToggleAllCatsBtn");
+  if (toggleAllBtn && allCheckboxes.length > 0) {
+    const allChecked = selectedCats.size === allCheckboxes.length;
+    toggleAllBtn.textContent = allChecked ? "Alle abwählen" : "Alle auswählen";
+  }
 
   const msgEl = document.getElementById("randomPromptMsg");
   if (msgEl && selectedCats.size > 0) {
@@ -1029,19 +1102,18 @@ function renderRandomCategoryCheckboxes() {
 }
 
 function initRandomPractice() {
-  const startBtn = document.getElementById("startRandomBtn");
-  const promptBox = document.getElementById("randomPromptBox");
   const msgEl = document.getElementById("randomPromptMsg");
+  const toggleAllBtn = document.getElementById("randomToggleAllCatsBtn");
 
-  startBtn.addEventListener("click", () => {
+  toggleAllBtn?.addEventListener("click", () => {
+    const checkboxes = [
+      ...document.querySelectorAll('#randomCategoryCheckboxes input[type="checkbox"]'),
+    ];
+    const allChecked = checkboxes.length > 0 && checkboxes.every((cb) => cb.checked);
+    checkboxes.forEach((cb) => {
+      cb.checked = !allChecked;
+    });
     updateRandomPromptCounts();
-    msgEl.textContent = "Wähle den gewünschten Fragen-Pool aus:";
-    msgEl.style.color = "";
-    promptBox.classList.remove("hidden");
-  });
-
-  document.getElementById("randomPromptCancel").addEventListener("click", () => {
-    promptBox.classList.add("hidden");
   });
 
   document.querySelectorAll("[data-random-mode]").forEach((btn) => {
@@ -1072,7 +1144,6 @@ function initRandomPractice() {
         return;
       }
 
-      promptBox.classList.add("hidden");
       state.random = {
         items: shuffle(pool),
         pos: 0,
@@ -1080,18 +1151,19 @@ function initRandomPractice() {
         answered: false,
         selectedKey: null,
       };
-      document.getElementById("examStartScreen").classList.add("hidden");
-      document.getElementById("catalogSearchSection").classList.add("hidden");
+      document.getElementById("practiceHomeScreen").classList.add("hidden");
       document.getElementById("randomPracticeScreen").classList.remove("hidden");
+      updateModeGuideVisibility();
       renderRandomQuestion();
     });
   });
 
   document.getElementById("exitRandomBtn").addEventListener("click", () => {
     document.getElementById("randomPracticeScreen").classList.add("hidden");
-    document.getElementById("examStartScreen").classList.remove("hidden");
-    document.getElementById("catalogSearchSection").classList.remove("hidden");
-    renderCatalogResults();
+    document.getElementById("practiceHomeScreen").classList.remove("hidden");
+    updateModeGuideVisibility();
+    updateRandomPromptCounts();
+    renderCatalogResults(false);
   });
 
   document.getElementById("randomNextBtn").addEventListener("click", () => {
@@ -1513,39 +1585,46 @@ function initKeyboardShortcuts() {
       return;
     }
 
-    if (state.activeView !== "exam") return;
+    if (state.activeView === "exam") {
+      const examVisible = !document.getElementById("examActiveScreen").classList.contains("hidden");
+      if (!examVisible) return;
 
-    const examVisible = !document.getElementById("examActiveScreen").classList.contains("hidden");
-    const randomVisible = !document.getElementById("randomPracticeScreen").classList.contains("hidden");
-    const catalogSelectedVisible =
-      !document.getElementById("catalogSearchSection").classList.contains("hidden") &&
-      !document.getElementById("catalogSelectedQuestion").classList.contains("hidden");
-
-    if (e.key === "1" || e.key === "2" || e.key === "3") {
-      const idx = Number(e.key) - 1;
-      if (examVisible) {
+      if (e.key === "1" || e.key === "2" || e.key === "3") {
+        const idx = Number(e.key) - 1;
         document.querySelectorAll("#examOptionsList .option-btn")[idx]?.click();
-      } else if (randomVisible) {
-        document.querySelectorAll("#randomOptionsList .option-btn")[idx]?.click();
-      } else if (catalogSelectedVisible) {
-        document.querySelectorAll("#catalogOptionsList .option-btn")[idx]?.click();
+        return;
       }
-      return;
-    }
-
-    if (e.key === "4" && examVisible) {
-      document.getElementById("flagExamQuestionBtn")?.click();
-      return;
-    }
-
-    if (e.key === "Enter") {
-      if (examVisible) {
+      if (e.key === "4") {
+        document.getElementById("flagExamQuestionBtn")?.click();
+        return;
+      }
+      if (e.key === "Enter") {
         const nextBtn = document.getElementById("examNextBtn");
         if (nextBtn && !nextBtn.disabled) {
           e.preventDefault();
           nextBtn.click();
         }
-      } else if (randomVisible) {
+      }
+      return;
+    }
+
+    if (state.activeView === "practice") {
+      const randomVisible = !document.getElementById("randomPracticeScreen").classList.contains("hidden");
+      const catalogSelectedVisible =
+        !document.getElementById("practiceHomeScreen").classList.contains("hidden") &&
+        !document.getElementById("catalogSelectedQuestion").classList.contains("hidden");
+
+      if (e.key === "1" || e.key === "2" || e.key === "3") {
+        const idx = Number(e.key) - 1;
+        if (randomVisible) {
+          document.querySelectorAll("#randomOptionsList .option-btn")[idx]?.click();
+        } else if (catalogSelectedVisible) {
+          document.querySelectorAll("#catalogOptionsList .option-btn")[idx]?.click();
+        }
+        return;
+      }
+
+      if (e.key === "Enter" && randomVisible) {
         const nextBtn = document.getElementById("randomNextBtn");
         if (nextBtn && !nextBtn.classList.contains("hidden")) {
           e.preventDefault();
@@ -1599,25 +1678,36 @@ async function fetchLearnData() {
   return [];
 }
 
-function switchView(viewName, force = false) {
-  if (viewName === state.activeView) return;
+function switchView(viewName, options = {}) {
+  const { force = false, scroll = true } =
+    typeof options === "boolean" ? { force: options } : options;
+  if (!VALID_VIEWS.has(viewName)) return;
+  if (!force && viewName === state.activeView) return;
   if (
     !force &&
-    viewName === "learn" &&
     state.exam.active &&
-    !confirm("Eine Probeklausur läuft gerade (Timer läuft im Hintergrund weiter). Trotzdem zu Lernen wechseln?")
+    state.activeView === "exam" &&
+    viewName !== "exam" &&
+    !confirm("Eine Probeklausur läuft gerade (Timer läuft im Hintergrund weiter). Trotzdem den Bereich wechseln?")
   ) {
     return;
   }
 
   state.activeView = viewName;
-  document.getElementById("view-exam").classList.toggle("active", viewName === "exam");
+  localStorage.setItem(VIEW_STORAGE_KEY, viewName);
+
   document.getElementById("view-learn").classList.toggle("active", viewName === "learn");
+  document.getElementById("view-practice").classList.toggle("active", viewName === "practice");
+  document.getElementById("view-exam").classList.toggle("active", viewName === "exam");
+
   document.querySelectorAll(".nav-tab[data-view]").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.view === viewName);
   });
+  document.querySelectorAll(".mode-card[data-view]").forEach((card) => {
+    card.classList.toggle("active", card.dataset.view === viewName);
+  });
 
-  if (viewName === "exam") {
+  if (viewName === "practice") {
     updateRandomPromptCounts();
     renderCatalogResults(false);
     if (selectedCatalogQuestion) {
@@ -1627,7 +1717,16 @@ function switchView(viewName, force = false) {
     syncLearnProgressUi();
   }
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  updateModeGuideVisibility();
+  if (scroll) {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+function initNavigation() {
+  document.querySelectorAll(".nav-tab[data-view], .mode-card[data-view]").forEach((el) => {
+    el.addEventListener("click", () => switchView(el.dataset.view));
+  });
 }
 
 function getFilteredLearnData() {
@@ -1709,6 +1808,7 @@ function renderLearnSidebar() {
   if (summaryEl) {
     summaryEl.textContent = `${doneCount} / ${totalTopics} Themen gelernt · ${totalCorrect} / ${totalQuestions} Fragen richtig`;
   }
+  updateModeGuideMeta();
 
   const treeEl = document.getElementById("learnTree");
   if (!treeEl) return;
@@ -1759,13 +1859,11 @@ function renderLearnSidebar() {
 }
 
 function practiceCategoryFromLearn(kategorie) {
-  switchView("exam");
-  if (state.exam.active) return;
+  switchView("practice", { scroll: false });
 
   document.getElementById("randomPracticeScreen").classList.add("hidden");
-  document.getElementById("examResultsScreen").classList.add("hidden");
-  document.getElementById("examStartScreen").classList.remove("hidden");
-  document.getElementById("catalogSearchSection").classList.remove("hidden");
+  document.getElementById("practiceHomeScreen").classList.remove("hidden");
+  updateModeGuideVisibility();
 
   document
     .querySelectorAll('#randomCategoryCheckboxes input[type="checkbox"]')
@@ -1773,9 +1871,7 @@ function practiceCategoryFromLearn(kategorie) {
       cb.checked = cb.value === kategorie;
     });
   updateRandomPromptCounts();
-  const promptBox = document.getElementById("randomPromptBox");
-  promptBox.classList.remove("hidden");
-  promptBox.scrollIntoView({ behavior: "smooth", block: "center" });
+  document.getElementById("randomSetupCard")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function renderLearnContent() {
@@ -1992,10 +2088,6 @@ function renderLearnQuestionModal() {
 }
 
 function initLearnView() {
-  document.getElementById("tabExamBtn")?.addEventListener("click", () => switchView("exam"));
-  document.getElementById("tabLearnBtn")?.addEventListener("click", () => switchView("learn"));
-  document.getElementById("openLearnFromStartBtn")?.addEventListener("click", () => switchView("learn"));
-
   document.getElementById("learnSearchInput")?.addEventListener("input", (e) => {
     state.learn.query = e.target.value;
     renderLearnContent();
@@ -2027,6 +2119,7 @@ function initLearnView() {
 
 async function init() {
   initTheme();
+  initNavigation();
   initExamControls();
   initRandomPractice();
   initCatalogSearch();
@@ -2042,8 +2135,7 @@ async function init() {
     localStorage.removeItem(STORAGE_KEY);
     localStorage.removeItem(LEGACY_STORAGE_KEY);
     localStorage.removeItem(LEARN_DONE_STORAGE_KEY);
-    updateCatalogStat();
-    updateRandomPromptCounts();
+    syncAllProgressViews();
     renderExamHistory();
     renderSelectedCatalogQuestion();
     renderCatalogResults();
@@ -2065,6 +2157,8 @@ async function init() {
   renderLearnCategoryPills();
   renderLearnSidebar();
   renderLearnContent();
+  updateModeGuideMeta();
+  switchView(state.activeView, { force: true, scroll: false });
   checkIncomingSync();
   window.addEventListener("hashchange", checkIncomingSync);
   window.addEventListener("storage", (e) => {
