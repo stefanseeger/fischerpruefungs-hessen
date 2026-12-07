@@ -1,27 +1,30 @@
-# Probeklausur Fischerprüfung Hessen
+# open-fischerpruefung
 
-Interaktive Lern- und Prüfungsvorbereitung für die staatliche Fischerprüfung in Hessen auf Basis des offiziellen Fragenkatalogs (Stand 2025).
+Offene, interaktive Lern- und Prüfungsvorbereitung für die staatliche Fischerprüfung (aktuell: Hessen, Stand 2025).
 
 **Live-Website (GitHub Pages):**
-👉 https://stefanseeger.github.io/fischerpruefungs-hessen/
+👉 https://stefanseeger.github.io/open-fischerpruefung/
+
+**Repository:**
+👉 https://github.com/stefanseeger/open-fischerpruefung
 
 ## Funktionen
 
-- **Lernen (Kompaktwissen):**
+- **1. Lernen (Kompaktwissen):**
   - Alle 563 Prüfungsfragen und Lösungen aus allen 5 Sachgebieten thematisch gegliedert, kurz und bündig zusammengefasst
-  - Volltext- und Fragennummern-Suche (`#Nr.`), Themen-Fortschrittsmarkierung (*Gelernt*) sowie direkter Klick auf jede `#Nr.`-Marke zum Üben der Originalfrage
-- **Probeklausur nach Prüfungsordnung (HFischV):**
+  - Volltext- und Fragennummern-Suche (`#Nr.`), direkter Klick auf jede `#Nr.`-Marke zum Üben der Originalfrage sowie automatische *Gelernt*-Markierung bei 100 % richtigen Thema-Fragen
+- **2. Üben (Zufallstraining & Fragenkatalog):**
+  - Sachgebiets- und Pool-Auswahl (*Nur offene Fragen*, *Nur falsch beantwortete*, *Alle Fragen*) ohne Zeitlimit mit sofortiger Auswertung und Erklärungen
+  - Durchsuchbarer Fragenkatalog mit Suche nach Stichworten, Antworten oder Katalognummern sowie Filter nach Sachgebiet und Antwortstatus
+- **3. Probeklausur nach Prüfungsordnung (HFischV):**
   - 60 zufällig ausgewählte Fragen (12 Fragen je Sachgebiet aus allen 5 Sachgebieten)
   - 120 Minuten Countdown-Timer mit automatischer Abgabe
-  - Offizielle Auswertung: mindestens 45/60 gesamt und mindestens 9/12 in jedem einzelnen Sachgebiet
-  - Detailauswertung mit Erklärtexten zu falsch beantworteten Fragen
-- **Zufällige Fragen üben:**
-  - Auswahl der gewünschten Sachgebiete (standardmäßig alle ausgewählt) sowie zwischen *Nur offene Fragen*, *Nur falsch beantwortete* oder *Alle Fragen*
-  - Direkte Auswertung mit Erklärung bei Falschantworten
-- **Durchsuchbarer Fragenkatalog:**
-  - Suche nach Stichworten, Antworten oder Katalognummern
-  - Filter nach Sachgebiet sowie Antwortstatus (*Richtig*, *Falsch*, *Noch unbeantwortet*)
-- **Responsive Design:** Optimiert für Desktop und Mobilgeräte
+  - Offizielle Auswertung erst nach Abgabe: mindestens 45/60 gesamt und mindestens 9/12 in jedem einzelnen Sachgebiet
+  - Gespeicherter Klausurverlauf inklusive Detailauswertung mit Erklärtexten
+- **Synchronisierung & Navigation:**
+  - Bidirektionale Synchronisierung aller beantworteten Fragen (inkl. Probeklausuren und gelernter Themen) über alle Bereiche, Browser-Tabs sowie geräteübergreifend per QR-Code/Sync-Link
+  - Hash-Routing (`#/lernen`, `#/ueben`, `#/probeklausur`) mit Unterstützung der Browser-History
+  - Hell-/Dunkelmodus und responsives Design für Desktop und Mobilgeräte
 
 ## Quelle des Fragenkatalogs
 

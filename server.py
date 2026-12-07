@@ -1,4 +1,4 @@
-"""Local HTTP server for the Hessen fishing exam practice platform."""
+"""Local HTTP server for Open Fischerprüfung (Hessen)."""
 
 from __future__ import annotations
 
@@ -71,7 +71,7 @@ class AppHandler(BaseHTTPRequestHandler):
 def main() -> int:
     port = int(os.environ.get("PORT", DEFAULT_PORT))
     server = ThreadingHTTPServer(("127.0.0.1", port), AppHandler)
-    print(f"Fischerprüfung Hessen Probeklausur läuft auf http://127.0.0.1:{port}", flush=True)
+    print(f"Open Fischerprüfung (Hessen) läuft auf http://127.0.0.1:{port}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

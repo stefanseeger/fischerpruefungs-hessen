@@ -1,4 +1,4 @@
-/* Fischerprüfung Hessen – Probeklausur */
+/* Open Fischerprüfung – Hessen (Lernen, Üben & Probeklausur) */
 
 const STORAGE_KEY = "fischerpruefung_hessen_progress_v1";
 const LEGACY_STORAGE_KEY = "fk_hessen_progress_v1";
@@ -79,7 +79,7 @@ function getKategorieByCatId(catId) {
 }
 
 function updateDocumentTitle() {
-  const base = "Fischerprüfung Hessen";
+  const base = "Open Fischerprüfung (Hessen)";
   if (state.activeView === "learn") {
     const cat = state.learn.categories.find((c) => c.id === state.learn.activeCat);
     document.title = cat ? `Lernen – ${cat.shortTitle} | ${base}` : `Lernen | ${base}`;
