@@ -1083,6 +1083,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  scroll-margin-top: 84px;
 }
 
 .learn-cat-header {
@@ -1115,6 +1116,7 @@ body {
   border-radius: 10px;
   overflow: hidden;
   transition: border-color 0.15s ease;
+  scroll-margin-top: 84px;
 }
 
 .learn-topic-card.done {

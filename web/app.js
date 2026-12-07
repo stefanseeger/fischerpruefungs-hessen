@@ -147,7 +147,27 @@ function getCategoryQuestionStats(kategorie) {
   };
 }
 
+function autoMarkCompletedLearnTopics() {
+  let changed = false;
+  state.learn.categories.forEach((cat) => {
+    cat.topics.forEach((topic) => {
+      if (state.learn.doneTopics.has(topic.id)) return;
+      const stats = getTopicQuestionStats(cat, topic);
+      if (stats.total > 0 && stats.correct === stats.total) {
+        state.learn.doneTopics.add(topic.id);
+        changed = true;
+      }
+    });
+  });
+  if (changed) {
+    saveLearnDone();
+    renderLearnSidebar();
+  }
+  return changed;
+}
+
 function syncLearnProgressUi() {
+  autoMarkCompletedLearnTopics();
   const totalTopics = state.learn.categories.reduce((acc, c) => acc + c.topics.length, 0);
   const doneCount = state.learn.categories.reduce(
     (acc, c) => acc + c.topics.filter((t) => state.learn.doneTopics.has(t.id)).length,
@@ -1761,6 +1781,15 @@ function getFilteredLearnData() {
     .filter(Boolean);
 }
 
+function scrollToLearnCategory(catId) {
+  const target =
+    (catId && document.getElementById(`cat-${catId}`)) ||
+    document.getElementById("learnSectionsContainer");
+  if (target) {
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
 function renderLearnCategoryPills() {
   const container = document.getElementById("learnCategoryPills");
   if (!container) return;
@@ -1774,6 +1803,7 @@ function renderLearnCategoryPills() {
     renderLearnCategoryPills();
     renderLearnSidebar();
     renderLearnContent();
+    scrollToLearnCategory(null);
   });
   container.appendChild(allBtn);
 
@@ -1786,6 +1816,7 @@ function renderLearnCategoryPills() {
       renderLearnCategoryPills();
       renderLearnSidebar();
       renderLearnContent();
+      scrollToLearnCategory(cat.id);
     });
     container.appendChild(btn);
   });
@@ -1824,6 +1855,7 @@ function renderLearnSidebar() {
       renderLearnCategoryPills();
       renderLearnSidebar();
       renderLearnContent();
+      scrollToLearnCategory(state.learn.activeCat !== "all" ? cat.id : null);
     });
     group.appendChild(catBtn);
 
@@ -1895,6 +1927,7 @@ function renderLearnContent() {
   filtered.forEach((cat) => {
     const catSection = document.createElement("section");
     catSection.className = "card learn-cat-section";
+    catSection.id = `cat-${cat.id}`;
 
     const header = document.createElement("div");
     header.className = "learn-cat-header";
@@ -2146,6 +2179,7 @@ async function init() {
   if (syncQuestionStatusFromExamHistory()) {
     saveProgress();
   }
+  autoMarkCompletedLearnTopics();
   updateCatalogStat();
   populateReviewCategories();
   renderRandomCategoryCheckboxes();
