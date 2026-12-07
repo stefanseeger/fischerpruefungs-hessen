@@ -6,6 +6,16 @@ const THEME_STORAGE_KEY = "fischerpruefung_hessen_theme";
 const LEARN_DONE_STORAGE_KEY = "fischerpruefung_hessen_learn_done_v1";
 const VIEW_STORAGE_KEY = "fischerpruefung_hessen_view_v1";
 const VALID_VIEWS = new Set(["learn", "practice", "exam"]);
+const VIEW_TO_SLUG = { learn: "lernen", practice: "ueben", exam: "probeklausur" };
+const SLUG_TO_VIEW = {
+  lernen: "learn",
+  learn: "learn",
+  ueben: "practice",
+  practice: "practice",
+  probeklausur: "exam",
+  probepruefung: "exam",
+  exam: "exam",
+};
 const EXAM_DURATION_SECONDS = 120 * 60; // 120 Minuten nach HFischV
 const EXAM_QUESTIONS_PER_CAT = 12;      // 12 Fragen * 5 Sachgebiete = 60 Fragen
 const EXAM_MIN_TOTAL = 45;              // Mindestens 45/60 gesamt
@@ -50,11 +60,241 @@ const state = {
     remainingSeconds: EXAM_DURATION_SECONDS,
     timerId: null,
     results: null,
+    activeHistoryIdx: null,
     reviewFilter: "all",
     reviewCat: "all",
     promptedAllAnswered: false,
   },
 };
+
+let isApplyingRoute = false;
+let lastAppliedHash = "";
+
+function getCatIdByKategorie(kategorie) {
+  return state.learn.categories.find((c) => c.kategorie === kategorie)?.id || null;
+}
+
+function getKategorieByCatId(catId) {
+  return state.learn.categories.find((c) => c.id === catId)?.kategorie || null;
+}
+
+function updateDocumentTitle() {
+  const base = "Fischerprüfung Hessen";
+  if (state.activeView === "learn") {
+    const cat = state.learn.categories.find((c) => c.id === state.learn.activeCat);
+    document.title = cat ? `Lernen – ${cat.shortTitle} | ${base}` : `Lernen | ${base}`;
+    return;
+  }
+  if (state.activeView === "practice") {
+    const randomScreen = document.getElementById("randomPracticeScreen");
+    if (randomScreen && !randomScreen.classList.contains("hidden")) {
+      document.title = `Üben – Zufallsrunde | ${base}`;
+      return;
+    }
+    const catFilter = document.getElementById("catalogCategoryFilter")?.value;
+    const cat = state.learn.categories.find((c) => c.kategorie === catFilter);
+    document.title = cat ? `Üben – ${cat.shortTitle} | ${base}` : `Üben | ${base}`;
+    return;
+  }
+  if (state.exam.active) {
+    document.title = `Probeklausur – Aktiv | ${base}`;
+    return;
+  }
+  const resultsScreen = document.getElementById("examResultsScreen");
+  if (resultsScreen && !resultsScreen.classList.contains("hidden")) {
+    document.title = `Probeklausur – Auswertung | ${base}`;
+    return;
+  }
+  document.title = `Probeklausur | ${base}`;
+}
+
+function buildCurrentRouteHash() {
+  if (state.activeView === "learn") {
+    if (state.learn.activeCat && state.learn.activeCat !== "all") {
+      return `#/${VIEW_TO_SLUG.learn}/${state.learn.activeCat}`;
+    }
+    return `#/${VIEW_TO_SLUG.learn}`;
+  }
+  if (state.activeView === "practice") {
+    const randomScreen = document.getElementById("randomPracticeScreen");
+    if (randomScreen && !randomScreen.classList.contains("hidden")) {
+      return `#/${VIEW_TO_SLUG.practice}/runde`;
+    }
+    const catFilter = document.getElementById("catalogCategoryFilter")?.value;
+    const catId = catFilter && catFilter !== "all" ? getCatIdByKategorie(catFilter) : null;
+    return catId ? `#/${VIEW_TO_SLUG.practice}/${catId}` : `#/${VIEW_TO_SLUG.practice}`;
+  }
+  if (state.exam.active) {
+    return `#/${VIEW_TO_SLUG.exam}/aktiv`;
+  }
+  const resultsScreen = document.getElementById("examResultsScreen");
+  if (resultsScreen && !resultsScreen.classList.contains("hidden")) {
+    return state.exam.activeHistoryIdx !== null && state.exam.activeHistoryIdx !== undefined
+      ? `#/${VIEW_TO_SLUG.exam}/auswertung/${state.exam.activeHistoryIdx}`
+      : `#/${VIEW_TO_SLUG.exam}/auswertung`;
+  }
+  return `#/${VIEW_TO_SLUG.exam}`;
+}
+
+function pushRoute(hash, replace = false) {
+  if (isApplyingRoute || !hash) return;
+  const currentHash = window.location.hash || "";
+  if (currentHash.startsWith("#sync=") && !replace) return;
+
+  lastAppliedHash = hash;
+  updateDocumentTitle();
+  if (currentHash === hash) return;
+  if (replace) {
+    history.replaceState(null, "", hash);
+  } else {
+    history.pushState(null, "", hash);
+  }
+}
+
+function parseRouteHash(rawHash = window.location.hash || "") {
+  if (rawHash.startsWith("#sync=")) {
+    return { type: "sync" };
+  }
+  const cleaned = rawHash.replace(/^#\/?/, "").trim();
+  if (!cleaned) return null;
+  const parts = cleaned.split("/").filter(Boolean);
+  const view = SLUG_TO_VIEW[(parts[0] || "").toLowerCase()];
+  if (!view) return null;
+  return {
+    type: "route",
+    view,
+    sub1: parts[1] || null,
+    sub2: parts[2] || null,
+  };
+}
+
+function applyRouteFromHash({ replaceInvalid = false, scroll = true } = {}) {
+  const rawHash = window.location.hash || "";
+  if (rawHash.startsWith("#sync=")) {
+    checkIncomingSync();
+    return;
+  }
+
+  const parsed = parseRouteHash(rawHash);
+  if (!parsed) {
+    switchView(state.activeView, { force: true, scroll: false, updateHistory: false });
+    if (replaceInvalid || rawHash) {
+      pushRoute(buildCurrentRouteHash(), true);
+    }
+    return;
+  }
+
+  if (
+    state.exam.active &&
+    !(parsed.view === "exam" && parsed.sub1 === "aktiv") &&
+    !confirm("Eine Probeklausur läuft gerade (Timer läuft im Hintergrund weiter). Trotzdem den Bereich wechseln?")
+  ) {
+    lastAppliedHash = `#/${VIEW_TO_SLUG.exam}/aktiv`;
+    history.pushState(null, "", lastAppliedHash);
+    updateDocumentTitle();
+    return;
+  }
+
+  isApplyingRoute = true;
+  try {
+    if (parsed.view === "learn") {
+      switchView("learn", { force: true, scroll: false, updateHistory: false });
+      const validCat = parsed.sub1 && getKategorieByCatId(parsed.sub1) ? parsed.sub1 : null;
+      state.learn.activeCat = validCat || "all";
+      renderLearnCategoryPills();
+      renderLearnSidebar();
+      renderLearnContent();
+
+      const topicEl = validCat && parsed.sub2 ? document.getElementById(`topic-${parsed.sub2}`) : null;
+      if (topicEl) {
+        topicEl.open = true;
+        if (scroll) topicEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (validCat) {
+        if (scroll) scrollToLearnCategory(validCat);
+      } else if (scroll) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      if (replaceInvalid && ((parsed.sub1 && !validCat) || (parsed.sub2 && !topicEl))) {
+        history.replaceState(null, "", buildCurrentRouteHash());
+      }
+    } else if (parsed.view === "practice") {
+      switchView("practice", { force: true, scroll: false, updateHistory: false });
+      if (parsed.sub1 === "runde" && state.random.items.length > 0) {
+        document.getElementById("practiceHomeScreen").classList.add("hidden");
+        document.getElementById("randomPracticeScreen").classList.remove("hidden");
+        renderRandomQuestion();
+      } else {
+        document.getElementById("randomPracticeScreen").classList.add("hidden");
+        document.getElementById("practiceHomeScreen").classList.remove("hidden");
+        const kat = parsed.sub1 ? getKategorieByCatId(parsed.sub1) : null;
+        const filterEl = document.getElementById("catalogCategoryFilter");
+        if (filterEl) filterEl.value = kat || "all";
+
+        document
+          .querySelectorAll('#randomCategoryCheckboxes input[type="checkbox"]')
+          .forEach((cb) => {
+            cb.checked = kat ? cb.value === kat : true;
+          });
+        updateRandomPromptCounts();
+        renderCatalogResults(false);
+
+        if (replaceInvalid && parsed.sub1 && !kat) {
+          history.replaceState(null, "", `#/${VIEW_TO_SLUG.practice}`);
+        }
+      }
+      if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
+    } else if (parsed.view === "exam") {
+      switchView("exam", { force: true, scroll: false, updateHistory: false });
+      if (parsed.sub1 === "aktiv" && state.exam.active) {
+        document.getElementById("examStartScreen").classList.add("hidden");
+        document.getElementById("examResultsScreen").classList.add("hidden");
+        document.getElementById("examActiveScreen").classList.remove("hidden");
+      } else if (parsed.sub1 === "auswertung") {
+        const idx =
+          parsed.sub2 !== null && /^\d+$/.test(parsed.sub2) ? Number(parsed.sub2) : null;
+        if (idx !== null && state.progress.examHistory[idx]?.items?.length) {
+          openSavedExam(idx, { updateHistory: false });
+        } else if (state.exam.results) {
+          document.getElementById("examStartScreen").classList.add("hidden");
+          document.getElementById("examActiveScreen").classList.add("hidden");
+          renderExamResults();
+        } else {
+          document.getElementById("examActiveScreen").classList.add("hidden");
+          document.getElementById("examResultsScreen").classList.add("hidden");
+          document.getElementById("examStartScreen").classList.remove("hidden");
+          if (replaceInvalid) {
+            history.replaceState(null, "", `#/${VIEW_TO_SLUG.exam}`);
+          }
+        }
+      } else {
+        document.getElementById("examActiveScreen").classList.add("hidden");
+        document.getElementById("examResultsScreen").classList.add("hidden");
+        document.getElementById("examStartScreen").classList.remove("hidden");
+        if (replaceInvalid && parsed.sub1) {
+          history.replaceState(null, "", `#/${VIEW_TO_SLUG.exam}`);
+        }
+      }
+      if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  } finally {
+    isApplyingRoute = false;
+  }
+
+  lastAppliedHash = window.location.hash || buildCurrentRouteHash();
+  updateModeGuideVisibility();
+  updateDocumentTitle();
+}
+
+function handleRouteChange() {
+  const hash = window.location.hash || "";
+  if (hash.startsWith("#sync=")) {
+    checkIncomingSync();
+    return;
+  }
+  if (hash === lastAppliedHash) return;
+  applyRouteFromHash({ replaceInvalid: true, scroll: true });
+}
 
 function loadProgress() {
   try {
@@ -404,7 +644,7 @@ function renderExamHistory() {
   });
 }
 
-function openSavedExam(historyIdx) {
+function openSavedExam(historyIdx, { updateHistory = true } = {}) {
   const entry = state.progress.examHistory[historyIdx];
   if (!entry || !Array.isArray(entry.items)) return;
 
@@ -421,6 +661,7 @@ function openSavedExam(historyIdx) {
 
   state.exam.items = items;
   state.exam.answers = answers;
+  state.exam.activeHistoryIdx = historyIdx;
   state.exam.reviewFilter = "all";
   state.exam.reviewCat = "all";
   state.exam.results = {
@@ -436,6 +677,9 @@ function openSavedExam(historyIdx) {
   document.getElementById("examActiveScreen").classList.add("hidden");
   renderExamResults();
   updateModeGuideVisibility();
+  if (updateHistory) {
+    pushRoute(`#/${VIEW_TO_SLUG.exam}/auswertung/${historyIdx}`);
+  }
 }
 
 function startExam() {
@@ -456,6 +700,7 @@ function startExam() {
     remainingSeconds: EXAM_DURATION_SECONDS,
     timerId: null,
     results: null,
+    activeHistoryIdx: null,
     reviewFilter: "all",
     reviewCat: "all",
     promptedAllAnswered: false,
@@ -465,6 +710,7 @@ function startExam() {
   document.getElementById("examResultsScreen").classList.add("hidden");
   document.getElementById("examActiveScreen").classList.remove("hidden");
   updateModeGuideVisibility();
+  pushRoute(`#/${VIEW_TO_SLUG.exam}/aktiv`);
 
   updateTimerDisplay();
   state.exam.timerId = setInterval(() => {
@@ -629,10 +875,12 @@ function finishExam(autoSubmitted = false) {
       u: state.exam.answers[idx] ?? null,
     })),
   });
+  state.exam.activeHistoryIdx = 0;
   saveProgress();
   renderExamHistory();
   renderExamResults();
   updateModeGuideVisibility();
+  pushRoute(`#/${VIEW_TO_SLUG.exam}/auswertung/0`, true);
 }
 
 function renderExamResults() {
@@ -751,8 +999,10 @@ function initExamControls() {
   document.getElementById("backToStartFromResultsBtn").addEventListener("click", () => {
     document.getElementById("examResultsScreen").classList.add("hidden");
     document.getElementById("examStartScreen").classList.remove("hidden");
+    state.exam.activeHistoryIdx = null;
     updateRandomPromptCounts();
     updateModeGuideVisibility();
+    pushRoute(`#/${VIEW_TO_SLUG.exam}`);
   });
   document.getElementById("submitExamBtn").addEventListener("click", () => finishExam(false));
 
@@ -1045,7 +1295,13 @@ function renderSelectedCatalogQuestion() {
 
 function initCatalogSearch() {
   document.getElementById("catalogSearchInput").addEventListener("input", () => renderCatalogResults(true));
-  document.getElementById("catalogCategoryFilter").addEventListener("change", () => renderCatalogResults(true));
+  document.getElementById("catalogCategoryFilter").addEventListener("change", (e) => {
+    renderCatalogResults(true);
+    const catId = e.target.value !== "all" ? getCatIdByKategorie(e.target.value) : null;
+    if (state.activeView === "practice") {
+      pushRoute(catId ? `#/${VIEW_TO_SLUG.practice}/${catId}` : `#/${VIEW_TO_SLUG.practice}`);
+    }
+  });
   document.getElementById("catalogStatusFilter").addEventListener("change", () => renderCatalogResults(true));
   document.getElementById("catalogResultsList").addEventListener("scroll", () => {
     if (catalogScrollRaf) return;
@@ -1175,6 +1431,7 @@ function initRandomPractice() {
       document.getElementById("randomPracticeScreen").classList.remove("hidden");
       updateModeGuideVisibility();
       renderRandomQuestion();
+      pushRoute(`#/${VIEW_TO_SLUG.practice}/runde`);
     });
   });
 
@@ -1184,6 +1441,7 @@ function initRandomPractice() {
     updateModeGuideVisibility();
     updateRandomPromptCounts();
     renderCatalogResults(false);
+    pushRoute(buildCurrentRouteHash());
   });
 
   document.getElementById("randomNextBtn").addEventListener("click", () => {
@@ -1522,7 +1780,7 @@ function checkIncomingSync() {
 
   const finishSync = () => {
     banner.classList.add("hidden");
-    history.replaceState(null, "", window.location.pathname + window.location.search);
+    history.replaceState(null, "", buildCurrentRouteHash());
     syncQuestionStatusFromExamHistory();
     saveLearnDone();
     saveProgress();
@@ -1571,7 +1829,7 @@ function checkIncomingSync() {
 
   document.getElementById("syncCancelBtn").onclick = () => {
     banner.classList.add("hidden");
-    history.replaceState(null, "", window.location.pathname + window.location.search);
+    history.replaceState(null, "", buildCurrentRouteHash());
   };
 }
 
@@ -1699,7 +1957,7 @@ async function fetchLearnData() {
 }
 
 function switchView(viewName, options = {}) {
-  const { force = false, scroll = true } =
+  const { force = false, scroll = true, updateHistory = true } =
     typeof options === "boolean" ? { force: options } : options;
   if (!VALID_VIEWS.has(viewName)) return;
   if (!force && viewName === state.activeView) return;
@@ -1735,6 +1993,10 @@ function switchView(viewName, options = {}) {
   }
 
   updateModeGuideVisibility();
+  updateDocumentTitle();
+  if (updateHistory) {
+    pushRoute(buildCurrentRouteHash());
+  }
   if (scroll) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -1804,6 +2066,7 @@ function renderLearnCategoryPills() {
     renderLearnSidebar();
     renderLearnContent();
     scrollToLearnCategory(null);
+    pushRoute(`#/${VIEW_TO_SLUG.learn}`);
   });
   container.appendChild(allBtn);
 
@@ -1817,6 +2080,7 @@ function renderLearnCategoryPills() {
       renderLearnSidebar();
       renderLearnContent();
       scrollToLearnCategory(cat.id);
+      pushRoute(`#/${VIEW_TO_SLUG.learn}/${cat.id}`);
     });
     container.appendChild(btn);
   });
@@ -1856,6 +2120,11 @@ function renderLearnSidebar() {
       renderLearnSidebar();
       renderLearnContent();
       scrollToLearnCategory(state.learn.activeCat !== "all" ? cat.id : null);
+      pushRoute(
+        state.learn.activeCat === "all"
+          ? `#/${VIEW_TO_SLUG.learn}`
+          : `#/${VIEW_TO_SLUG.learn}/${cat.id}`
+      );
     });
     group.appendChild(catBtn);
 
@@ -1879,6 +2148,7 @@ function renderLearnSidebar() {
           target.open = true;
           target.scrollIntoView({ behavior: "smooth", block: "start" });
         }
+        pushRoute(`#/${VIEW_TO_SLUG.learn}/${cat.id}/${topic.id}`);
       });
       group.appendChild(tBtn);
     });
@@ -1888,10 +2158,13 @@ function renderLearnSidebar() {
 }
 
 function practiceCategoryFromLearn(kategorie) {
-  switchView("practice", { scroll: false });
+  const catId = getCatIdByKategorie(kategorie);
+  switchView("practice", { scroll: false, updateHistory: false });
 
   document.getElementById("randomPracticeScreen").classList.add("hidden");
   document.getElementById("practiceHomeScreen").classList.remove("hidden");
+  const filterEl = document.getElementById("catalogCategoryFilter");
+  if (filterEl) filterEl.value = kategorie;
   updateModeGuideVisibility();
 
   document
@@ -1900,6 +2173,8 @@ function practiceCategoryFromLearn(kategorie) {
       cb.checked = cb.value === kategorie;
     });
   updateRandomPromptCounts();
+  renderCatalogResults(false);
+  pushRoute(catId ? `#/${VIEW_TO_SLUG.practice}/${catId}` : `#/${VIEW_TO_SLUG.practice}`);
   document.getElementById("randomSetupCard")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -2189,9 +2464,18 @@ async function init() {
   renderLearnSidebar();
   renderLearnContent();
   updateModeGuideMeta();
-  switchView(state.activeView, { force: true, scroll: false });
-  checkIncomingSync();
-  window.addEventListener("hashchange", checkIncomingSync);
+  const initialHash = window.location.hash || "";
+  if (initialHash.startsWith("#sync=")) {
+    switchView(state.activeView, { force: true, scroll: false, updateHistory: false });
+    checkIncomingSync();
+  } else if (initialHash.startsWith("#/")) {
+    applyRouteFromHash({ replaceInvalid: true, scroll: false });
+  } else {
+    switchView(state.activeView, { force: true, scroll: false, updateHistory: false });
+    pushRoute(buildCurrentRouteHash(), true);
+  }
+  window.addEventListener("popstate", handleRouteChange);
+  window.addEventListener("hashchange", handleRouteChange);
   window.addEventListener("storage", (e) => {
     if (e.key === STORAGE_KEY || e.key === LEGACY_STORAGE_KEY) {
       state.progress = loadProgress();
