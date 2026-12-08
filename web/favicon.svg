@@ -6,10 +6,10 @@
     </linearGradient>
   </defs>
   <rect width="64" height="64" rx="17" fill="url(#brand)"/>
-  <ellipse cx="31.7" cy="32" rx="15.5" ry="12" fill="#fff"/>
-  <path d="M18.25 31.25 9.69 20.62v22.76Z" fill="#fff"/>
-  <path d="M32.5 21.87 38.12 15.62v10.94ZM32.5 40.62l5.62 6.25V36Z" fill="#fff"/>
-  <circle cx="42.18" cy="27.19" r="1.56" fill="#062824"/>
-  <path d="M46.7 31.1c2.4-1.05 4.8-.55 6.25.95-1.45 1.5-3.85 2-6.25.95" fill="#062824"/>
-  <path d="M36.25 20.94c-5.62 3.12-10.94 13.12-2.5 21.25" fill="none" stroke="#062824" stroke-width="1"/>
+  <path d="m17 32-9-8v16z" fill="#fff"/>
+  <path d="m27 25 5-7 6 7m-8 14 5 7 6-9" fill="#fff"/>
+  <path d="M14 32c6-8 18-10 28-6 5 2 9 3 12 6-3 3-7 4-12 6-10 4-22 2-28-6Z" fill="#fff"/>
+  <path d="M38 27c-3 2-3 8 0 10" fill="none" stroke="#062824" stroke-linecap="round" stroke-width="1.2"/>
+  <circle cx="45" cy="29.5" r="1.4" fill="#062824"/>
+  <path d="M51.5 32h1.8" fill="none" stroke="#062824" stroke-linecap="round" stroke-width="1"/>
 </svg>
