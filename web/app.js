@@ -12,6 +12,7 @@ const LEGACY_LEARN_DONE_KEY = "fischerpruefung_hessen_learn_done_v1";
 const LEGACY_VIEW_KEY = "fischerpruefung_hessen_view_v1";
 
 const VALID_VIEWS = new Set(["learn", "practice", "exam"]);
+const VALID_CATALOG_STATUS_FILTERS = new Set(["all", "correct", "wrong", "unanswered"]);
 const VIEW_TO_SLUG = { learn: "lernen", practice: "ueben", exam: "probeklausur" };
 const SLUG_TO_VIEW = {
   lernen: "learn",
@@ -490,7 +491,11 @@ function buildCurrentRouteHash() {
     }
     const catFilter = document.getElementById("catalogCategoryFilter")?.value;
     const catId = catFilter && catFilter !== "all" ? getCatIdByKategorie(catFilter) : null;
-    return catId ? `${prefix}/${VIEW_TO_SLUG.practice}/${catId}` : `${prefix}/${VIEW_TO_SLUG.practice}`;
+    const statusFilter = document.getElementById("catalogStatusFilter")?.value || "all";
+    const route = catId
+      ? `${prefix}/${VIEW_TO_SLUG.practice}/${catId}`
+      : `${prefix}/${VIEW_TO_SLUG.practice}`;
+    return statusFilter === "all" ? route : `${route}?status=${encodeURIComponent(statusFilter)}`;
   }
   if (state.exam.active) {
     return `${prefix}/${VIEW_TO_SLUG.exam}/aktiv`;
@@ -525,8 +530,10 @@ function parseRouteHash(rawHash = window.location.hash || "") {
   }
   const cleaned = rawHash.replace(/^#\/?/, "").trim();
   if (!cleaned) return null;
-  const parts = cleaned.split("/").filter(Boolean);
+  const [routePath, query = ""] = cleaned.split("?", 2);
+  const parts = routePath.split("/").filter(Boolean);
   if (parts.length === 0) return null;
+  const statusFilter = new URLSearchParams(query).get("status")?.toLowerCase() || null;
 
   const firstLower = parts[0].toLowerCase();
   if (state.stateMap.has(firstLower)) {
@@ -537,6 +544,7 @@ function parseRouteHash(rawHash = window.location.hash || "") {
       view,
       sub1: parts[2] || null,
       sub2: parts[3] || null,
+      statusFilter,
       hadStatePrefix: true,
     };
   }
@@ -549,6 +557,7 @@ function parseRouteHash(rawHash = window.location.hash || "") {
       view: legacyView,
       sub1: parts[1] || null,
       sub2: parts[2] || null,
+      statusFilter,
       hadStatePrefix: false,
     };
   }
@@ -649,7 +658,8 @@ async function applyRouteFromHash({ replaceInvalid = false, scroll = true } = {}
       }
     } else if (targetView === "practice") {
       switchView("practice", { force: true, scroll: false, updateHistory: false });
-      if (parsed.sub1 === "runde" && state.random.items.length > 0) {
+      const isRandomRound = parsed.sub1 === "runde" && state.random.items.length > 0;
+      if (isRandomRound) {
         document.getElementById("practiceHomeScreen").classList.add("hidden");
         document.getElementById("randomPracticeScreen").classList.remove("hidden");
         renderRandomQuestion();
@@ -658,7 +668,12 @@ async function applyRouteFromHash({ replaceInvalid = false, scroll = true } = {}
         document.getElementById("practiceHomeScreen").classList.remove("hidden");
         const kat = parsed.sub1 ? getKategorieByCatId(parsed.sub1) : null;
         const filterEl = document.getElementById("catalogCategoryFilter");
+        const statusFilterEl = document.getElementById("catalogStatusFilter");
         if (filterEl) filterEl.value = kat || "all";
+        const statusFilter = VALID_CATALOG_STATUS_FILTERS.has(parsed.statusFilter)
+          ? parsed.statusFilter
+          : "all";
+        if (statusFilterEl) statusFilterEl.value = statusFilter;
 
         document
           .querySelectorAll('#randomCategoryCheckboxes input[type="checkbox"]')
@@ -668,11 +683,24 @@ async function applyRouteFromHash({ replaceInvalid = false, scroll = true } = {}
         updateRandomPromptCounts();
         renderCatalogResults(false);
 
-        if (replaceInvalid && parsed.sub1 && !kat) {
-          history.replaceState(null, "", `#/${targetSlug}/${VIEW_TO_SLUG.practice}`);
+        if (
+          replaceInvalid &&
+          ((parsed.sub1 && !kat) ||
+            (parsed.statusFilter && !VALID_CATALOG_STATUS_FILTERS.has(parsed.statusFilter)))
+        ) {
+          history.replaceState(null, "", buildCurrentRouteHash());
         }
       }
-      if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
+      if (scroll) {
+        const target = isRandomRound
+          ? document.getElementById("randomPracticeScreen")
+          : null;
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
     } else if (targetView === "exam") {
       switchView("exam", { force: true, scroll: false, updateHistory: false });
       if (parsed.sub1 === "aktiv" && state.exam.active) {
@@ -777,10 +805,9 @@ function resetStateWorkspace(newSlug) {
     promptedAllAnswered: false,
   };
 
-  selectedCatalogQuestion = null;
-  catalogAnsweredKey = null;
   catalogMatches = [];
-  catalogVirtualSpacer = null;
+  catalogAnswers.clear();
+  catalogImageObserver?.disconnect();
 
   const catalogCatEl = document.getElementById("catalogCategoryFilter");
   if (catalogCatEl) catalogCatEl.innerHTML = '<option value="all">Alle Sachgebiete</option>';
@@ -795,11 +822,6 @@ function resetStateWorkspace(newSlug) {
   if (learnSearchEl) learnSearchEl.value = "";
   const randomIncludeImagesEl = document.getElementById("randomIncludeImages");
   if (randomIncludeImagesEl) randomIncludeImagesEl.checked = false;
-  const selectedBox = document.getElementById("catalogSelectedQuestion");
-  if (selectedBox) {
-    selectedBox.classList.add("hidden");
-    selectedBox.innerHTML = "";
-  }
   const resultsList = document.getElementById("catalogResultsList");
   if (resultsList) resultsList.innerHTML = "";
   const learnContainer = document.getElementById("learnSectionsContainer");
@@ -1662,15 +1684,7 @@ function syncAllProgressViews() {
   updateModeGuideMeta();
 
   if (state.activeView === "practice" && state.questions.length > 0) {
-    const statusFilterEl = document.getElementById("catalogStatusFilter");
-    if ((statusFilterEl && statusFilterEl.value !== "all") || !catalogVirtualSpacer) {
-      renderCatalogResults(false);
-    } else {
-      renderCatalogVirtualWindow();
-    }
-    if (selectedCatalogQuestion) {
-      renderSelectedCatalogQuestion();
-    }
+    renderCatalogResults(false);
   }
 }
 
@@ -2386,113 +2400,10 @@ function initExamControls() {
   });
 }
 
-/* ---------------- Searchable Question Catalog (Virtual List) ---------------- */
-let selectedCatalogQuestion = null;
-let catalogAnsweredKey = null;
+/* ---------------- Searchable Question Catalog ---------------- */
 let catalogMatches = [];
-let catalogRowHeights = [];
-let catalogOffsets = [0];
-let catalogVirtualSpacer = null;
-let catalogScrollRaf = null;
-const CATALOG_ROW_GAP = 8;
-const CATALOG_OVERSCAN = 6;
-
-function recomputeCatalogOffsets() {
-  catalogOffsets = new Array(catalogMatches.length + 1);
-  catalogOffsets[0] = 0;
-  for (let i = 0; i < catalogMatches.length; i++) {
-    catalogOffsets[i + 1] = catalogOffsets[i] + catalogRowHeights[i] + CATALOG_ROW_GAP;
-  }
-}
-
-function renderCatalogVirtualWindow() {
-  const listEl = document.getElementById("catalogResultsList");
-  if (!listEl || !catalogVirtualSpacer || catalogMatches.length === 0) return;
-
-  const scrollTop = listEl.scrollTop;
-  const viewHeight = listEl.clientHeight || 440;
-  const total = catalogMatches.length;
-
-  let startIdx = 0;
-  while (startIdx < total && catalogOffsets[startIdx + 1] < scrollTop) {
-    startIdx++;
-  }
-  let endIdx = startIdx;
-  while (endIdx < total && catalogOffsets[endIdx] <= scrollTop + viewHeight) {
-    endIdx++;
-  }
-
-  startIdx = Math.max(0, startIdx - CATALOG_OVERSCAN);
-  endIdx = Math.min(total - 1, endIdx + CATALOG_OVERSCAN);
-
-  catalogVirtualSpacer.innerHTML = "";
-  const rendered = [];
-
-  for (let i = startIdx; i <= endIdx; i++) {
-    const q = catalogMatches[i];
-    const btn = document.createElement("button");
-    btn.className = "catalog-result-item";
-    btn.style.top = `${catalogOffsets[i]}px`;
-    if (
-      selectedCatalogQuestion &&
-      selectedCatalogQuestion.kategorie === q.kategorie &&
-      String(selectedCatalogQuestion.nummer) === String(q.nummer)
-    ) {
-      btn.classList.add("active");
-    }
-    const status = state.progress.questionStatus[questionUid(q)];
-    const statusBadge =
-      status === "correct"
-        ? `<span class="badge badge-success">Richtig</span>`
-        : status === "wrong"
-        ? `<span class="badge badge-danger">Falsch</span>`
-        : "";
-    const aiBadge = isAiQuestion(q) ? `<span class="badge badge-warning">KI-Vorschlag</span>` : "";
-    const bildBadge = isOriginalImageQuestion(q)
-      ? `<span class="badge badge-bildfrage">Bildfrage</span>`
-      : "";
-    btn.innerHTML = `
-      <span class="catalog-result-title">${escapeHtml(q.nummer)}. ${escapeHtml(q.frage)}</span>
-      <span class="catalog-result-cat catalog-result-badges">${statusBadge}${aiBadge}${bildBadge}<span>${escapeHtml(
-        q.kategorie
-      )}</span></span>
-    `;
-    btn.addEventListener("click", () => {
-      selectedCatalogQuestion = q;
-      if (isOriginalImageQuestion(q) && q.richtige_antwort) {
-        catalogAnsweredKey = q.richtige_antwort;
-        if (state.progress.questionStatus[questionUid(q)] !== "correct") {
-          state.progress.questionStatus[questionUid(q)] = "correct";
-          saveProgress();
-        }
-      } else {
-        catalogAnsweredKey = null;
-      }
-      renderSelectedCatalogQuestion();
-      renderCatalogVirtualWindow();
-    });
-    catalogVirtualSpacer.appendChild(btn);
-    rendered.push({ i, btn });
-  }
-
-  let heightsChanged = false;
-  rendered.forEach(({ i, btn }) => {
-    const h = btn.offsetHeight;
-    if (h > 0 && Math.abs(h - catalogRowHeights[i]) > 0.5) {
-      catalogRowHeights[i] = h;
-      heightsChanged = true;
-    }
-  });
-
-  if (heightsChanged) {
-    recomputeCatalogOffsets();
-    const totalHeight = Math.max(0, catalogOffsets[total] - CATALOG_ROW_GAP);
-    catalogVirtualSpacer.style.height = `${totalHeight}px`;
-    rendered.forEach(({ i, btn }) => {
-      btn.style.top = `${catalogOffsets[i]}px`;
-    });
-  }
-}
+const catalogAnswers = new Map();
+let catalogImageObserver = null;
 
 function renderCatalogResults(resetScroll = true) {
   const queryEl = document.getElementById("catalogSearchInput");
@@ -2505,6 +2416,7 @@ function renderCatalogResults(resetScroll = true) {
   const query = queryEl.value.trim().toLowerCase();
   const cat = catEl.value;
   const statusFilter = statusEl.value;
+  catalogImageObserver?.disconnect();
 
   catalogMatches = state.questions.filter((q) => {
     if (cat !== "all" && q.kategorie !== cat) return false;
@@ -2523,100 +2435,92 @@ function renderCatalogResults(resetScroll = true) {
   countEl.textContent = `${catalogMatches.length} Treffer`;
 
   if (catalogMatches.length === 0) {
-    catalogVirtualSpacer = null;
     listEl.innerHTML = `<p class="muted">Keine passenden Fragen gefunden.</p>`;
+    if (resetScroll) listEl.scrollIntoView({ behavior: "smooth", block: "start" });
     return;
   }
-
-  const estHeight = window.innerWidth <= 768 ? 78 : 54;
-  catalogRowHeights = new Array(catalogMatches.length).fill(estHeight);
-  recomputeCatalogOffsets();
 
   listEl.innerHTML = "";
-  catalogVirtualSpacer = document.createElement("div");
-  catalogVirtualSpacer.className = "catalog-virtual-spacer";
-  const totalHeight = Math.max(0, catalogOffsets[catalogMatches.length] - CATALOG_ROW_GAP);
-  catalogVirtualSpacer.style.height = `${totalHeight}px`;
-  listEl.appendChild(catalogVirtualSpacer);
-
-  if (resetScroll) listEl.scrollTop = 0;
-  renderCatalogVirtualWindow();
+  catalogMatches.forEach((q) => {
+    const card = renderCatalogQuestionCard(q);
+    listEl.appendChild(card);
+    if (isOriginalImageQuestion(q) && catalogImageObserver) {
+      catalogImageObserver.observe(card);
+    }
+  });
+  if (resetScroll) listEl.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-function renderSelectedCatalogQuestion() {
-  const box = document.getElementById("catalogSelectedQuestion");
-  if (!box) return;
-  const q = selectedCatalogQuestion;
-  if (!q) {
-    box.classList.add("hidden");
-    box.innerHTML = "";
-    return;
-  }
-
-  box.classList.remove("hidden");
+function renderCatalogQuestionCard(q, card = document.createElement("article")) {
+  const uid = questionUid(q);
+  const answerKey = catalogAnswers.get(uid) ?? null;
   const hasAnswer = Boolean(q.richtige_antwort);
   const isImg = isOriginalImageQuestion(q);
-  if (isImg && hasAnswer && catalogAnsweredKey !== q.richtige_antwort) {
-    catalogAnsweredKey = q.richtige_antwort;
-    if (state.progress.questionStatus[questionUid(q)] !== "correct") {
-      state.progress.questionStatus[questionUid(q)] = "correct";
-      saveProgress();
-    }
-  }
-  const answered = catalogAnsweredKey !== null;
-  const isRevealed = catalogAnsweredKey === "__revealed__";
-  const isOk = hasAnswer && catalogAnsweredKey === q.richtige_antwort;
+  const isRevealed = answerKey === "__revealed__";
+  const answered = answerKey !== null;
+  const isOk = hasAnswer && answerKey === q.richtige_antwort;
+  const status = state.progress.questionStatus[uid];
+  const statusBadge =
+    status === "correct"
+      ? '<span class="badge badge-success">Richtig beantwortet</span>'
+      : status === "wrong"
+      ? '<span class="badge badge-danger">Falsch beantwortet</span>'
+      : "";
+  const aiTag = isAiQuestion(q) ? ` <span class="badge badge-warning">KI-Vorschlag</span>` : "";
   const badges = renderQuestionBadgesHtml(q);
 
-  box.innerHTML = `
-    <div class="catalog-selected-head">
+  card.className = "card catalog-question-card";
+  card.id = `catalog-question-${state.questions.indexOf(q)}`;
+  card.dataset.catalogImage = String(isImg && hasAnswer);
+  card.innerHTML = `
+    <div class="catalog-question-head">
       <div class="question-meta-badges">
         <span class="badge badge-accent">${escapeHtml(q.kategorie)} · Nr. ${escapeHtml(q.nummer)}</span>
-        ${badges}
+        ${statusBadge}${badges}
       </div>
-      <div>
-        ${hasAnswer && !isImg ? '<button class="btn btn-ghost small" id="catalogShowAnswerBtn">Lösung anzeigen</button>' : ""}
-        <button class="btn btn-ghost small" id="catalogCloseBtn">✕ Schließen</button>
+      <div class="catalog-question-actions">
+        ${hasAnswer && !isImg ? '<button class="btn btn-ghost small" data-catalog-reveal>Lösung anzeigen</button>' : ""}
       </div>
     </div>
-    <div class="question-text">${escapeHtml(q.nummer)}. ${escapeHtml(q.frage)}</div>
+    <h2 class="question-text">${escapeHtml(q.nummer)}. ${escapeHtml(q.frage)}</h2>
     ${isImg ? `<div class="image-copyright-notice">${renderImageCopyrightNoticeHtml(q)}</div>` : ""}
-    <div class="options-list" id="catalogOptionsList"></div>
-    <div id="catalogFeedbackSlot"></div>
+    <div class="options-list"></div>
+    <div data-catalog-feedback></div>
   `;
 
-  const optContainer = document.getElementById("catalogOptionsList");
+  const options = card.querySelector(".options-list");
   Object.entries(q.antwortmoeglichkeiten).forEach(([key, text]) => {
-    const btn = document.createElement("button");
-    btn.className = "option-btn";
-    btn.disabled = answered || !hasAnswer;
+    const button = document.createElement("button");
+    button.className = "option-btn";
+    button.disabled = answered || !hasAnswer || isImg;
     if (answered && hasAnswer) {
-      if (key === q.richtige_antwort) btn.classList.add("correct");
-      else if (key === catalogAnsweredKey) btn.classList.add("wrong");
+      if (key === q.richtige_antwort) button.classList.add("correct");
+      else if (key === answerKey) button.classList.add("wrong");
     }
-    btn.innerHTML = `<span class="option-key">${escapeHtml(optionNum(key))}</span><span>${escapeHtml(text)}</span>`;
-    btn.addEventListener("click", () => {
-      if (!hasAnswer) return;
-      catalogAnsweredKey = key;
-      state.progress.questionStatus[questionUid(q)] =
-        key === q.richtige_antwort ? "correct" : "wrong";
+    button.innerHTML = `<span class="option-key">${escapeHtml(optionNum(key))}</span><span>${escapeHtml(text)}</span>`;
+    button.addEventListener("click", () => {
+      catalogAnswers.set(uid, key);
+      state.progress.questionStatus[uid] = key === q.richtige_antwort ? "correct" : "wrong";
       saveProgress();
-      renderSelectedCatalogQuestion();
       if (document.getElementById("catalogStatusFilter").value === "all") {
-        renderCatalogVirtualWindow();
+        renderCatalogQuestionCard(q, card);
       } else {
         renderCatalogResults(false);
       }
+      updateCatalogStat();
+      updateRandomPromptCounts();
+      syncLearnProgressUi();
+      updateModeGuideMeta();
     });
-    optContainer.appendChild(btn);
+    options.appendChild(button);
   });
 
+  const feedback = card.querySelector("[data-catalog-feedback]");
   if (!hasAnswer) {
-    document.getElementById("catalogFeedbackSlot").innerHTML = q.erklaerung
+    feedback.innerHTML = q.erklaerung
       ? `<div class="quiz-feedback"><div><strong>Hinweis:</strong> ${escapeHtml(q.erklaerung)}</div></div>`
       : "";
   } else if (answered) {
-    const aiTag = isAiQuestion(q) ? ` <span class="badge badge-warning">KI-Vorschlag</span>` : "";
     const statusText = isImg
       ? `Richtige Antwort (direkt ausgewählt, da das Originalbild urheberrechtlich geschützt ist): <strong>${escapeHtml(
           optionNum(q.richtige_antwort)
@@ -2630,7 +2534,7 @@ function renderSelectedCatalogQuestion() {
       : `Leider falsch. Richtig ist <strong>${escapeHtml(
           optionNum(q.richtige_antwort)
         )})</strong> ${escapeHtml(q.richtige_antwort_text)}${aiTag}`;
-    document.getElementById("catalogFeedbackSlot").innerHTML = `
+    feedback.innerHTML = `
       <div class="quiz-feedback ${isOk || isRevealed ? "ok" : "err"}">
         <div>${statusText}</div>
         ${
@@ -2642,54 +2546,53 @@ function renderSelectedCatalogQuestion() {
     `;
   }
 
-  document.getElementById("catalogShowAnswerBtn")?.addEventListener("click", () => {
-    catalogAnsweredKey = "__revealed__";
-    renderSelectedCatalogQuestion();
+  card.querySelector("[data-catalog-reveal]")?.addEventListener("click", () => {
+    catalogAnswers.set(uid, "__revealed__");
+    renderCatalogQuestionCard(q, card);
   });
-
-  document.getElementById("catalogCloseBtn").addEventListener("click", () => {
-    selectedCatalogQuestion = null;
-    catalogAnsweredKey = null;
-    renderSelectedCatalogQuestion();
-    renderCatalogResults(false);
-  });
+  return card;
 }
 
 function initCatalogSearch() {
   document.getElementById("catalogSearchInput").addEventListener("input", () => renderCatalogResults(true));
-  document.getElementById("catalogCategoryFilter").addEventListener("change", (e) => {
+  document.getElementById("catalogCategoryFilter").addEventListener("change", () => {
     renderCatalogResults(true);
-    const catId = e.target.value !== "all" ? getCatIdByKategorie(e.target.value) : null;
     if (state.activeView === "practice") {
-      pushRoute(
-        catId
-          ? `#/${state.bundesland}/${VIEW_TO_SLUG.practice}/${catId}`
-          : `#/${state.bundesland}/${VIEW_TO_SLUG.practice}`
-      );
+      pushRoute(buildCurrentRouteHash());
     }
   });
-  document.getElementById("catalogStatusFilter").addEventListener("change", () => renderCatalogResults(true));
-  document.getElementById("catalogResultsList").addEventListener("scroll", () => {
-    if (catalogScrollRaf) return;
-    catalogScrollRaf = requestAnimationFrame(() => {
-      catalogScrollRaf = null;
-      renderCatalogVirtualWindow();
-    });
+  document.getElementById("catalogStatusFilter").addEventListener("change", () => {
+    renderCatalogResults(true);
+    if (state.activeView === "practice") {
+      pushRoute(buildCurrentRouteHash());
+    }
   });
+  if ("IntersectionObserver" in window) {
+    catalogImageObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        catalogImageObserver.unobserve(entry.target);
+        const questionIndex = Number(entry.target.id.replace("catalog-question-", ""));
+        const q = state.questions[questionIndex];
+        if (!q || !q.richtige_antwort) return;
 
-  let resizeTimer = null;
-  window.addEventListener("resize", () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      if (!catalogVirtualSpacer || catalogMatches.length === 0) return;
-      const estHeight = window.innerWidth <= 768 ? 78 : 54;
-      catalogRowHeights = new Array(catalogMatches.length).fill(estHeight);
-      recomputeCatalogOffsets();
-      const totalHeight = Math.max(0, catalogOffsets[catalogMatches.length] - CATALOG_ROW_GAP);
-      catalogVirtualSpacer.style.height = `${totalHeight}px`;
-      renderCatalogVirtualWindow();
-    }, 100);
-  });
+        const uid = questionUid(q);
+        if (!catalogAnswers.has(uid)) {
+          catalogAnswers.set(uid, q.richtige_antwort);
+          state.progress.questionStatus[uid] = "correct";
+          saveProgress();
+          renderCatalogQuestionCard(q, entry.target);
+          updateCatalogStat();
+          updateRandomPromptCounts();
+          syncLearnProgressUi();
+          updateModeGuideMeta();
+          if (document.getElementById("catalogStatusFilter").value !== "all") {
+            renderCatalogResults(false);
+          }
+        }
+      });
+    });
+  }
 }
 
 /* ---------------- Random Practice ---------------- */
@@ -2715,6 +2618,8 @@ function getRandomEligibleQuestions(selectedCats) {
   );
 }
 
+let selectedRandomMode = "all";
+
 function updateRandomPromptCounts() {
   const allCheckboxes = [
     ...document.querySelectorAll('#randomCategoryCheckboxes input[type="checkbox"]'),
@@ -2737,10 +2642,12 @@ function updateRandomPromptCounts() {
   const imgCb = document.getElementById("randomIncludeImages");
   const imgLabel = document.getElementById("randomIncludeImagesLabel");
   const imgText = document.getElementById("randomIncludeImagesText");
+  const imgOptions = imgLabel?.closest(".random-extra-options");
   if (imgCb) {
     imgCb.disabled = totalImgCount === 0;
     if (totalImgCount === 0) imgCb.checked = false;
   }
+  imgOptions?.classList.toggle("hidden", totalImgCount === 0);
   if (imgLabel) imgLabel.classList.toggle("is-disabled", totalImgCount === 0);
   if (imgText) {
     imgText.textContent =
@@ -2759,9 +2666,27 @@ function updateRandomPromptCounts() {
   const uBtn = document.getElementById("randomModeUnanswered");
   const wBtn = document.getElementById("randomModeWrong");
   const aBtn = document.getElementById("randomModeAll");
-  if (uBtn) uBtn.textContent = `Nur offene Fragen (${unansweredCount})`;
-  if (wBtn) wBtn.textContent = `Nur falsch beantwortete (${wrongCount})`;
-  if (aBtn) aBtn.textContent = `Alle Fragen (${catPool.length})`;
+  const modeCounts = {
+    unanswered: unansweredCount,
+    wrong: wrongCount,
+    all: catPool.length,
+  };
+  [uBtn, wBtn, aBtn].forEach((button) => {
+    if (!button) return;
+    const mode = button.dataset.randomMode;
+    button.classList.toggle("active", mode === selectedRandomMode);
+    button.setAttribute("aria-pressed", String(mode === selectedRandomMode));
+    const count = button.querySelector(".random-pool-count");
+    if (count) count.textContent = String(modeCounts[mode] ?? 0);
+  });
+
+  const summaryEl = document.getElementById("randomCategorySummary");
+  if (summaryEl) {
+    summaryEl.textContent =
+      allCheckboxes.length === 0
+        ? "Keine Sachgebiete verfügbar"
+        : `${selectedCats.size} von ${allCheckboxes.length} Sachgebieten ausgewählt`;
+  }
 
   const toggleAllBtn = document.getElementById("randomToggleAllCatsBtn");
   if (toggleAllBtn && allCheckboxes.length > 0) {
@@ -2770,15 +2695,27 @@ function updateRandomPromptCounts() {
   }
 
   const msgEl = document.getElementById("randomPromptMsg");
-  if (msgEl && selectedCats.size > 0) {
-    if (catPool.length === 0 && selectedImgCount > 0 && !includeImages) {
-      msgEl.textContent =
-        "Die gewählten Sachgebiete enthalten nur Bildfragen – aktiviere bei Bedarf „Bildfragen einbeziehen“.";
-      msgEl.style.color = "var(--warning)";
-    } else {
-      msgEl.textContent = "Wähle den gewünschten Fragen-Pool aus:";
-      msgEl.style.color = "";
-    }
+  if (!msgEl) return;
+  const selectedPoolCount = modeCounts[selectedRandomMode] ?? 0;
+  if (selectedCats.size === 0) {
+    msgEl.textContent = "Wähle mindestens ein Sachgebiet aus.";
+    msgEl.style.color = "var(--warning)";
+  } else if (catPool.length === 0 && selectedImgCount > 0 && !includeImages) {
+    msgEl.textContent =
+      "Die Auswahl enthält Bildfragen. Aktiviere „Bildfragen einbeziehen“, um sie zu trainieren.";
+    msgEl.style.color = "var(--warning)";
+  } else if (selectedPoolCount === 0 && selectedRandomMode === "wrong") {
+    msgEl.textContent = "In diesem Pool gibt es keine falsch beantworteten Fragen.";
+    msgEl.style.color = "var(--warning)";
+  } else if (selectedPoolCount === 0 && selectedRandomMode === "unanswered") {
+    msgEl.textContent = "Alle passenden Fragen wurden bereits beantwortet.";
+    msgEl.style.color = "var(--warning)";
+  } else if (selectedPoolCount === 0) {
+    msgEl.textContent = "In diesen Sachgebieten sind keine passenden Fragen verfügbar.";
+    msgEl.style.color = "var(--warning)";
+  } else {
+    msgEl.textContent = `${selectedPoolCount} Fragen sind für die Runde bereit.`;
+    msgEl.style.color = "";
   }
 }
 
@@ -2788,17 +2725,76 @@ function renderRandomCategoryCheckboxes() {
   container.innerHTML = "";
   state.categories.forEach((cat) => {
     const label = document.createElement("label");
-    label.className = "random-cat-chip";
+    label.className = "random-cat-chip selected";
     label.innerHTML = `<input type="checkbox" value="${escapeHtml(cat)}" checked /><span>${escapeHtml(
       cat
     )}</span>`;
-    label.querySelector("input").addEventListener("change", updateRandomPromptCounts);
+    const checkbox = label.querySelector("input");
+    checkbox.addEventListener("change", () => {
+      label.classList.toggle("selected", checkbox.checked);
+      updateRandomPromptCounts();
+    });
     container.appendChild(label);
   });
 }
 
-function initRandomPractice() {
+function startRandomPractice(mode) {
   const msgEl = document.getElementById("randomPromptMsg");
+  const selectedCats = new Set(getSelectedRandomCategories());
+  if (selectedCats.size === 0) {
+    msgEl.textContent = "Bitte wähle mindestens ein Sachgebiet aus.";
+    msgEl.style.color = "var(--warning)";
+    return;
+  }
+
+  const basePool = getRandomEligibleQuestions(selectedCats);
+  let pool = basePool;
+  if (mode === "unanswered") {
+    pool = pool.filter((q) => !state.progress.questionStatus[questionUid(q)]);
+  } else if (mode === "wrong") {
+    pool = pool.filter((q) => state.progress.questionStatus[questionUid(q)] === "wrong");
+  }
+
+  if (pool.length === 0) {
+    const selectedImageCount = state.questions.filter(
+      (q) =>
+        selectedCats.has(q.kategorie) &&
+        Boolean(q.richtige_antwort) &&
+        !isBildfrageOhneAbbildung(q) &&
+        isOriginalImageQuestion(q)
+    ).length;
+    if (basePool.length === 0 && !shouldIncludeRandomImages() && selectedImageCount > 0) {
+      msgEl.textContent =
+        "Die Auswahl enthält Bildfragen. Aktiviere „Bildfragen einbeziehen“, um sie zu trainieren.";
+    } else if (mode === "wrong") {
+      msgEl.textContent = "In diesem Pool gibt es keine falsch beantworteten Fragen.";
+    } else if (mode === "unanswered") {
+      msgEl.textContent = "Alle passenden Fragen wurden bereits beantwortet.";
+    } else {
+      msgEl.textContent = "In diesen Sachgebieten sind keine passenden Fragen verfügbar.";
+    }
+    msgEl.style.color = "var(--warning)";
+    return;
+  }
+
+  state.random = {
+    items: shuffle(pool),
+    pos: 0,
+    score: 0,
+    answered: false,
+    selectedKey: null,
+  };
+  document.getElementById("practiceHomeScreen").classList.add("hidden");
+  document.getElementById("randomPracticeScreen").classList.remove("hidden");
+  updateModeGuideVisibility();
+  renderRandomQuestion();
+  pushRoute(`#/${state.bundesland}/${VIEW_TO_SLUG.practice}/runde`);
+  document
+    .getElementById("randomPracticeScreen")
+    .scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function initRandomPractice() {
   const toggleAllBtn = document.getElementById("randomToggleAllCatsBtn");
 
   document.getElementById("randomIncludeImages")?.addEventListener("change", updateRandomPromptCounts);
@@ -2810,58 +2806,20 @@ function initRandomPractice() {
     const allChecked = checkboxes.length > 0 && checkboxes.every((cb) => cb.checked);
     checkboxes.forEach((cb) => {
       cb.checked = !allChecked;
+      cb.closest(".random-cat-chip")?.classList.toggle("selected", cb.checked);
     });
     updateRandomPromptCounts();
   });
 
   document.querySelectorAll("[data-random-mode]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const selectedCats = new Set(getSelectedRandomCategories());
-      if (selectedCats.size === 0) {
-        msgEl.textContent = "Bitte wähle mindestens ein Sachgebiet aus.";
-        msgEl.style.color = "var(--warning)";
-        return;
-      }
-
-      const mode = btn.dataset.randomMode;
-      const basePool = getRandomEligibleQuestions(selectedCats);
-      let pool = basePool;
-      if (mode === "unanswered") {
-        pool = pool.filter((q) => !state.progress.questionStatus[questionUid(q)]);
-      } else if (mode === "wrong") {
-        pool = pool.filter(
-          (q) => state.progress.questionStatus[questionUid(q)] === "wrong"
-        );
-      }
-
-      if (pool.length === 0) {
-        if (basePool.length === 0 && !shouldIncludeRandomImages()) {
-          msgEl.textContent =
-            "Keine Textfragen in der Auswahl – aktiviere bei Bedarf „Bildfragen einbeziehen“.";
-        } else {
-          msgEl.textContent =
-            mode === "wrong"
-              ? "Du hast aktuell keine falsch beantworteten Fragen."
-              : "Du hast bereits alle Fragen beantwortet.";
-        }
-        msgEl.style.color = "var(--warning)";
-        return;
-      }
-
-      state.random = {
-        items: shuffle(pool),
-        pos: 0,
-        score: 0,
-        answered: false,
-        selectedKey: null,
-      };
-      document.getElementById("practiceHomeScreen").classList.add("hidden");
-      document.getElementById("randomPracticeScreen").classList.remove("hidden");
-      updateModeGuideVisibility();
-      renderRandomQuestion();
-      pushRoute(`#/${state.bundesland}/${VIEW_TO_SLUG.practice}/runde`);
+      selectedRandomMode = btn.dataset.randomMode;
+      updateRandomPromptCounts();
     });
   });
+  document
+    .getElementById("randomStartBtn")
+    .addEventListener("click", () => startRandomPractice(selectedRandomMode));
 
   document.getElementById("exitRandomBtn").addEventListener("click", () => {
     document.getElementById("randomPracticeScreen").classList.add("hidden");
@@ -2870,6 +2828,7 @@ function initRandomPractice() {
     updateRandomPromptCounts();
     renderCatalogResults(false);
     pushRoute(buildCurrentRouteHash());
+    document.getElementById("randomSetupCard").scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   document.getElementById("randomNextBtn").addEventListener("click", () => {
@@ -3320,7 +3279,6 @@ async function checkIncomingSync() {
     saveLearnDone();
     saveProgress();
     renderExamHistory();
-    renderSelectedCatalogQuestion();
     renderCatalogResults();
     renderLearnSidebar();
     syncLearnProgressUi();
@@ -3437,16 +3395,14 @@ function initKeyboardShortcuts() {
 
     if (state.activeView === "practice") {
       const randomVisible = !document.getElementById("randomPracticeScreen").classList.contains("hidden");
-      const catalogSelectedVisible =
-        !document.getElementById("practiceHomeScreen").classList.contains("hidden") &&
-        !document.getElementById("catalogSelectedQuestion").classList.contains("hidden");
+      const focusedQuestion = document.activeElement?.closest(".catalog-question-card");
 
       if (e.key === "1" || e.key === "2" || e.key === "3") {
         const idx = Number(e.key) - 1;
         if (randomVisible) {
           document.querySelectorAll("#randomOptionsList .option-btn")[idx]?.click();
-        } else if (catalogSelectedVisible) {
-          document.querySelectorAll("#catalogOptionsList .option-btn")[idx]?.click();
+        } else if (focusedQuestion) {
+          focusedQuestion.querySelectorAll(".option-btn")[idx]?.click();
         }
         return;
       }
@@ -3701,9 +3657,6 @@ async function switchView(viewName, options = {}) {
     } else if (viewName === "practice") {
       updateRandomPromptCounts();
       renderCatalogResults(false);
-      if (selectedCatalogQuestion) {
-        renderSelectedCatalogQuestion();
-      }
     }
   } else if (viewName === "learn") {
     if (!meta.lernen_verfuegbar) {
@@ -3890,7 +3843,6 @@ function renderLearnSidebar() {
 }
 
 async function practiceCategoryFromLearn(kategorie) {
-  const catId = getCatIdByKategorie(kategorie);
   await switchView("practice", { scroll: false, updateHistory: false });
 
   document.getElementById("randomPracticeScreen").classList.add("hidden");
@@ -3906,11 +3858,7 @@ async function practiceCategoryFromLearn(kategorie) {
     });
   updateRandomPromptCounts();
   renderCatalogResults(false);
-  pushRoute(
-    catId
-      ? `#/${state.bundesland}/${VIEW_TO_SLUG.practice}/${catId}`
-      : `#/${state.bundesland}/${VIEW_TO_SLUG.practice}`
-  );
+    pushRoute(buildCurrentRouteHash());
   document.getElementById("randomSetupCard")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -4257,7 +4205,6 @@ async function init() {
     }
     syncAllProgressViews();
     renderExamHistory();
-    renderSelectedCatalogQuestion();
     renderCatalogResults();
     renderLearnSidebar();
     renderLearnContent();

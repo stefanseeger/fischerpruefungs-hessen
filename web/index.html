@@ -144,79 +144,123 @@
     </section>
 
     <section id="view-practice" class="view">
-      <div id="practiceHomeScreen">
-        <div id="randomSetupCard" class="card practice-setup-card">
-          <div class="exam-hero">
-            <span class="badge badge-accent">Schritt 2 · Ohne Zeitlimit · Sofort-Feedback</span>
-            <h1>Zufällige Fragen trainieren</h1>
-            <p class="muted">
-              Wähle Sachgebiete und Fragen-Pool. Nach jeder Antwort siehst du sofort Lösung und Erklärung.
-            </p>
-          </div>
+      <div id="practiceHomeScreen" class="practice-home-layout">
+        <aside class="practice-sidebar">
+          <div id="catalogSearchSection" class="card catalog-search-card">
+            <div class="catalog-search-header">
+              <div>
+                <h2>Fragenkatalog durchsuchen</h2>
+                <p class="muted small">
+                  Suche und filtere die Fragen, die rechts direkt beantwortet werden können.
+                </p>
+              </div>
+              <span class="badge badge-info" id="catalogMatchCount">563 Treffer</span>
+            </div>
 
-          <div class="practice-cat-head">
-            <span class="muted small">Sachgebiete auswählen (standardmäßig alle aktiv):</span>
-            <button id="randomToggleAllCatsBtn" class="btn btn-ghost small" type="button">Alle abwählen</button>
+            <div class="catalog-search-controls">
+              <input
+                type="search"
+                id="catalogSearchInput"
+                class="search-input"
+                placeholder="Frage, Antwort oder Nummer suchen..."
+                autocomplete="off"
+              />
+              <select id="catalogCategoryFilter" class="select-input" aria-label="Sachgebiet filtern">
+                <option value="all">Alle Sachgebiete</option>
+              </select>
+              <select id="catalogStatusFilter" class="select-input" aria-label="Antwortstatus filtern">
+                <option value="all">Alle Status</option>
+                <option value="correct">Richtig beantwortet</option>
+                <option value="wrong">Falsch beantwortet</option>
+                <option value="unanswered">Noch unbeantwortet</option>
+              </select>
+            </div>
           </div>
-          <div id="randomCategoryCheckboxes" class="random-cat-grid"></div>
-          <div class="random-extra-options">
-            <label
-              class="random-cat-chip random-image-toggle"
-              id="randomIncludeImagesLabel"
-              data-tooltip="Die zugehörigen Bilder fehlen aus urheberrechtlichen Gründen. Bei Aktivierung wird für Bildfragen direkt die richtige Antwort ausgewählt."
-            >
-              <input type="checkbox" id="randomIncludeImages" />
-              <span id="randomIncludeImagesText">Bildfragen einbeziehen</span>
-              <span class="tooltip-icon" aria-hidden="true">ⓘ</span>
-            </label>
-          </div>
-          <p class="muted small" id="randomPromptMsg">Wähle den gewünschten Fragen-Pool aus:</p>
-          <div class="random-prompt-options">
-            <button class="btn btn-secondary" data-random-mode="unanswered" id="randomModeUnanswered">
-              Nur offene Fragen
-            </button>
-            <button class="btn btn-secondary" data-random-mode="wrong" id="randomModeWrong">
-              Nur falsch beantwortete
-            </button>
-            <button class="btn btn-primary" data-random-mode="all" id="randomModeAll">
-              Alle Fragen
-            </button>
-          </div>
-        </div>
+        </aside>
 
-        <!-- Searchable Question Catalog -->
-        <div id="catalogSearchSection" class="card catalog-search-card">
-          <div class="catalog-search-header">
-            <div>
-              <h2>Fragenkatalog durchsuchen</h2>
-              <p class="muted small">
-                Suche nach Stichworten, Antworten oder Fragennummern und wähle gezielt einzelne Fragen zum Üben aus.
+        <div class="practice-content">
+          <div id="randomSetupCard" class="card practice-setup-card">
+            <div class="exam-hero">
+              <span class="badge badge-accent">Schritt 2 · Ohne Zeitlimit · Sofort-Feedback</span>
+              <h1>Zufällige Fragen trainieren</h1>
+              <p class="muted">
+                Wähle Sachgebiete und Fragen-Pool. Nach jeder Antwort siehst du sofort Lösung und Erklärung.
               </p>
             </div>
-            <span class="badge badge-info" id="catalogMatchCount">563 Treffer</span>
+
+            <div class="practice-cat-head">
+              <div>
+                <h2>Sachgebiete</h2>
+                <p class="muted small" id="randomCategorySummary">Alle Sachgebiete ausgewählt</p>
+              </div>
+              <button id="randomToggleAllCatsBtn" class="btn btn-ghost small" type="button">Alle abwählen</button>
+            </div>
+            <div id="randomCategoryCheckboxes" class="random-cat-grid"></div>
+            <div class="random-extra-options">
+              <label
+                class="random-cat-chip random-image-toggle"
+                id="randomIncludeImagesLabel"
+                data-tooltip="Die zugehörigen Bilder fehlen aus urheberrechtlichen Gründen. Bei Aktivierung wird für Bildfragen direkt die richtige Antwort ausgewählt."
+              >
+                <input type="checkbox" id="randomIncludeImages" />
+                <span id="randomIncludeImagesText">Bildfragen einbeziehen</span>
+                <span class="tooltip-icon" aria-hidden="true">ⓘ</span>
+              </label>
+            </div>
+
+            <div class="random-pool-section">
+              <div>
+                <h2>Fragen-Pool</h2>
+                <p class="muted small">Wähle aus, welche Fragen in der Runde vorkommen sollen.</p>
+              </div>
+              <div class="random-prompt-options" role="group" aria-label="Fragen-Pool auswählen">
+                <button
+                  class="random-pool-option"
+                  data-random-mode="unanswered"
+                  id="randomModeUnanswered"
+                  type="button"
+                  aria-pressed="false"
+                >
+                  <span class="random-pool-title">Offene Fragen</span>
+                  <span class="random-pool-count" id="randomModeUnansweredCount">0</span>
+                  <span class="random-pool-description">Noch nicht beantwortet</span>
+                </button>
+                <button
+                  class="random-pool-option"
+                  data-random-mode="wrong"
+                  id="randomModeWrong"
+                  type="button"
+                  aria-pressed="false"
+                >
+                  <span class="random-pool-title">Falsch beantwortete</span>
+                  <span class="random-pool-count" id="randomModeWrongCount">0</span>
+                  <span class="random-pool-description">Noch einmal versuchen</span>
+                </button>
+                <button
+                  class="random-pool-option active"
+                  data-random-mode="all"
+                  id="randomModeAll"
+                  type="button"
+                  aria-pressed="true"
+                >
+                  <span class="random-pool-title">Alle Fragen</span>
+                  <span class="random-pool-count" id="randomModeAllCount">0</span>
+                  <span class="random-pool-description">Den ganzen Pool trainieren</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="random-start-row">
+              <p class="muted small" id="randomPromptMsg" role="status" aria-live="polite">
+                Wähle Sachgebiete und Fragen-Pool für deine Runde.
+              </p>
+              <button id="randomStartBtn" class="btn btn-primary btn-lg" type="button">
+                Runde starten
+              </button>
+            </div>
           </div>
 
-          <div class="catalog-search-controls">
-            <input
-              type="search"
-              id="catalogSearchInput"
-              class="search-input"
-              placeholder="Frage, Antwort oder Nummer suchen (z. B. Äsche, Laichzeit, 109)..."
-              autocomplete="off"
-            />
-            <select id="catalogCategoryFilter" class="select-input" aria-label="Sachgebiet filtern">
-              <option value="all">Alle Sachgebiete</option>
-            </select>
-            <select id="catalogStatusFilter" class="select-input" aria-label="Antwortstatus filtern">
-              <option value="all">Alle Status</option>
-              <option value="correct">Richtig beantwortet</option>
-              <option value="wrong">Falsch beantwortet</option>
-              <option value="unanswered">Noch unbeantwortet</option>
-            </select>
-          </div>
-
-          <div id="catalogSelectedQuestion" class="catalog-selected hidden"></div>
-          <div id="catalogResultsList" class="catalog-results-list"></div>
+          <div id="catalogResultsList" class="catalog-question-feed"></div>
         </div>
       </div>
 
