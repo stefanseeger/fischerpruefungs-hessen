@@ -25,6 +25,10 @@ Offene, interaktive Lern- und Prüfungsvorbereitung für die staatliche Fischerp
   - Bidirektionale Synchronisierung aller beantworteten Fragen (inkl. Probeklausuren und gelernter Themen) über alle Bereiche, Browser-Tabs sowie geräteübergreifend per QR-Code/Sync-Link
   - Hash-Routing (`#/lernen`, `#/ueben`, `#/probeklausur`) mit Unterstützung der Browser-History
   - Hell-/Dunkelmodus und responsives Design für Desktop und Mobilgeräte
+- **Offline & PWA:**
+  - Als App installierbar; die App-Oberfläche wird für die Offline-Nutzung zwischengespeichert
+  - Fragen und Lerninhalte des aktuell gewählten Bundeslands werden automatisch gespeichert
+  - Offline sind im Bundesland-Auswahlmenü nur zwischengespeicherte Kataloge auswählbar
 
 ## Quelle des Fragenkatalogs
 
@@ -38,3 +42,5 @@ python server.py
 ```
 
 Danach im Browser `http://127.0.0.1:8765` öffnen.
+
+Die Offline-Funktionen und Installation als PWA sind in unterstützten Browsern verfügbar, wenn die Website über HTTPS oder lokal über `localhost` geöffnet wird.

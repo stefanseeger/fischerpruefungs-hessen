@@ -6,6 +6,7 @@ const ACTIVE_STATE_STORAGE_KEY = "fischerpruefung_active_state_v2";
 const VIEW_STORAGE_KEY = "fischerpruefung_view_v2";
 const THEME_STORAGE_KEY = "fischerpruefung_hessen_theme";
 const ACCESS_STORAGE_KEY = "fischerpruefung_access_granted";
+const STATE_DATA_CACHE_NAME = "open-fischerpruefung-data-v1";
 
 const LEGACY_PROGRESS_KEYS = ["fischerpruefung_hessen_progress_v1", "fk_hessen_progress_v1"];
 const LEGACY_LEARN_DONE_KEY = "fischerpruefung_hessen_learn_done_v1";
@@ -232,6 +233,9 @@ const state = {
   indexData: null,
   states: [],
   stateMap: new Map(),
+  cachedBundeslaender: new Set(),
+  cacheErrors: new Map(),
+  pwaError: "",
   bundesland: initialBundeland,
   activeView: loadInitialView(),
   loaded: {
@@ -581,6 +585,7 @@ async function applyRouteFromHash({ replaceInvalid = false, scroll = true } = {}
       await loadActiveViewData();
       switchView(state.activeView, { force: true, scroll: false, updateHistory: false });
     }
+    ensureStateDataCached();
     if (replaceInvalid || rawHash) {
       pushRoute(buildCurrentRouteHash(), true);
     }
@@ -610,6 +615,7 @@ async function applyRouteFromHash({ replaceInvalid = false, scroll = true } = {}
 
   if (!targetMeta.verfuegbar) {
     await renderUnavailableStateView(targetMeta);
+    ensureStateDataCached(targetSlug);
     const canonical = `#/${targetSlug}`;
     lastAppliedHash = canonical;
     updateDocumentTitle();
@@ -745,6 +751,7 @@ async function applyRouteFromHash({ replaceInvalid = false, scroll = true } = {}
   lastAppliedHash = window.location.hash || buildCurrentRouteHash();
   updateModeGuideVisibility();
   updateDocumentTitle();
+  ensureStateDataCached(targetSlug);
 }
 
 function handleRouteChange() {
@@ -1310,9 +1317,115 @@ function showLearnLayout() {
   document.getElementById("learnLayout")?.classList.remove("hidden");
 }
 
+function getStateDataUrl(slug, filename) {
+  return new URL(`./data/${encodeURIComponent(slug)}/${filename}`, document.baseURI).href;
+}
+
+async function refreshCachedBundeslaender() {
+  if (!("caches" in window)) {
+    state.cachedBundeslaender = new Set();
+    return;
+  }
+
+  try {
+    const cache = await caches.open(STATE_DATA_CACHE_NAME);
+    const cached = await Promise.all(
+      state.states
+        .filter((entry) => entry.verfuegbar)
+        .map(async (entry) => {
+          const [questions, learn] = await Promise.all([
+            cache.match(getStateDataUrl(entry.slug, "fragen.json")),
+            cache.match(getStateDataUrl(entry.slug, "lernen.json")),
+          ]);
+          return questions && learn ? entry.slug : null;
+        })
+    );
+    state.cachedBundeslaender = new Set(cached.filter(Boolean));
+  } catch (error) {
+    state.pwaError = "Der Offline-Cache kann nicht gelesen werden.";
+    console.error("Could not inspect cached state data.", error);
+  }
+}
+
+async function ensureStateDataCached(slug = state.bundesland, { refreshLoaded = false } = {}) {
+  if (!state.stateMap.has(slug)) return;
+  if (!navigator.onLine || !("caches" in window)) {
+    await refreshCachedBundeslaender();
+    return;
+  }
+
+  try {
+    const cache = await caches.open(STATE_DATA_CACHE_NAME);
+    await Promise.all(
+      ["fragen.json", "lernen.json"].map(async (filename) => {
+        const url = getStateDataUrl(slug, filename);
+        const isLoadedForCurrentState =
+          slug === state.bundesland &&
+          (filename === "fragen.json" ? state.loaded.questions : state.loaded.learn);
+        if ((await cache.match(url)) && isLoadedForCurrentState && !refreshLoaded) return;
+
+        const response = await fetch(url, { cache: "no-cache" });
+        if (!response.ok) {
+          throw new Error(`${filename} konnte nicht geladen werden (HTTP ${response.status}).`);
+        }
+        await cache.put(url, response.clone());
+      })
+    );
+    state.cacheErrors.delete(slug);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Unbekannter Fehler.";
+    state.cacheErrors.set(slug, message);
+    console.error(`Could not cache data for Bundesland "${slug}".`, error);
+  }
+
+  await refreshCachedBundeslaender();
+  if (!document.getElementById("statePickerModal")?.classList.contains("hidden")) {
+    renderStatePickerModal();
+  }
+}
+
+async function registerPwaServiceWorker() {
+  if (!("serviceWorker" in navigator)) {
+    state.pwaError = "Dieser Browser unterstützt keine Offline-Speicherung.";
+    return;
+  }
+
+  try {
+    if (!navigator.onLine) {
+      const registration = await navigator.serviceWorker.getRegistration();
+      if (registration?.active) {
+        await navigator.serviceWorker.ready;
+        return;
+      }
+      state.pwaError = "Offline-Speicherung ist erst nach dem ersten Online-Aufruf verfügbar.";
+      return;
+    }
+
+    await navigator.serviceWorker.register("./service-worker.js");
+    await navigator.serviceWorker.ready;
+    state.pwaError = "";
+  } catch (error) {
+    state.pwaError = "Die Offline-Speicherung konnte nicht aktiviert werden.";
+    console.error("Could not register the service worker.", error);
+  }
+}
+
 function renderStatePickerModal() {
   const container = document.getElementById("statePickerGroups");
   if (!container) return;
+
+  const isOffline = !navigator.onLine;
+  const notice = document.getElementById("statePickerOfflineNotice");
+  const cacheError = state.cacheErrors.get(state.bundesland);
+  if (notice) {
+    notice.textContent = state.pwaError
+      ? state.pwaError
+      : cacheError
+        ? `Offline-Speicherung für ${getActiveStateMeta().bundesland} fehlgeschlagen: ${cacheError}`
+        : isOffline
+          ? "Offline: Nur Bundesländer mit lokal gespeicherten Fragen und Lerninhalten sind auswählbar. Andere sind ausgegraut."
+          : "Fragen und Lerninhalte des gewählten Bundeslands werden automatisch für die Offline-Nutzung gespeichert.";
+  }
 
   const amtlich = [];
   const ki = [];
@@ -1332,6 +1445,8 @@ function renderStatePickerModal() {
     const cards = items
       .map((s) => {
         const isActive = s.slug === state.bundesland;
+        const isCached = state.cachedBundeslaender.has(s.slug);
+        const isDisabledOffline = isOffline && !isCached;
         const status = getStateSolutionsStatus(s);
         let metaBadges = "";
         if (!s.verfuegbar) {
@@ -1348,11 +1463,19 @@ function renderStatePickerModal() {
             metaBadges += `<span class="badge badge-accent state-picker-mini-badge">Lernen</span>`;
           }
         }
+        if (isOffline) {
+          metaBadges += `<span class="badge ${isCached ? "badge-success" : "badge-muted"} state-picker-mini-badge">${
+            isCached ? "Offline bereit" : "Offline nicht verfügbar"
+          }</span>`;
+        }
         return `
           <button
             type="button"
-            class="state-picker-item ${isActive ? "active" : ""} ${!s.verfuegbar ? "unavailable" : ""}"
+            class="state-picker-item ${isActive ? "active" : ""} ${!s.verfuegbar ? "unavailable" : ""} ${
+              isDisabledOffline ? "offline-uncached" : ""
+            }"
             data-picker-slug="${escapeHtml(s.slug)}"
+            ${isDisabledOffline ? "disabled aria-disabled=\"true\" title=\"Für die Offline-Nutzung nicht gespeichert\"" : ""}
           >
             <span class="state-code-pill">${escapeHtml(getStateCode(s.slug))}</span>
             <span class="state-picker-item-info">
@@ -1404,6 +1527,7 @@ function openStatePickerModal() {
   const modal = document.getElementById("statePickerModal");
   modal?.classList.remove("hidden");
   document.getElementById("statePickerBtn")?.setAttribute("aria-expanded", "true");
+  refreshCachedBundeslaender().then(renderStatePickerModal);
 }
 
 function closeStatePickerModal() {
@@ -1416,6 +1540,19 @@ function initStatePicker() {
   document.getElementById("closeStatePickerModalBtn")?.addEventListener("click", closeStatePickerModal);
   document.getElementById("statePickerModal")?.addEventListener("click", (e) => {
     if (e.target.id === "statePickerModal") closeStatePickerModal();
+  });
+  window.addEventListener("offline", async () => {
+    await refreshCachedBundeslaender();
+    if (!document.getElementById("statePickerModal")?.classList.contains("hidden")) {
+      renderStatePickerModal();
+    }
+  });
+  window.addEventListener("online", async () => {
+    await registerPwaServiceWorker();
+    await ensureStateDataCached(state.bundesland, { refreshLoaded: true });
+    if (!document.getElementById("statePickerModal")?.classList.contains("hidden")) {
+      renderStatePickerModal();
+    }
   });
 }
 
@@ -1436,6 +1573,7 @@ async function selectBundesland(newSlug, { updateHistory = true, targetView = nu
   const meta = getActiveStateMeta(newSlug);
   if (!meta.verfuegbar) {
     await renderUnavailableStateView(meta);
+    ensureStateDataCached(newSlug);
     if (updateHistory) pushRoute(`#/${newSlug}`);
     return;
   }
@@ -1443,6 +1581,7 @@ async function selectBundesland(newSlug, { updateHistory = true, targetView = nu
   showAvailableWorkspace();
   const viewToOpen = targetView && VALID_VIEWS.has(targetView) ? targetView : state.activeView;
   await switchView(viewToOpen, { force: true, scroll: true, updateHistory });
+  ensureStateDataCached(newSlug);
 }
 
 /* ---------------- Progress & Learn Sync Helpers ---------------- */
@@ -3259,6 +3398,7 @@ async function checkIncomingSync() {
     loads.push(ensureLearnDataLoaded(targetState));
   }
   await Promise.all(loads);
+  ensureStateDataCached(targetState);
 
   const incoming = decodeSyncPayload(payload, targetState);
   if (!incoming) return;
@@ -4210,6 +4350,7 @@ async function init() {
     renderLearnContent();
   });
 
+  await registerPwaServiceWorker();
   await ensureIndexLoaded();
   renderLegalSources();
   updateTopbarUi();
@@ -4233,6 +4374,7 @@ async function init() {
     pushRoute(buildCurrentRouteHash(), true);
   }
 
+  await ensureStateDataCached(state.bundesland);
   updateModeGuideMeta();
   window.addEventListener("popstate", handleRouteChange);
   window.addEventListener("hashchange", handleRouteChange);

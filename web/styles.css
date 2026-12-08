@@ -949,6 +949,14 @@ body {
   padding-right: 4px;
 }
 
+.state-picker-offline-notice {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
 .state-picker-group-title {
   margin: 0 0 8px;
   font-size: 0.82rem;
@@ -990,6 +998,15 @@ body {
 .state-picker-item.active {
   border-color: var(--primary);
   background: linear-gradient(135deg, rgba(45, 212, 191, 0.14), var(--surface));
+}
+
+.state-picker-item.offline-uncached,
+.state-picker-item.offline-uncached:hover {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(1);
+  border-color: var(--border);
+  background: var(--surface-2);
 }
 
 .state-picker-item.unavailable {

@@ -41,6 +41,8 @@ class AppHandler(BaseHTTPRequestHandler):
 
         data = file_path.read_bytes()
         mime_type, _ = mimetypes.guess_type(str(file_path))
+        if file_path.suffix == ".webmanifest":
+            mime_type = "application/manifest+json"
         self.send_response(HTTPStatus.OK)
         self.send_header("Content-Type", mime_type or "application/octet-stream")
         self.send_header("Content-Length", str(len(data)))
