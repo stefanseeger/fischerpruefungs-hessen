@@ -4200,10 +4200,34 @@ function initLearnView() {
   });
 }
 
+function initScrollToTopButton() {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "scroll-to-top-btn";
+  button.setAttribute("aria-label", "Nach oben scrollen");
+  button.title = "Nach oben scrollen";
+  button.innerHTML = '<span aria-hidden="true">↑</span>';
+  document.body.append(button);
+
+  const updateVisibility = () => {
+    const isVisible = window.scrollY > 300;
+    button.classList.toggle("is-visible", isVisible);
+    button.setAttribute("aria-hidden", String(!isVisible));
+    button.tabIndex = isVisible ? 0 : -1;
+  };
+
+  window.addEventListener("scroll", updateVisibility, { passive: true });
+  button.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  updateVisibility();
+}
+
 /* ---------------- Bootstrap ---------------- */
 
 async function init() {
   initTheme();
+  initScrollToTopButton();
   initLegalInformation();
   initStatePicker();
   initNavigation();
